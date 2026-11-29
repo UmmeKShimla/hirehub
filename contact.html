@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HireHub: Contact</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#12232a;--muted:#5b6b72;--line:#e3e8ea;--accent:#0a5f5a;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#0e181a;--card:#162326;--text:#e8f0ef;--muted:#9bb0b2;--line:#25383b;--accent:#47bdb2;--on:#05201e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px}
+main{max-width:620px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px}
+h1{margin:0 0 4px}
+.meta{color:var(--muted);font-size:.9rem}
+a{color:var(--accent)}
+label{display:block;font-size:.85rem;font-weight:600;color:var(--muted);margin:14px 0 4px}
+input,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font:inherit}
+.btn{margin-top:16px;padding:10px 20px;border:0;border-radius:10px;background:var(--accent);color:var(--on);font:inherit;font-weight:600;cursor:pointer}
+.btn:disabled{opacity:.6}
+.ok{color:var(--accent)}.err{color:#c0392b}
+</style>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<main>
+<h1>Contact us</h1>
+<p class="meta">Mail server: <span id="status">checking...</span></p>
+
+<form id="contactForm" action="api/contact.php" method="post" novalidate>
+<label for="cName">Your name</label>
+<input id="cName" name="name" maxlength="100" required>
+<label for="cEmail">Your email</label>
+<input id="cEmail" name="email" type="email" required>
+<label for="cMsg">Message</label>
+<textarea id="cMsg" name="message" rows="5" maxlength="3000" required></textarea>
+<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+<button class="btn" type="submit" id="cSend">Send message</button>
+<p id="cOut" role="status"></p>
+</form>
+
+<p class="meta"><a href="index.html">Back to HireHub</a></p>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script>
+// GET request with AJAX: is the PHP server online?
+$.ajax({ url: "api/ping.php", method: "GET", dataType: "json" })
+  .done(function (r) { $("#status").text(r.ok ? "online (PHP " + r.php + ")" : "offline"); })
+  .fail(function () { $("#status").text("offline. Start Apache in XAMPP and open this page from http://localhost/"); });
+
+// POST request with AJAX: submit the form, get JSON back
+$("#contactForm").on("submit", function (e) {
+  e.preventDefault();
+  var $out = $("#cOut").text("Sending...").removeClass("ok err");
+  $("#cSend").prop("disabled", true);
+  $.ajax({ url: this.action, method: "POST", data: $(this).serialize(), dataType: "json" })
+    .done(function (r) { $out.text(r.message).toggleClass("ok", true); $("#contactForm")[0].reset(); })
+    .fail(function (x) {
+      $out.text((x.responseJSON && x.responseJSON.error) || "Could not reach the mail server.").toggleClass("err", true);
+    })
+    .always(function () { $("#cSend").prop("disabled", false); });
+});
+</script>
+</body>
+</html>

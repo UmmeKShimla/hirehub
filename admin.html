@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HireHub: Admin</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#12232a;--muted:#5b6b72;--line:#e3e8ea;--accent:#0a5f5a;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#0e181a;--card:#162326;--text:#e8f0ef;--muted:#9bb0b2;--line:#25383b;--accent:#47bdb2;--on:#05201e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px}
+h1{margin:0 0 4px;font-size:1.6rem}
+.meta{color:var(--muted);font-size:.9rem}
+a{color:var(--accent)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:16px}
+.app{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-top:1px solid var(--line)}
+.app:first-child{border-top:0}
+.actions{display:flex;align-items:center;gap:10px}
+.btn{padding:9px 16px;border:1px solid var(--accent);border-radius:10px;background:var(--accent);color:var(--on);font:inherit;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.badge{padding:3px 10px;border-radius:999px;font-size:.8rem;font-weight:600;border:1px solid var(--line)}
+.badge.ok{color:var(--accent)}
+.empty{padding:24px;text-align:center;color:var(--muted)}
+.hidden{display:none}
+</style>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div class="wrap">
+<h1>Admin</h1>
+<p class="meta">Approve a company only after you have checked its website and phone number. <a href="jobs.html">Back to site</a></p>
+<p id="msg" class="meta">Checking...</p>
+<p id="loginLink" class="hidden"><a href="login.html">Go to login</a></p>
+<div id="panel" class="panel hidden"><div id="list"></div></div>
+<div id="inboxPanel" class="panel hidden">
+<h2 style="margin:0 0 10px;font-size:1.1rem">Mailbox (POP3)</h2>
+<button class="btn" id="inboxBtn">Load latest 10 messages</button>
+<div id="inbox" style="margin-top:12px"></div>
+</div>
+<div id="inboxPanel" class="panel hidden">
+<h2 style="margin:0 0 10px;font-size:1.1rem">Mailbox (POP3)</h2>
+<button class="btn" id="inboxBtn">Load latest 10 messages</button>
+<div id="inbox" style="margin-top:12px"></div>
+</div>
+</div>
+
+<script type="module">
+import { auth, db } from "./firebase.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { doc, getDoc, getDocs, updateDoc, collection, query, where }
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const $ = id => document.getElementById(id);
+function el(tag, props = {}, ...kids) {
+  const e = document.createElement(tag);
+  Object.assign(e, props);
+  kids.forEach(k => e.append(k));
+  return e;
+}
+
+function row(id, c) {
+  const left = el("div");
+  left.append(el("strong", { textContent: c.name || "(no name)" }));
+  const meta = el("div", { className: "meta" });
+  meta.append(document.createTextNode((c.email || "") + " · " + (c.phone || "no phone") + " · "));
+  if (/^https?:\/\//i.test(c.website || "")) {
+    meta.append(el("a", { href: c.website, target: "_blank", rel: "noopener noreferrer", textContent: c.website }));
+  } else {
+    meta.append(document.createTextNode(c.website || "no website"));
+  }
+  left.append(meta);
+
+  const ok = c.approved === true;
+  const btn = el("button", { className: ok ? "btn ghost" : "btn", textContent: ok ? "Revoke" : "Approve" });
+  btn.onclick = async () => {
+    btn.disabled = true;
+    try {
+      await updateDoc(doc(db, "users", id), { approved: !ok });
+      await load();
+    } catch (e) {
+      console.error(e);
+      alert("Could not update. Check the Console (F12).");
+      btn.disabled = false;
+    }
+  };
+  const status = el("span", { className: "badge" + (ok ? " ok" : ""), textContent: ok ? "Approved" : "Waiting" });
+  return el("div", { className: "app" }, left, el("div", { className: "actions" }, status, btn));
+}
+
+async function load() {
+  const list = $("list");
+  list.textContent = "Loading...";
+  try {
+    const snap = await getDocs(query(collection(db, "users"), where("role", "==", "company")));
+    const items = snap.docs.map(d => ({ id: d.id, c: d.data() }));
+    items.sort((a, b) => (a.c.approved === true) - (b.c.approved === true));
+    list.textContent = "";
+    if (!items.length) { list.append(el("div", { className: "empty", textContent: "No companies yet." })); return; }
+    items.forEach(x => list.append(row(x.id, x.c)));
+  } catch (e) {
+    console.error(e);
+    list.textContent = "Could not load companies.";
+  }
+}
+
+onAuthStateChanged(auth, async (u) => {
+  if (!u) {
+    $("msg").textContent = "Please log in with the admin account.";
+    $("loginLink").classList.remove("hidden");
+    return;
+  }
+  let role = null;
+  try {
+    const s = await getDoc(doc(db, "users", u.uid));
+    role = s.exists() ? s.data().role : null;
+  } catch (e) {}
+  if (role !== "admin") {
+    $("msg").textContent = "This page is only for the site admin.";
+    return;
+  }
+  $("msg").textContent = "";
+  $("panel").classList.remove("hidden");
+    $("inboxPanel").classList.remove("hidden");
+  load();
+});
+$("inboxBtn").onclick = async () => {
+  const box = $("inbox");
+  box.textContent = "Loading...";
+  try {
+    const token = await auth.currentUser.getIdToken();
+    const res = await fetch("api/inbox.php", { headers: { Authorization: "Bearer " + token } });
+    const data = await res.json();
+    if (!data.ok) { box.textContent = data.error || "Error"; return; }
+    box.textContent = "";
+    if (!data.messages.length) { box.append(el("div", { className: "empty", textContent: "Inbox is empty." })); return; }
+    data.messages.forEach(m => box.append(el("div", { className: "app" },
+      el("div", {}, el("strong", { textContent: m.subject || "(no subject)" }),
+        el("div", { className: "meta", textContent: m.from + " · " + m.date })))));
+  } catch (e) {
+    console.error(e);
+    box.textContent = "Could not reach the PHP server. Open this page from http://localhost/...";
+  }
+};
+</script>
+</body>
+</html>

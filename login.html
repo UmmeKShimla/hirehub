@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HireHub: Login</title>
+<style>
+:root{--bg:#f1f4f3;--card:#fff;--text:#14262b;--muted:#586a6e;--line:#d9e1df;--accent:#0f6b66;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1a1c;--card:#172427;--text:#e6efee;--muted:#9fb2b4;--line:#27393c;--accent:#4cc2b8;--on:#06201e}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif;padding:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;width:100%;max-width:400px}
+h1{margin:0 0 12px;font-size:1.6rem}
+.tabs{display:flex;gap:8px;margin-bottom:8px}
+.tabs button{flex:1;padding:10px;border:1px solid var(--line);background:transparent;color:var(--text);border-radius:8px;font:inherit;font-weight:600;cursor:pointer}
+.tabs button.on{background:var(--accent);color:var(--on);border-color:var(--accent)}
+label{display:block;font-size:.9rem;font-weight:600;margin:12px 0 4px}
+input,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit}
+.go{width:100%;margin-top:16px;padding:12px;border:0;border-radius:8px;background:var(--accent);color:var(--on);font:inherit;font-weight:700;cursor:pointer}
+#msg{margin-top:12px;min-height:1.4em;font-size:.95rem}
+.err{color:#c0392b}.ok{color:var(--accent)}
+.hidden{display:none}
+</style>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div class="box">
+<h1>HireHub</h1>
+<div class="tabs">
+<button id="tabUp" class="on" type="button">Sign up</button>
+<button id="tabIn" type="button">Log in</button>
+</div>
+
+<div id="nameRow">
+<label for="name">Full name or company name</label>
+<input id="name" autocomplete="name">
+<label for="role">I am a</label>
+<select id="role">
+<option value="candidate">Job seeker</option>
+<option value="company">Company</option>
+</select>
+<div id="coRow" class="hidden">
+<label for="coSite">Company website or Facebook page</label>
+<input id="coSite" type="url" placeholder="https://">
+<label for="coPhone">Company phone number</label>
+<input id="coPhone" type="tel">
+</div>
+</div>
+<label for="email">Email</label>
+<input id="email" type="email" autocomplete="email">
+<label for="pass">Password (at least 6 characters)</label>
+<input id="pass" type="password" autocomplete="current-password">
+
+<p style="font-size:.85rem;color:var(--muted);margin:14px 0 0">By continuing you agree to our <a href="privacy.html" target="_blank">Privacy Policy</a>.</p>
+<button class="go" id="go" type="button">Create account</button>
+<p id="forgotRow" class="hidden" style="text-align:right;margin:8px 0 0"><a href="#" id="forgot">Forgot password?</a></p>
+<div id="msg" role="status"></div>
+</div>
+
+<script type="module">
+import { auth, db } from "./firebase.js";
+import { createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { doc, setDoc, getDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+let mode = "up";
+const $ = id => document.getElementById(id);
+
+function setMode(m) {
+  mode = m;
+  $("tabUp").classList.toggle("on", m === "up");
+  $("tabIn").classList.toggle("on", m === "in");
+  $("nameRow").classList.toggle("hidden", m === "in");
+  $("go").textContent = m === "up" ? "Create account" : "Log in";
+  $("forgotRow").classList.toggle("hidden", m === "up");
+  $("msg").textContent = "";
+}
+function say(text, ok) {
+  $("msg").textContent = text;
+  $("msg").className = ok ? "ok" : "err";
+}
+function friendly(code) {
+  const map = {
+    "auth/email-already-in-use": "This email already has an account. Try logging in.",
+    "auth/invalid-email": "Please enter a valid email.",
+    "auth/weak-password": "Password must be at least 6 characters.",
+    "auth/invalid-credential": "Wrong email or password.",
+    "auth/network-request-failed": "No internet connection."
+  };
+  return map[code] || "Something went wrong (" + code + ").";
+}
+
+$("role").onchange = () => $("coRow").classList.toggle("hidden", $("role").value !== "company");
+$("tabUp").onclick = () => setMode("up");
+$("tabIn").onclick = () => setMode("in");
+
+$("go").onclick = async () => {
+  const email = $("email").value.trim();
+  const pass = $("pass").value;
+  if (!email || !pass) return say("Enter your email and password.");
+  $("go").disabled = true;
+  try {
+    if (mode === "up") {
+      const name = $("name").value.trim();
+      if (!name) { $("go").disabled = false; return say("Enter your name."); }
+            const role = $("role").value;
+      const site = $("coSite").value.trim();
+      const phone = $("coPhone").value.trim();
+      if (role === "company") {
+        if (!site || !phone) { $("go").disabled = false; return say("Companies must add a website or Facebook page and a phone number."); }
+        if (!/^https?:\/\//i.test(site)) { $("go").disabled = false; return say("The website link must start with https://"); }
+      }
+      const cred = await createUserWithEmailAndPassword(auth, email, pass);
+      await setDoc(doc(db, "users", cred.user.uid), {
+       name, email, role, approved: false, ...(role === "company" ? { website: site, phone } : {}), createdAt: serverTimestamp()
+      });
+      say("Account created. Redirecting...", true);
+    } else {
+      const cred = await signInWithEmailAndPassword(auth, email, pass);
+      const snap = await getDoc(doc(db, "users", cred.user.uid));
+      const role = snap.exists() ? snap.data().role : "candidate";
+      say("Welcome back! You are logged in as a " + role + ".", true);
+    }
+    setTimeout(() => { location.href = "jobs.html"; }, 1200);
+  } catch (e) {
+    say(friendly(e.code));
+  }
+  $("go").disabled = false;
+};
+$("forgot").onclick = async (e) => {
+  e.preventDefault();
+  const email = $("email").value.trim();
+  if (!email) return say("Type your email above first, then click Forgot password.");
+  try {
+    await sendPasswordResetEmail(auth, email);
+    say("If this email has an account, a reset link is on its way. Check Spam too.", true);
+  } catch (err) {
+    say(friendly(err.code));
+  }
+};
+</script>
+</body>
+</html>
