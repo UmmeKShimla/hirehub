@@ -198,3 +198,92 @@ p.meta[style*="center"]{border-top:1px solid var(--line);padding-top:18px;margin
 .box h1{font-size:1.4rem;margin-bottom:16px}
 main{max-width:740px}
 main h1{font-size:1.9rem}
+
+
+/* =========================
+   NEW DESIGN
+========================= */
+
+/* Better buttons */
+.btn,
+.go {
+    border-radius: 12px;
+    transition: all 0.2s ease;
+}
+
+.btn:hover,
+.go:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(10, 95, 90, 0.18);
+}
+
+/* Better cards */
+.job,
+.panel,
+.box {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--card);
+    transition: all 0.25s ease;
+}
+
+.job:hover,
+.panel:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(16, 24, 40, 0.10);
+}
+
+/* Inputs */
+input,
+select,
+textarea {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    transition: all 0.2s ease;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+    border-color: color-mix(
+        in srgb,
+        var(--accent) 40%,
+        var(--line)
+    );
+}
+
+/* Better focus */
+input:focus,
+select:focus,
+textarea:focus {
+    transform: translateY(-1px);
+}
+
+/* Logo */
+.logo {
+    transition: transform 0.2s ease;
+}
+
+.logo:hover {
+    transform: translateY(-1px);
+}
+
+/* Smooth links */
+a {
+    transition: color 0.2s ease;
+}
+
+/* Better mobile spacing */
+@media (max-width: 600px) {
+    .panel {
+        padding: 18px;
+    }
+
+    .box {
+        padding: 20px;
+    }
+
+    header h1 {
+        font-size: 1.45rem;
+    }
+}
