@@ -30,7 +30,7 @@ jobs:
       - name: Build static site folder
         run: |
           mkdir dist
-          cp index.html jobs.html login.html privacy.html contact.html admin.html firebase.js theme.css _headers dist/
+            cp index.html jobs.html login.html privacy.html contact.html admin.html report.html firebase.js theme.css _headers dist/
       - uses: actions/setup-node@v4
         with:
           node-version: 20

@@ -287,3 +287,19 @@ a {
         font-size: 1.45rem;
     }
 }
+
+
+/* --- batch 5: richer look --- */
+body{background:
+  radial-gradient(900px 380px at 88% -4%,color-mix(in srgb,var(--accent) 14%,transparent),transparent 65%),
+  radial-gradient(700px 300px at -5% 0%,color-mix(in srgb,var(--accent) 8%,transparent),transparent 60%),
+  var(--bg);background-attachment:fixed}
+.btn:not(.ghost),.go{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 80%,#5eead4))}
+.panel,.job{border-top:3px solid color-mix(in srgb,var(--accent) 55%,var(--line))}
+.job:hover{border-top-color:var(--accent)}
+.hero h1{background:linear-gradient(90deg,var(--text) 55%,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cols div{border-top:3px solid var(--accent)}
+.steps .c{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 88%,#5eead4),var(--accent))}
+.stat{transition:transform .2s,box-shadow .2s}
+.stat:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(16,24,40,.08)}
+::placeholder{color:var(--muted);opacity:.7}
