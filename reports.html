@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HireHub: Reports</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#12232a;--muted:#5b6b72;--line:#e3e8ea;--accent:#0a5f5a;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#0e181a;--card:#162326;--text:#e8f0ef;--muted:#9bb0b2;--line:#25383b;--accent:#47bdb2;--on:#05201e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 48px}
+a{color:var(--accent)}
+.meta{color:var(--muted);font-size:.9rem}
+.hidden{display:none}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:6px 0 18px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.top .links{display:flex;gap:18px}
+.top .links a{text-decoration:none;font-weight:600;color:var(--text)}
+.titlebar{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.titlebar h1{margin:0;font-size:1.8rem}
+.btn{padding:9px 16px;border:1px solid var(--accent);border-radius:10px;background:var(--accent);color:var(--on);font:inherit;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:6px 0 22px}
+.stat{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;padding:16px}
+.stat span{display:block;color:var(--muted);font-size:.82rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.stat b{display:block;font-size:2rem;line-height:1.2;font-weight:800}
+.stat small{color:var(--muted);font-size:.8rem}
+nav{display:flex;gap:24px;border-bottom:1px solid var(--line);margin-bottom:20px;overflow-x:auto}
+nav button{flex:none;padding:12px 2px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:transparent;color:var(--muted);font:inherit;font-weight:600;cursor:pointer}
+nav button.on{color:var(--accent);border-bottom-color:var(--accent)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.panel h2{margin:0 0 12px;font-size:1.05rem}
+.hbar{display:flex;align-items:center;gap:10px;margin:10px 0;font-size:.88rem}
+.hbar .lab{flex:0 0 42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+.hbar i{display:block;height:12px;min-width:3px;border-radius:6px;background:var(--accent)}
+.hbar .num{font-weight:700}
+.toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.toolbar h2{margin:0;font-size:1.15rem}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:10px}
+input,select{width:100%;min-height:40px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font:inherit}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th{background:color-mix(in srgb,var(--accent) 8%,var(--card));text-align:left;padding:10px 12px;font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);white-space:nowrap}
+td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:hover td{background:color-mix(in srgb,var(--accent) 5%,transparent)}
+.empty{padding:26px;text-align:center;color:var(--muted)}
+@media print{.noprint{display:none!important}body{background:#fff}}
+</style>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top noprint">
+<span class="logo">HireHub</span>
+<div class="links"><a href="jobs.html">Jobs</a><a href="admin.html">Admin</a><a href="contact.html">Contact</a></div>
+</header>
+
+<div class="titlebar">
+<div><h1>Reports</h1><p class="meta" style="margin:4px 0 0">Users, vacancies and CVs at a glance. Filter any list and download it as a PDF.</p></div>
+<div class="noprint"><button class="btn ghost" id="refreshBtn">Refresh</button> <button class="btn" id="fullBtn">Download full report (PDF)</button></div>
+</div>
+
+<p id="msg" class="meta">Checking...</p>
+<p id="loginLink" class="hidden"><a href="login.html">Go to login</a></p>
+
+<div id="app" class="hidden">
+<div class="stats" id="stats"></div>
+
+<nav id="tabs" class="noprint">
+<button id="t-overview" data-tab="overview" class="on">Overview</button>
+<button id="t-users" data-tab="users">Users</button>
+<button id="t-vacs" data-tab="vacs">Vacancies</button>
+<button id="t-apps" data-tab="apps">CVs</button>
+</nav>
+
+<section id="v-overview"></section>
+
+<section id="v-users" class="hidden">
+<div class="toolbar"><h2>Registered users</h2><div class="noprint"><button class="btn ghost" data-clear="users">Clear filters</button> <button class="btn" data-pdf="users">Download PDF</button></div></div>
+<div class="filters noprint">
+<input id="uQ" data-label="Search" placeholder="Search name or email">
+<select id="uRole" data-label="Role"><option value="">All roles</option><option value="candidate">Candidates</option><option value="company">Companies</option></select>
+<select id="uStatus" data-label="Company status"><option value="">Any status</option><option value="approved">Approved</option><option value="waiting">Waiting</option></select>
+</div>
+<p class="meta" id="uCount"></p>
+<div id="uTable"></div>
+</section>
+
+<section id="v-vacs" class="hidden">
+<div class="toolbar"><h2>Vacancies</h2><div class="noprint"><button class="btn ghost" data-clear="vacs">Clear filters</button> <button class="btn" data-pdf="vacs">Download PDF</button></div></div>
+<div class="filters noprint">
+<input id="vQ" data-label="Search" placeholder="Search title, company or location">
+<select id="vLevel" data-label="Level"><option value="">All levels</option><option>Low</option><option>Average</option><option>Best</option></select>
+<select id="vType" data-label="Type"><option value="">All types</option><option>Full-time</option><option>Part-time</option><option>Remote</option></select>
+<select id="vStatus" data-label="Status"><option value="">Open and closed</option><option value="open">Open</option><option value="closed">Closed</option></select>
+</div>
+<p class="meta" id="vCount"></p>
+<div id="vTable"></div>
+</section>
+
+<section id="v-apps" class="hidden">
+<div class="toolbar"><h2>CVs received</h2><div class="noprint"><button class="btn ghost" data-clear="apps">Clear filters</button> <button class="btn" data-pdf="apps">Download PDF</button></div></div>
+<div class="filters noprint">
+<input id="aQ" data-label="Search" placeholder="Search name, email, skills">
+<select id="aLevel" data-label="Level"><option value="">All levels</option><option>Low</option><option>Average</option><option>Best</option></select>
+<select id="aVac" data-label="Vacancy"></select>
+<input id="aFrom" type="date" data-label="From">
+<input id="aTo" type="date" data-label="To">
+</div>
+<p class="meta" id="aCount"></p>
+<div id="aTable"></div>
+</section>
+</div>
+</div>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.4/jspdf.plugin.autotable.min.js"></script>
+
+<script type="module">
+import { auth, db } from "./firebase.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { doc, getDoc, getDocs, collection }
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => {
+  const e = document.createElement(tag);
+  Object.assign(e, props);
+  kids.forEach(k => e.append(k));
+  return e;
+};
+const LEVELS = ["Low", "Average", "Best"];
+const pad = n => String(n).padStart(2, "0");
+const ymd = d => d ? d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) : "";
+const dateOf = x => (x && x.toDate) ? x.toDate() : null;
+const has = (s, q) => String(s || "").toLowerCase().includes(q);
+const countBy = (arr, f) => arr.reduce((m, x) => { const k = f(x); m[k] = (m[k] || 0) + 1; return m; }, {});
+const isOpen = v => !v.deadline || v.deadline >= ymd(new Date());
+
+let users = [], vacs = [], apps = [], tab = "overview";
+let cvCounts = {};
+
+const PAGE_SIZE = 50;
+
+const currentPage = {
+  users: 1,
+  vacs: 1,
+  apps: 1
+};
+
+async function loadAll() {
+  const [u, v, a] = await Promise.all([
+    getDocs(collection(db, "users")),
+    getDocs(collection(db, "vacancies")),
+    getDocs(collection(db, "applications"))
+  ]);
+  const newest = (x, y) => (dateOf(y.createdAt) || 0) - (dateOf(x.createdAt) || 0);
+  users = u.docs.map(d => ({ ...d.data(), id: d.id })).filter(x => x.role !== "admin").sort(newest);
+  vacs = v.docs.map(d => ({ ...d.data(), id: d.id })).sort(newest);
+  apps = a.docs.map(d => ({ ...d.data(), id: d.id })).sort(newest);
+}
+
+/* ---------- summary numbers ---------- */
+function computeStats() {
+  const cand = users.filter(u => u.role === "candidate").length;
+  const comp = users.filter(u => u.role === "company");
+  const ok = comp.filter(u => u.approved === true).length;
+  const open = vacs.filter(isOpen).length;
+  return [
+    { label: "Registered users", value: users.length, sub: cand + " candidates · " + comp.length + " companies" },
+    { label: "Candidates", value: cand, sub: "job seekers" },
+    { label: "Companies", value: comp.length, sub: ok + " approved · " + (comp.length - ok) + " waiting" },
+    { label: "Vacancies", value: vacs.length, sub: open + " open · " + (vacs.length - open) + " closed" },
+    { label: "CVs received", value: apps.length, sub: vacs.length ? (apps.length / vacs.length).toFixed(1) + " per vacancy" : "no vacancies yet" }
+  ];
+}
+function renderStats() {
+  const box = $("stats");
+  box.textContent = "";
+  computeStats().forEach(s => box.append(el("div", { className: "stat" },
+    el("span", { textContent: s.label }),
+    el("b", { textContent: String(s.value) }),
+    el("small", { textContent: s.sub }))));
+}
+
+/* ---------- overview charts ---------- */
+function bars(title, entries) {
+  const max = Math.max(1, ...entries.map(e => e[1]));
+  const box = el("div", { className: "panel" }, el("h2", { textContent: title }));
+  entries.forEach(([label, n]) => box.append(el("div", { className: "hbar" },
+    el("span", { className: "lab", textContent: label }),
+    el("i", { style: "width:" + Math.round(n / max * 40) + "%" }),
+    el("span", { className: "num", textContent: String(n) }))));
+  if (!entries.length) box.append(el("div", { className: "empty", textContent: "No data yet." }));
+  return box;
+}
+function renderOverview() {
+  const root = $("v-overview");
+  root.textContent = "";
+
+  const cvLevel = countBy(apps, a => a.level || "Low");
+  const vacLevel = countBy(vacs, v => v.level || "Low");
+
+  const top = vacs
+    .map(v => [
+      (v.title || "Untitled") + " (" + (v.company || "Unknown") + ")",
+      cvCounts[v.id] || 0
+    ])
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5);
+
+  root.append(
+    el("div", { className: "grid2" },
+      bars(
+        "CVs by candidate level",
+        LEVELS.map(l => [l, cvLevel[l] || 0])
+      ),
+      bars(
+        "Vacancies by level wanted",
+        LEVELS.map(l => [l, vacLevel[l] || 0])
+      ),
+      bars("Top vacancies by CVs received", top)
+    )
+  );
+}
+
+/* ---------- lists and filters ---------- */
+const cvLink = a => /^https:\/\/res\.cloudinary\.com\//.test(a.cvUrl || "")
+  ? el("a", { href: a.cvUrl, target: "_blank", rel: "noopener noreferrer", textContent: a.cv || "Open CV" })
+  : (a.cv || "");
+
+const COLS = {
+  users: [
+    { h: "Name", f: u => u.name }, { h: "Email", f: u => u.email }, { h: "Role", f: u => u.role },
+    { h: "Status", f: u => u.role === "company" ? (u.approved === true ? "Approved" : "Waiting") : "" },
+    { h: "Joined", f: u => ymd(dateOf(u.createdAt)) }
+  ],
+  vacs: [
+    { h: "Title", f: v => v.title }, { h: "Company", f: v => v.company }, { h: "Level", f: v => v.level },
+    { h: "Type", f: v => v.type }, { h: "Location", f: v => v.location }, { h: "Salary", f: v => v.salary || "" },
+    { h: "Apply by", f: v => v.deadline || "" }, { h: "Status", f: v => isOpen(v) ? "Open" : "Closed" },
+    { h: "CVs", f: v => String(cvCounts[v.id] || 0) }
+  ],
+  apps: [
+    { h: "Candidate", f: a => a.name }, { h: "Email", f: a => a.email }, { h: "Phone", f: a => a.phone || "" },
+    { h: "Level", f: a => a.level }, { h: "Applied for", f: a => a.vtitle },
+    { h: "Skills / experience", f: a => a.exp }, { h: "CV", f: cvLink }, { h: "Date", f: a => ymd(dateOf(a.createdAt)) }
+  ]
+};
+
+function fUsers() {
+  const q = $("uQ").value.trim().toLowerCase(), role = $("uRole").value, st = $("uStatus").value;
+  return users.filter(u => (!role || u.role === role)
+    && (!q || has(u.name, q) || has(u.email, q))
+    && (!st || (u.role === "company" && (st === "approved" ? u.approved === true : u.approved !== true))));
+}
+function fVacs() {
+  const q = $("vQ").value.trim().toLowerCase(), lv = $("vLevel").value, ty = $("vType").value, st = $("vStatus").value;
+  return vacs.filter(v => (!lv || v.level === lv) && (!ty || v.type === ty)
+    && (!q || has(v.title, q) || has(v.company, q) || has(v.location, q))
+    && (!st || (st === "open" ? isOpen(v) : !isOpen(v))));
+}
+function fApps() {
+  const q = $("aQ").value.trim().toLowerCase(), lv = $("aLevel").value, vid = $("aVac").value;
+  const from = $("aFrom").value, to = $("aTo").value;
+  return apps.filter(a => {
+    const d = ymd(dateOf(a.createdAt));
+    return (!lv || a.level === lv) && (!vid || a.vid === vid)
+      && (!q || has(a.name, q) || has(a.email, q) || has(a.exp, q) || has(a.vtitle, q))
+      && (!from || d >= from) && (!to || d <= to);
+  });
+}
+const LISTS = {
+  users: { rows: fUsers, box: "uTable", count: "uCount", noun: "users", title: "Registered users" },
+  vacs: { rows: fVacs, box: "vTable", count: "vCount", noun: "vacancies", title: "Vacancies" },
+  apps: { rows: fApps, box: "aTable", count: "aCount", noun: "CVs", title: "CVs received" }
+};
+
+function table(cols, rows) {
+  const thead = el("thead", {}, el("tr", {}, ...cols.map(c => el("th", { textContent: c.h }))));
+  const tbody = el("tbody", {}, ...rows.map(r => el("tr", {}, ...cols.map(c => {
+    const v = c.f(r);
+    return v instanceof Node ? el("td", {}, v) : el("td", { textContent: v == null ? "" : String(v) });
+  }))));
+  return el("div", { className: "tablewrap" }, el("table", {}, thead, tbody));
+}
+function showList(kind) {
+  const L = LISTS[kind];
+  if (!L) return;
+
+  const rows = L.rows();
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(rows.length / PAGE_SIZE)
+  );
+
+  currentPage[kind] = Math.min(
+    currentPage[kind],
+    totalPages
+  );
+
+  const page = currentPage[kind];
+  const start = (page - 1) * PAGE_SIZE;
+  const visibleRows = rows.slice(start, start + PAGE_SIZE);
+
+  $(L.count).textContent =
+    rows.length + " " + L.noun +
+    " match the current filters · Page " +
+    page + " of " + totalPages;
+
+  const box = $(L.box);
+  box.textContent = "";
+
+  if (!rows.length) {
+    box.append(el("div", {
+      className: "empty",
+      textContent: "Nothing matches these filters."
+    }));
+    return;
+  }
+
+  box.append(table(COLS[kind], visibleRows));
+
+  const pager = el("div", {
+    style: "display:flex;justify-content:center;align-items:center;gap:12px;margin:18px 0;flex-wrap:wrap"
+  });
+
+  const previous = el("button", {
+    className: "btn ghost",
+    textContent: "Previous",
+    disabled: page === 1
+  });
+
+  const next = el("button", {
+    className: "btn ghost",
+    textContent: "Next",
+    disabled: page === totalPages
+  });
+
+  const info = el("span", {
+    className: "meta",
+    textContent: `Page ${page} / ${totalPages}`
+  });
+
+  previous.onclick = () => {
+    if (currentPage[kind] > 1) {
+      currentPage[kind]--;
+      showList(kind);
+    }
+  };
+
+  next.onclick = () => {
+    if (currentPage[kind] < totalPages) {
+      currentPage[kind]++;
+      showList(kind);
+    }
+  };
+
+  pager.append(previous, info, next);
+  box.append(pager);
+}
+function fillVacSelect() {
+  const s = $("aVac");
+  s.textContent = "";
+  s.append(el("option", { value: "", textContent: "All vacancies" }));
+  vacs.forEach(v => s.append(el("option", { value: v.id, textContent: v.title + " – " + v.company })));
+}
+function setTab(t) {
+  tab = t;
+  ["overview", "users", "vacs", "apps"].forEach(k => {
+    $("v-" + k).classList.toggle("hidden", k !== t);
+    $("t-" + k).classList.toggle("on", k === t);
+  });
+  if (t !== "overview") showList(t);
+}
+
+/* ---------- PDF ---------- */
+const pdfLib = () => window.jspdf && window.jspdf.jsPDF;
+const textRows = (kind, rows) => rows.map(r => COLS[kind].map(c => {
+  const v = c.f(r);
+  return v instanceof Node ? v.textContent : (v == null ? "" : String(v));
+}));
+function pdfHeader(pdf, title, sub) {
+  pdf.setTextColor(0);
+  pdf.setFontSize(18);
+  pdf.text("HireHub: " + title, 40, 44);
+  pdf.setFontSize(10);
+  pdf.setTextColor(100);
+  pdf.text("Generated " + new Date().toLocaleString() + (sub ? "  |  " + sub : ""), 40, 62);
+  pdf.setTextColor(0);
+}
+function addTable(pdf, kind, rows, y) {
+  pdf.autoTable({
+    startY: y, head: [COLS[kind].map(c => c.h)], body: textRows(kind, rows),
+    styles: { fontSize: 8, cellPadding: 4 }, headStyles: { fillColor: [10, 95, 90] }, margin: { left: 40, right: 40 }
+  });
+  return pdf.lastAutoTable.finalY + 24;
+}
+function filterSummary(kind) {
+  const parts = [];
+  document.querySelectorAll("#v-" + kind + " .filters input, #v-" + kind + " .filters select").forEach(i => {
+    if (i.value) parts.push(i.dataset.label + ": " + (i.tagName === "SELECT" ? i.options[i.selectedIndex].text : i.value));
+  });
+  return parts.length ? "Filters: " + parts.join(", ") : "No filters (all records)";
+}
+function listPdf(kind) {
+  const J = pdfLib();
+  if (!J) { window.print(); return; }
+  const rows = LISTS[kind].rows();
+  const pdf = new J({ orientation: "landscape", unit: "pt", format: "a4" });
+  pdfHeader(pdf, LISTS[kind].title, rows.length + " records");
+  pdf.setFontSize(10);
+  pdf.text(filterSummary(kind), 40, 78);
+  addTable(pdf, kind, rows, 92);
+  pdf.save("hirehub-" + kind + "-" + ymd(new Date()) + ".pdf");
+}
+function fullPdf() {
+  const J = pdfLib();
+  if (!J) { window.print(); return; }
+  const pdf = new J({ orientation: "landscape", unit: "pt", format: "a4" });
+  pdfHeader(pdf, "Full report", "all records");
+  pdf.autoTable({
+    startY: 80, head: [["Measure", "Value"]],
+    body: computeStats().map(s => [s.label, s.value + "  (" + s.sub + ")"]),
+    styles: { fontSize: 10 }, headStyles: { fillColor: [10, 95, 90] }, margin: { left: 40, right: 40 }
+  });
+  let y = pdf.lastAutoTable.finalY + 28;
+  [["users", users], ["vacs", vacs], ["apps", apps]].forEach(([kind, rows]) => {
+    if (y > 480) { pdf.addPage(); y = 50; }
+    pdf.setTextColor(0);
+    pdf.setFontSize(13);
+    pdf.text(LISTS[kind].title + " (" + rows.length + ")", 40, y);
+    y = addTable(pdf, kind, rows, y + 10);
+  });
+  pdf.save("hirehub-full-report-" + ymd(new Date()) + ".pdf");
+}
+
+/* ---------- wiring ---------- */
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => setTab(b.dataset.tab));
+document.querySelectorAll("[data-pdf]").forEach(b => b.onclick = () => listPdf(b.dataset.pdf));
+document.querySelectorAll("[data-clear]").forEach(b => {
+  b.onclick = () => {
+    const kind = b.dataset.clear;
+
+    $("v-" + kind)
+      .querySelectorAll("input, select")
+      .forEach(i => i.value = "");
+
+    currentPage[kind] = 1;
+    showList(kind);
+  };
+});
+const filterGroups = {
+  users: ["uQ", "uRole", "uStatus"],
+  vacs: ["vQ", "vLevel", "vType", "vStatus"],
+  apps: ["aQ", "aLevel", "aVac", "aFrom", "aTo"]
+};
+
+Object.entries(filterGroups).forEach(([kind, ids]) => {
+  ids.forEach(id => {
+    $(id).addEventListener("input", () => {
+      currentPage[kind] = 1;
+
+      if (tab === kind) {
+        showList(kind);
+      }
+    });
+
+    $(id).addEventListener("change", () => {
+      currentPage[kind] = 1;
+
+      if (tab === kind) {
+        showList(kind);
+      }
+    });
+  });
+});
+$("fullBtn").onclick = fullPdf;
+async function refreshAll() {
+  await loadAll();
+
+  // Reset pagination
+  currentPage.users = 1;
+  currentPage.vacs = 1;
+  currentPage.apps = 1;
+
+  // Build CV count index
+  cvCounts = {};
+
+  apps.forEach(a => {
+    if (a.vid) {
+      cvCounts[a.vid] = (cvCounts[a.vid] || 0) + 1;
+    }
+  });
+
+  renderStats();
+  renderOverview();
+  fillVacSelect();
+
+  if (tab !== "overview") {
+    showList(tab);
+  }
+}
+$("refreshBtn").onclick = () => refreshAll().catch(e => { console.error(e); alert("Could not refresh."); });
+
+
+onAuthStateChanged(auth, async (u) => {
+  if (!u) {
+    $("msg").textContent = "Please log in with the admin account.";
+    $("loginLink").classList.remove("hidden");
+    return;
+  }
+
+  $("msg").textContent = "Checking admin permission...";
+
+  try {
+    const s = await getDoc(doc(db, "users", u.uid));
+
+    if (!s.exists()) {
+      $("msg").textContent = "User document not found in Firestore.";
+      console.error("Admin user document missing:", u.uid);
+      return;
+    }
+
+    const role = s.data().role;
+
+    console.log("Logged in UID:", u.uid);
+    console.log("User role:", role);
+
+    if (role !== "admin") {
+      $("msg").textContent = "Access denied. Your role is: " + role;
+      return;
+    }
+
+    $("msg").textContent = "Loading reports data...";
+
+    await refreshAll();
+
+    $("msg").textContent = "";
+    $("app").classList.remove("hidden");
+    setTab("overview");
+
+  } catch (e) {
+    console.error("Reports loading error:", e);
+    $("msg").textContent = "Error: " + e.message;
+  }
+});
+
+</script>
+</body>
+</html>

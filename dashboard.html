@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HireHub: Dashboard</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--text:#12232a;--muted:#5b6b72;--line:#e3e8ea;--accent:#0a5f5a;--accent2:#12938a;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#0e181a;--card:#162326;--text:#e8f0ef;--muted:#9bb0b2;--line:#25383b;--accent:#47bdb2;--accent2:#2fa59b;--on:#05201e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.meta{color:var(--muted);font-size:.9rem}
+.hidden{display:none}
+
+.shell{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+.side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px;padding:22px 14px;background:linear-gradient(180deg,#0a5f5a,#06403d);color:#fff}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.2rem;padding:0 8px 18px}
+.mark{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:#fff;color:#0a5f5a;font-weight:800}
+.menu{display:flex;flex-direction:column;gap:4px}
+.mi{width:100%;text-align:left;padding:10px 12px;border:0;border-radius:10px;background:transparent;color:rgba(255,255,255,.82);font:inherit;font-weight:600;cursor:pointer}
+.mi:hover{background:rgba(255,255,255,.1)}
+.mi.on{background:rgba(255,255,255,.18);color:#fff}
+.sidefoot{margin-top:auto;display:flex;flex-direction:column;gap:2px}
+.sidefoot a{color:rgba(255,255,255,.82);text-decoration:none;padding:9px 12px;border-radius:10px;font-weight:600}
+.sidefoot a:hover{background:rgba(255,255,255,.1);color:#fff}
+
+.main{padding:24px 28px 56px;min-width:0}
+.topbar{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+.topbar h1{margin:0;font-size:1.7rem}
+.chip{padding:7px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:.85rem;font-weight:600}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:20px}
+.stat{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 6%,var(--card)),var(--card));border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;padding:16px}
+.stat span{display:block;color:var(--muted);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.stat b{display:block;font-size:2rem;line-height:1.2;font-weight:800}
+.stat small{color:var(--muted);font-size:.8rem}
+
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:20px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.panel h2{margin:0 0 12px;font-size:1.02rem}
+.row{padding:10px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.hbar{display:flex;align-items:center;gap:10px;margin:10px 0;font-size:.88rem}
+.hbar .lab{flex:0 0 42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+.hbar i{display:block;height:12px;min-width:3px;border-radius:6px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.hbar .num{font-weight:700}
+.donutrow{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.donut{width:132px;height:132px;border-radius:50%;display:grid;place-items:center}
+.hole{width:84px;height:84px;border-radius:50%;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.hole b{font-size:1.5rem;line-height:1}
+.hole small{color:var(--muted);font-size:.7rem}
+.legend div{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:.9rem}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:10px}
+input,select{width:100%;min-height:40px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font:inherit}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th{background:color-mix(in srgb,var(--accent) 8%,var(--card));text-align:left;padding:10px 12px;font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);white-space:nowrap}
+td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:hover td{background:color-mix(in srgb,var(--accent) 5%,transparent)}
+.empty{padding:24px;text-align:center;color:var(--muted)}
+.notice{background:color-mix(in srgb,#f5a623 16%,var(--card));border:1px solid color-mix(in srgb,#f5a623 45%,var(--line));border-radius:12px;padding:12px 16px;margin-bottom:16px}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;padding:9px 16px;border:1px solid var(--accent);border-radius:10px;background:var(--accent);color:var(--on);font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+
+@media (max-width:820px){
+.shell{grid-template-columns:1fr}
+.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px 14px}
+.brand{padding:0 12px 0 0}
+.menu{flex-direction:row;flex-wrap:wrap}
+.sidefoot{margin-top:0;flex-direction:row;margin-left:auto}
+.main{padding:18px 14px 48px}
+}
+/* purple theme, same family as the homepage */
+.shell .side{background:linear-gradient(180deg,#3b32c4 0%,#2a2487 58%,#1d1a5e 100%)}
+.shell .mark{background:#fff;color:#4a3fd1}
+.shell .mi.on{background:rgba(255,255,255,.2)}
+.shell .topbar{background:linear-gradient(135deg,#2f2a86 0%,#4a3fd1 55%,#6a63f4 100%);color:#fff;border-radius:18px;padding:22px 26px;box-shadow:0 16px 36px rgba(74,63,209,.25)}
+.shell .topbar h1{color:#fff}
+.shell .topbar .meta{color:rgba(255,255,255,.82)}
+.shell .topbar .chip{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.32);color:#fff}
+.shell .hbar i{background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 60%,#fff))}
+</style>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div class="shell">
+<aside class="side">
+<div class="brand"><span class="mark">H</span> HireHub</div>
+<div class="menu" id="menu"></div>
+<div class="sidefoot">
+<a href="jobs.html">Browse jobs</a>
+<a href="#" id="logout">Log out</a>
+</div>
+</aside>
+
+<div class="main">
+<div class="topbar">
+<div><h1 id="pageTitle">Dashboard</h1><p class="meta" id="sub" style="margin:4px 0 0"></p></div>
+<div class="chip" id="chip"></div>
+</div>
+<p id="msg" class="meta">Checking...</p>
+<p id="loginLink" class="hidden"><a href="login.html">Go to login</a></p>
+<div id="content"></div>
+</div>
+</div>
+
+<script type="module">
+import { auth, db } from "./firebase.js";
+import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+  doc, getDoc, getDocs, collection, query, where, updateDoc
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => {
+  const e = document.createElement(tag);
+  Object.assign(e, props);
+  kids.forEach(k => e.append(k));
+  return e;
+};
+const LEVELS = ["Low", "Average", "Best"];
+const COLORS = ["#cfcaff", "#8b82ff", "#4a3fd1"];
+const pad = n => String(n).padStart(2, "0");
+const ymd = d => d ? d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) : "";
+const dateOf = x => (x && x.toDate) ? x.toDate() : null;
+const isOpen = v => !v.deadline || v.deadline >= ymd(new Date());
+const has = (s, q) => String(s || "").toLowerCase().includes(q);
+const countBy = (arr, f) => arr.reduce((m, x) => { const k = f(x); m[k] = (m[k] || 0) + 1; return m; }, {});
+const cvLink = a => /^https:\/\/res\.cloudinary\.com\//.test(a.cvUrl || "")
+  ? el("a", { href: a.cvUrl, target: "_blank", rel: "noopener noreferrer", textContent: a.cv || "Open CV" })
+  : (a.cv || "");
+const link = (text, href) => el("a", { className: "btn ghost", href, textContent: text });
+
+let me = null, role = null, view = "overview";
+const D = { vacs: [], apps: [], users: [] };
+
+/* ---------- data ---------- */
+async function loadData(uid) {
+  const col = n => collection(db, n);
+  const rows = s => s.docs.map(d => ({ ...d.data(), id: d.id }));
+  const newest = (x, y) => (dateOf(y.createdAt) || 0) - (dateOf(x.createdAt) || 0);
+  if (role === "company") {
+    const [v, a] = await Promise.all([
+      getDocs(query(col("vacancies"), where("ownerId", "==", uid))),
+      getDocs(query(col("applications"), where("companyId", "==", uid)))
+    ]);
+    D.vacs = rows(v); D.apps = rows(a);
+  } else if (role === "candidate") {
+    const [v, a] = await Promise.all([
+      getDocs(col("vacancies")),
+      getDocs(query(col("applications"), where("candidateId", "==", uid)))
+    ]);
+    D.vacs = rows(v); D.apps = rows(a);
+  } else if (role === "admin") {
+    const [u, v, a] = await Promise.all([getDocs(col("users")), getDocs(col("vacancies")), getDocs(col("applications"))]);
+    D.users = rows(u).filter(x => x.role !== "admin"); D.vacs = rows(v); D.apps = rows(a);
+  }
+  [D.vacs, D.apps, D.users].forEach(l => l.sort(newest));
+}
+
+/* ---------- building blocks ---------- */
+function statCards(list) {
+  return el("div", { className: "stats" }, ...list.map(s => el("div", { className: "stat" },
+    el("span", { textContent: s.label }),
+    el("b", { textContent: String(s.value) }),
+    el("small", { textContent: s.sub || "" }))));
+}
+function bars(title, entries) {
+  const max = Math.max(1, ...entries.map(e => e[1]));
+  const box = el("div", { className: "panel" }, el("h2", { textContent: title }));
+  entries.forEach(([label, n]) => box.append(el("div", { className: "hbar" },
+    el("span", { className: "lab", textContent: label }),
+    el("i", { style: "width:" + Math.round(n / max * 40) + "%" }),
+    el("span", { className: "num", textContent: String(n) }))));
+  if (!entries.length) box.append(el("div", { className: "empty", textContent: "No data yet." }));
+  return box;
+}
+function donut(title, counts) {
+  const total = LEVELS.reduce((s, l) => s + (counts[l] || 0), 0);
+  let acc = 0;
+  const stops = LEVELS.map((l, i) => {
+    const from = acc;
+    acc += total ? (counts[l] || 0) / total * 100 : 0;
+    return COLORS[i] + " " + from + "% " + acc + "%";
+  }).join(",");
+  const ring = el("div", { className: "donut", style: "background:" + (total ? "conic-gradient(" + stops + ")" : "var(--line)") },
+    el("div", { className: "hole" }, el("b", { textContent: String(total) }), el("small", { textContent: "total" })));
+  const legend = el("div", { className: "legend" }, ...LEVELS.map((l, i) =>
+    el("div", {}, el("i", { style: "background:" + COLORS[i] }), document.createTextNode(l + ": " + (counts[l] || 0)))));
+  return el("div", { className: "panel" }, el("h2", { textContent: title }), el("div", { className: "donutrow" }, ring, legend));
+}
+function recent(title, rows, line) {
+  const box = el("div", { className: "panel" }, el("h2", { textContent: title }));
+  if (!rows.length) box.append(el("div", { className: "empty", textContent: "Nothing here yet." }));
+  rows.forEach(r => {
+    const [a, b] = line(r);
+    box.append(el("div", { className: "row" }, el("strong", { textContent: a }), el("div", { className: "meta", textContent: b })));
+  });
+  return box;
+}
+function table(cols, rows) {
+  const head = el("thead", {}, el("tr", {}, ...cols.map(c => el("th", { textContent: c.h }))));
+  const body = el("tbody", {}, ...rows.map(r => el("tr", {}, ...cols.map(c => {
+    const v = c.f(r);
+    return v instanceof Node ? el("td", {}, v) : el("td", { textContent: v == null ? "" : String(v) });
+  }))));
+  return el("div", { className: "tablewrap" }, el("table", {}, head, body));
+}
+
+const VAC_COLS = [
+  { h: "Title", f: v => v.title }, { h: "Level", f: v => v.level }, { h: "Type", f: v => v.type },
+  { h: "Location", f: v => v.location }, { h: "Salary", f: v => v.salary || "" },
+  { h: "Apply by", f: v => v.deadline || "" }, { h: "Status", f: v => isOpen(v) ? "Open" : "Closed" },
+  { h: "CVs", f: v => D.apps.filter(a => a.vid === v.id).length }
+];
+
+const APP_STATUSES = [
+  "Applied",
+  "Under Review",
+  "Shortlisted",
+  "Interview Scheduled",
+  "Rejected",
+  "Hired"
+];
+
+function statusEditor(a) {
+  const select = el("select", {});
+
+  APP_STATUSES.forEach(status => {
+    select.append(el("option", {
+      value: status,
+      textContent: status
+    }));
+  });
+
+  select.value = APP_STATUSES.includes(a.status)
+    ? a.status
+    : "Applied";
+
+  const button = el("button", {
+    className: "btn",
+    textContent: "Update"
+  });
+
+  button.onclick = async () => {
+    const newStatus = select.value;
+
+    if (newStatus === (a.status || "Applied")) {
+      alert("No status change was made.");
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Saving...";
+
+    try {
+      await updateDoc(doc(db, "applications", a.id), {
+        status: newStatus
+      });
+
+      a.status = newStatus;
+
+      alert("Application status updated successfully!");
+
+      show("applicants");
+
+    } catch (error) {
+      console.error(error);
+      alert("Could not update status. Check Firestore Rules.");
+      button.disabled = false;
+      button.textContent = "Update";
+    }
+  };
+
+  return el("div", {
+    style: "display:grid;gap:7px;min-width:150px"
+  }, select, button);
+}
+
+function interviewScheduler(a) {
+  const wrap = el("div", {
+    style: "display:grid;gap:7px;min-width:190px"
+  });
+
+  const date = el("input", {
+    type: "date",
+    value: a.interviewDate || ""
+  });
+
+  const time = el("input", {
+    type: "time",
+    value: a.interviewTime || ""
+  });
+
+  const mode = el("select", {},
+    el("option", { value: "", textContent: "Select interview mode" }),
+    el("option", { value: "Online", textContent: "Online" }),
+    el("option", { value: "Offline", textContent: "Offline" })
+  );
+
+  mode.value = a.interviewMode || "";
+
+  const linkOrLocation = el("input", {
+    placeholder: "Meeting link or interview location",
+    value: a.interviewDetails || ""
+  });
+
+  const button = el("button", {
+    className: "btn",
+    textContent: a.interviewDate ? "Update Interview" : "Schedule Interview"
+  });
+
+  button.onclick = async () => {
+    if (!date.value || !time.value || !mode.value) {
+      alert("Please select interview date, time and mode.");
+      return;
+    }
+
+    if (!linkOrLocation.value.trim()) {
+      alert("Please enter the meeting link or interview location.");
+      return;
+    }
+
+    if (date.value < ymd(new Date())) {
+      alert("Please select a future date.");
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Saving...";
+
+    try {
+      await updateDoc(doc(db, "applications", a.id), {
+        interviewDate: date.value,
+        interviewTime: time.value,
+        interviewMode: mode.value,
+        interviewDetails: linkOrLocation.value.trim()
+      });
+
+      a.interviewDate = date.value;
+      a.interviewTime = time.value;
+      a.interviewMode = mode.value;
+      a.interviewDetails = linkOrLocation.value.trim();
+
+      alert("Interview scheduled successfully!");
+      show("applicants");
+
+    } catch (error) {
+      console.error(error);
+      alert("Could not schedule interview. Check Firestore Rules.");
+      button.disabled = false;
+      button.textContent = "Schedule Interview";
+    }
+  };
+
+  wrap.append(
+    date,
+    time,
+    mode,
+    linkOrLocation,
+    button
+  );
+
+  return wrap;
+}
+
+
+async function viewCandidateProfile(candidateId) {
+  try {
+    const snap = await getDoc(doc(db, "users", candidateId));
+
+    if (!snap.exists()) {
+      alert("Candidate profile not found.");
+      return;
+    }
+
+    const p = snap.data();
+
+    const overlay = el("div", {
+      style: `
+        position:fixed;
+        inset:0;
+        background:rgba(0,0,0,.65);
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        z-index:9999;
+        padding:20px;
+      `
+    });
+
+    const modal = el("div", {
+      className: "panel",
+      style: `
+        width:100%;
+        max-width:550px;
+        max-height:85vh;
+        overflow-y:auto;
+        background:var(--card);
+        padding:25px;
+        border-radius:16px;
+      `
+    });
+
+    const details = [
+      ["Full Name", p.name],
+      ["Email", p.email],
+      ["Phone", p.phone],
+      ["Address", p.address],
+      ["Education", p.education],
+      ["Skills", p.skills],
+      ["Experience", p.experience]
+    ];
+
+    modal.append(
+      el("h2", { textContent: "Candidate Profile" }),
+      el("p", {
+        className: "meta",
+        textContent: "Candidate details and professional information"
+      })
+    );
+
+    details.forEach(([label, value]) => {
+      modal.append(
+        el("div", {
+          style: "margin:15px 0"
+        },
+          el("strong", { textContent: label }),
+          el("p", {
+            style: "margin:5px 0;white-space:pre-wrap",
+            textContent: value || "Not provided"
+          })
+        )
+      );
+    });
+
+    const close = el("button", {
+      className: "btn",
+      textContent: "Close"
+    });
+
+    close.onclick = () => overlay.remove();
+
+    modal.append(close);
+    overlay.append(modal);
+
+    overlay.onclick = e => {
+      if (e.target === overlay) overlay.remove();
+    };
+
+    document.body.append(overlay);
+
+  } catch (error) {
+    console.error(error);
+    alert("Could not load candidate profile.");
+  }
+}
+
+async function viewCompanyProfile(companyId) {
+  try {
+    if (!companyId) {
+      alert("Company information is not available.");
+      return;
+    }
+
+    const snap = await getDoc(doc(db, "users", companyId));
+
+    if (!snap.exists()) {
+      alert("Company profile not found.");
+      return;
+    }
+
+    const p = snap.data();
+
+    if (p.role !== "company") {
+      alert("Invalid company profile.");
+      return;
+    }
+
+    const overlay = el("div", {
+      style: `
+        position:fixed;
+        inset:0;
+        background:rgba(0,0,0,.65);
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        z-index:9999;
+        padding:20px;
+      `
+    });
+
+    const modal = el("div", {
+      className: "panel",
+      style: `
+        width:100%;
+        max-width:550px;
+        max-height:85vh;
+        overflow-y:auto;
+        background:var(--card);
+        padding:25px;
+        border-radius:16px;
+      `
+    });
+
+    const details = [
+      ["Company Name", p.name],
+      ["Email", p.email],
+      ["Phone", p.phone],
+      ["Website", p.website],
+      ["Address", p.address],
+      ["About Company", p.description]
+    ];
+
+    modal.append(
+      el("h2", { textContent: "Company Profile" }),
+      el("p", {
+        className: "meta",
+        textContent: "Company information"
+      })
+    );
+
+    details.forEach(([label, value]) => {
+      modal.append(
+        el("div", {
+          style: "margin:15px 0"
+        },
+          el("strong", { textContent: label }),
+          el("p", {
+            style: "margin:5px 0;white-space:pre-wrap",
+            textContent: value || "Not provided"
+          })
+        )
+      );
+    });
+
+    const close = el("button", {
+      className: "btn",
+      textContent: "Close"
+    });
+
+    close.onclick = () => overlay.remove();
+
+    modal.append(close);
+    overlay.append(modal);
+
+    overlay.onclick = e => {
+      if (e.target === overlay) overlay.remove();
+    };
+
+    document.body.append(overlay);
+
+  } catch (error) {
+    console.error(error);
+    alert("Could not load company profile. Check Firestore Rules.");
+  }
+}
+
+function companyProfileButton(a) {
+  return el("button", {
+    className: "btn",
+    textContent: "View Company",
+    onclick: () => viewCompanyProfile(a.companyId)
+  });
+}
+
+
+function profileButton(a) {
+  return el("button", {
+    className: "btn",
+    textContent: "View Profile",
+    onclick: () => viewCandidateProfile(a.candidateId)
+  });
+}
+const APP_COLS = [
+  { h: "Candidate", f: a => a.name },
+{ h: "Profile", f: a => profileButton(a) },
+  { h: "Email", f: a => a.email },
+  { h: "Level", f: a => a.level },
+  { h: "Applied for", f: a => a.vtitle },
+  { h: "Skills / experience", f: a => a.exp },
+  { h: "CV", f: cvLink },
+  { h: "Date", f: a => ymd(dateOf(a.createdAt)) },
+  { h: "Interview", f: a => interviewScheduler(a) },
+  { h: "Application Status", f: a => statusEditor(a) }
+];
+
+
+
+const MY_COLS = [
+  { h: "Job", f: a => a.vtitle },
+  { h: "Company", f: a => companyProfileButton(a) },
+  { h: "Your level", f: a => a.level },
+  { h: "CV", f: cvLink },
+  
+{ h: "Applied on", f: a => ymd(dateOf(a.createdAt)) },
+{
+  h: "Interview Details",
+  f: a => a.interviewDate
+    ? [
+        a.interviewDate,
+        a.interviewTime,
+        a.interviewMode,
+        a.interviewDetails
+      ].filter(Boolean).join(" · ")
+    : "Not scheduled"
+},
+{ h: "Application Status", f: a => a.status || "Applied" }
+
+];
+
+
+function companyProfile() {
+  const root = el("div", { className: "panel" });
+
+  const name = el("input", {
+    placeholder: "Company Name",
+    value: me.name || ""
+  });
+
+  const email = el("input", {
+    placeholder: "Email",
+    value: me.email || "",
+    disabled: true
+  });
+
+  const phone = el("input", {
+    placeholder: "Phone Number",
+    value: me.phone || ""
+  });
+
+  const website = el("input", {
+    placeholder: "Company Website",
+    value: me.website || ""
+  });
+
+  const address = el("input", {
+    placeholder: "Company Address",
+    value: me.address || ""
+  });
+
+  const description = el("textarea", {
+    placeholder: "About Your Company",
+    value: me.description || ""
+  });
+
+  const button = el("button", {
+    className: "btn",
+    textContent: "Save Company Profile"
+  });
+
+  button.onclick = async () => {
+    if (!name.value.trim()) {
+      alert("Please enter your company name.");
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Saving...";
+
+    try {
+      await updateDoc(doc(db, "users", auth.currentUser.uid), {
+        name: name.value.trim(),
+        phone: phone.value.trim(),
+        website: website.value.trim(),
+        address: address.value.trim(),
+        description: description.value.trim()
+      });
+
+      me.name = name.value.trim();
+      me.phone = phone.value.trim();
+      me.website = website.value.trim();
+      me.address = address.value.trim();
+      me.description = description.value.trim();
+
+      $("chip").textContent = me.name + " · " + role;
+      $("sub").textContent = "Welcome back, " + me.name + ".";
+
+      alert("Company profile updated successfully!");
+    } catch (error) {
+      console.error(error);
+      alert("Could not update company profile.");
+    }
+
+    button.disabled = false;
+    button.textContent = "Save Company Profile";
+  };
+
+  root.append(
+    el("h2", { textContent: "Company Profile" }),
+    name,
+    email,
+    phone,
+    website,
+    address,
+    description,
+    button
+  );
+
+  return root;
+}
+
+
+/* ---------- views ---------- */
+const VIEWS = {
+  company: {
+    profile() {
+  return companyProfile();
+},
+    overview() {
+      const open = D.vacs.filter(isOpen).length;
+      const week = Date.now() - 7 * 864e5;
+      const fresh = D.apps.filter(a => (dateOf(a.createdAt) || 0) > week).length;
+      const best = D.apps.filter(a => a.level === "Best").length;
+      const top = D.vacs.map(v => [v.title, D.apps.filter(a => a.vid === v.id).length]).sort((a, b) => b[1] - a[1]).slice(0, 5);
+      const root = el("div");
+      if (me.approved !== true) root.append(el("div", { className: "notice", textContent: "Your company account is waiting for approval. You can post vacancies after the admin approves it." }));
+      root.append(statCards([
+        { label: "My vacancies", value: D.vacs.length, sub: open + " open · " + (D.vacs.length - open) + " closed" },
+        { label: "CVs received", value: D.apps.length, sub: D.vacs.length ? (D.apps.length / D.vacs.length).toFixed(1) + " per vacancy" : "no vacancies yet" },
+        { label: "Best-level CVs", value: best, sub: "highly skilled candidates" },
+        { label: "New this week", value: fresh, sub: "CVs in the last 7 days" }
+      ]));
+      root.append(el("div", { className: "grid2" },
+        donut("CVs by candidate level", countBy(D.apps, a => a.level || "Low")),
+        bars("Top vacancies by CVs", top),
+        recent("Latest applicants", D.apps.slice(0, 5), a => [a.name + " (" + a.level + ")", "applied for " + a.vtitle + " · " + ymd(dateOf(a.createdAt))])));
+      root.append(el("div", { className: "actions" }, el("a", { className: "btn", href: "jobs.html", textContent: "Post a new vacancy" })));
+      return root;
+    },
+    vacancies() {
+      return D.vacs.length ? table(VAC_COLS, D.vacs) : el("div", { className: "panel empty", textContent: "You have not posted any vacancy yet." });
+    },
+    applicants() {
+      const root = el("div");
+      const q = el("input", { placeholder: "Search name, email or skills" });
+      const lv = el("select", {}, el("option", { value: "", textContent: "All levels" }), ...LEVELS.map(l => el("option", { value: l, textContent: l })));
+      const vs = el("select", {}, el("option", { value: "", textContent: "All vacancies" }), ...D.vacs.map(v => el("option", { value: v.id, textContent: v.title })));
+      const count = el("p", { className: "meta" });
+      const holder = el("div");
+      const draw = () => {
+        const s = q.value.trim().toLowerCase();
+        const rows = D.apps.filter(a => (!lv.value || a.level === lv.value) && (!vs.value || a.vid === vs.value)
+          && (!s || has(a.name, s) || has(a.email, s) || has(a.exp, s)));
+        count.textContent = rows.length + " CVs match";
+        holder.textContent = "";
+        holder.append(rows.length ? table(APP_COLS, rows) : el("div", { className: "empty", textContent: "No CVs match these filters." }));
+      };
+      [q, lv, vs].forEach(i => { i.oninput = draw; i.onchange = draw; });
+      root.append(el("div", { className: "filters" }, q, lv, vs), count, holder);
+      draw();
+      return root;
+    }
+  },
+  candidate: {
+    overview() {
+      const companies = new Set(D.apps.map(a => a.companyId)).size;
+      const open = D.vacs.filter(isOpen).length;
+      const last = D.apps[0] ? ymd(dateOf(D.apps[0].createdAt)) : "none yet";
+      const root = el("div");
+      root.append(statCards([
+        { label: "Applications sent", value: D.apps.length, sub: "last one: " + last },
+        { label: "Companies applied to", value: companies, sub: "different companies" },
+        { label: "Open vacancies", value: open, sub: "available right now" }
+      ]));
+      root.append(el("div", { className: "grid2" },
+        recent("My latest applications", D.apps.slice(0, 5), a => [a.vtitle, "as " + a.level + " · " + ymd(dateOf(a.createdAt))])));
+      root.append(el("div", { className: "actions" }, el("a", { className: "btn", href: "jobs.html", textContent: "Browse jobs and apply" })));
+      return root;
+    },
+    applications() {
+      return D.apps.length ? table(MY_COLS, D.apps) : el("div", { className: "panel empty", textContent: "You have not applied for any job yet." });
+    },
+    profile() {
+  const root = el("div", { className: "panel" });
+
+  const name = el("input", {
+    placeholder: "Full Name",
+    value: me.name || ""
+  });
+
+  const phone = el("input", {
+    placeholder: "Phone Number",
+    value: me.phone || ""
+  });
+
+  const address = el("input", {
+    placeholder: "Address",
+    value: me.address || ""
+  });
+
+  const education = el("textarea", {
+    placeholder: "Education",
+    value: me.education || ""
+  });
+
+  const skills = el("textarea", {
+    placeholder: "Skills (e.g. HTML, CSS, JavaScript)",
+    value: me.skills || ""
+  });
+
+  const experience = el("textarea", {
+    placeholder: "Experience",
+    value: me.experience || ""
+  });
+
+  const button = el("button", {
+    className: "btn",
+    textContent: "Save Profile"
+  });
+
+  button.onclick = async () => {
+    if (!name.value.trim()) {
+      alert("Please enter your name.");
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Saving...";
+
+    try {
+      await updateDoc(doc(db, "users", auth.currentUser.uid), {
+        name: name.value.trim(),
+        phone: phone.value.trim(),
+        address: address.value.trim(),
+        education: education.value.trim(),
+        skills: skills.value.trim(),
+        experience: experience.value.trim()
+      });
+
+      me.name = name.value.trim();
+      me.phone = phone.value.trim();
+      me.address = address.value.trim();
+      me.education = education.value.trim();
+      me.skills = skills.value.trim();
+      me.experience = experience.value.trim();
+
+      $("chip").textContent = me.name + " · " + role;
+      alert("Profile updated successfully!");
+    } catch (error) {
+      console.error(error);
+      alert("Could not update profile.");
+    }
+
+    button.disabled = false;
+    button.textContent = "Save Profile";
+  };
+
+  root.append(
+    el("h2", { textContent: "My Profile" }),
+    name,
+    phone,
+    address,
+    education,
+    skills,
+    experience,
+    button
+  );
+
+  return root;
+},
+
+    savedJobs() {
+  const savedIds = new Set(
+    (me.bookmarks || []).map(String)
+  );
+
+  // Current Firestore document IDs
+  const saved = D.vacs.filter(v => savedIds.has(String(v.id)));
+
+  // Support older temporary IDs (1000, 1001, ...)
+  D.vacs.forEach((v, i) => {
+    if (savedIds.has(String(1000 + i)) &&
+        !saved.some(x => x.id === v.id)) {
+      saved.push(v);
+    }
+  });
+
+  if (!saved.length) {
+    return el("div", {
+      className: "panel empty",
+      textContent: "You have not saved any jobs yet. Browse jobs and click Save."
+    });
+  }
+
+  const root = el("div");
+  root.append(el("div", {
+    className: "meta",
+    textContent: saved.length + " saved job(s)"
+  }));
+
+  saved.forEach(v => {
+    root.append(el("div", { className: "panel", style: "margin-top:12px" },
+      el("h2", { textContent: v.title || "Untitled job" }),
+      el("p", {
+        className: "meta",
+        textContent: (v.company || "Company") + " · " +
+          (v.location || "Location not set") + " · " +
+          (v.type || "")
+      }),
+      el("p", {
+        textContent: "Level: " + (v.level || "Not specified")
+      }),
+      el("p", {
+        className: "meta",
+        textContent: v.salary ? "Salary: " + v.salary : ""
+      }),
+      el("a", {
+        className: "btn",
+        href: "jobs.html",
+        textContent: "View Jobs"
+      })
+    ));
+  });
+
+  return root;
+},
+
+  },
+  
+  
+admin: {
+  
+  overview() {
+  const root = el("div");
+
+  const companies = D.users.filter(u => u.role === "company");
+  const candidates = D.users.filter(u => u.role === "candidate");
+
+  // Statistics Cards
+  root.append(
+    statCards([
+      { label: "Total Companies", value: companies.length },
+      { label: "Approved Companies", value: companies.filter(u => u.approved === true).length },
+      { label: "Pending Companies", value: companies.filter(u => u.approved !== true).length },
+      { label: "Total Candidates", value: candidates.length }
+    ])
+  );
+
+  // Pie / Donut Chart
+  const levelCounts = {
+    Low: 0,
+    Medium: 0,
+    High: 0
+  };
+
+  candidates.forEach(u => {
+    const level = u.level || "Low";
+    if (levelCounts[level] !== undefined) {
+      levelCounts[level]++;
+    }
+  });
+
+  root.append(
+    donut("Candidates by Level", levelCounts)
+  );
+
+  // Quick Actions
+  const actionsPanel = el("div", { className: "panel" });
+  actionsPanel.append(
+    el("h3", { textContent: "Quick Actions" })
+  );
+
+  const actions = el("div", { className: "actions" });
+
+  [
+    ["Reports and PDF", "reports.html"],
+    ["Approve Companies", "admin.html"],
+    ["Mailbox (POP3)", "admin.html"],
+    ["Contact Page", "contact.html"]
+  ].forEach(([label, page]) => {
+    actions.append(
+      el("a", {
+        className: "btn",
+        href: page,
+        textContent: label
+      })
+    );
+  });
+
+  actionsPanel.append(actions);
+  root.append(actionsPanel);
+
+  return root;
+},
+
+
+  candidates() {
+    const candidates = D.users.filter(u => u.role === "candidate");
+
+    const cols = [
+      { h: "Name", f: u => u.name || "N/A" },
+      { h: "Email", f: u => u.email || "N/A" },
+      {
+        h: "Profile",
+        f: u => el("button", {
+          className: "btn",
+          textContent: "View Profile",
+          onclick: () => viewCandidateProfile(u.id)
+        })
+      }
+    ];
+
+    return candidates.length
+      ? table(cols, candidates)
+      : el("div", {
+          className: "panel empty",
+          textContent: "No candidates found."
+        });
+  },
+
+  companies() {
+    const companies = D.users.filter(u => u.role === "company");
+
+    const cols = [
+      { h: "Company", f: u => u.name || "N/A" },
+      { h: "Email", f: u => u.email || "N/A" },
+      { h: "Phone", f: u => u.phone || "N/A" },
+      {
+        h: "Website",
+        f: u => u.website || "N/A"
+      },
+      {
+        h: "Approval Status",
+        f: u => u.approved === true ? "Approved" : "Pending"
+      },
+      {
+        h: "Action",
+        f: u => {
+          const button = el("button", {
+            className: "btn",
+            textContent: u.approved === true ? "Reject" : "Approve"
+          });
+
+          button.onclick = async () => {
+            const approve = u.approved !== true;
+
+            if (!confirm(
+              approve
+                ? "Approve this company?"
+                : "Reject this company?"
+            )) return;
+
+            button.disabled = true;
+
+            try {
+              await updateDoc(doc(db, "users", u.id), {
+                approved: approve
+              });
+
+              u.approved = approve;
+              alert(approve
+                ? "Company approved successfully!"
+                : "Company approval removed.");
+
+              show("companies");
+
+            } catch (error) {
+              console.error(error);
+              alert("Could not update company approval.");
+              button.disabled = false;
+            }
+          };
+
+          return button;
+        }
+      }
+    ];
+
+    return companies.length
+      ? table(cols, companies)
+      : el("div", {
+          className: "panel empty",
+          textContent: "No companies found."
+        });
+  }
+}
+};
+
+const MENU = {
+  company: [
+  ["overview", "Overview"],
+  ["profile", "Company Profile"],
+  ["vacancies", "My vacancies"],
+  ["applicants", "Applicants"]
+],
+ candidate: [
+  ["overview", "Overview"],
+  ["profile", "My Profile"],
+  ["applications", "My applications"],
+  ["savedJobs", "♥ Saved Jobs"]
+  ],
+  admin: [
+  ["overview", "Overview"],
+  ["companies", "Manage Companies"],
+  ["candidates", "Manage Candidates"]
+]
+};
+
+function show(v) {
+  view = v;
+  const menu = $("menu");
+  menu.textContent = "";
+  MENU[role].forEach(([k, label]) => menu.append(el("button", { className: "mi" + (k === view ? " on" : ""), textContent: label, onclick: () => show(k) })));
+  $("pageTitle").textContent = (MENU[role].find(x => x[0] === v) || [v, "Dashboard"])[1];
+  const c = $("content");
+  c.textContent = "";
+  c.append(VIEWS[role][v]());
+}
+
+$("logout").onclick = async (e) => {
+  e.preventDefault();
+  await signOut(auth);
+  location.reload();
+};
+
+onAuthStateChanged(auth, async (u) => {
+  if (!u) {
+    $("msg").textContent = "Please log in to see your dashboard.";
+    $("loginLink").classList.remove("hidden");
+    return;
+  }
+  try {
+    const s = await getDoc(doc(db, "users", u.uid));
+    me = s.exists() ? s.data() : null;
+  } catch (e) {}
+  role = me ? me.role : null;
+  if (!role || !MENU[role]) { $("msg").textContent = "No dashboard is available for this account."; return; }
+  $("chip").textContent = (me.name || u.email) + " · " + role;
+  $("sub").textContent = "Welcome back, " + (me.name || "there") + ".";
+  $("msg").textContent = "Loading your data...";
+  try {
+    await loadData(u.uid);
+  } catch (e) {
+    console.error(e);
+    $("msg").textContent = "Could not load your data. Check your connection and the Firestore rules.";
+    return;
+  }
+  $("msg").textContent = "";
+  show("overview");
+});
+</script>
+</body>
+</html>

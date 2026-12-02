@@ -4,41 +4,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HireHub: Admin</title>
-<style>
-:root{--bg:#f6f7f9;--card:#fff;--text:#12232a;--muted:#5b6b72;--line:#e3e8ea;--accent:#0a5f5a;--on:#fff}
-@media (prefers-color-scheme:dark){:root{--bg:#0e181a;--card:#162326;--text:#e8f0ef;--muted:#9bb0b2;--line:#25383b;--accent:#47bdb2;--on:#05201e}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:900px;margin:0 auto;padding:20px 16px}
-h1{margin:0 0 4px;font-size:1.6rem}
-.meta{color:var(--muted);font-size:.9rem}
-a{color:var(--accent)}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:16px}
-.app{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-top:1px solid var(--line)}
-.app:first-child{border-top:0}
-.actions{display:flex;align-items:center;gap:10px}
-.btn{padding:9px 16px;border:1px solid var(--accent);border-radius:10px;background:var(--accent);color:var(--on);font:inherit;font-weight:600;cursor:pointer}
-.btn.ghost{background:transparent;color:var(--accent)}
-.btn:disabled{opacity:.6;cursor:not-allowed}
-.badge{padding:3px 10px;border-radius:999px;font-size:.8rem;font-weight:600;border:1px solid var(--line)}
-.badge.ok{color:var(--accent)}
-.empty{padding:24px;text-align:center;color:var(--muted)}
-.hidden{display:none}
-</style>
 <link rel="stylesheet" href="theme.css">
 </head>
 <body>
 <div class="wrap">
 <h1>Admin</h1>
-<p class="meta">Approve a company only after you have checked its website and phone number. <a href="jobs.html">Back to site</a> · <a href="report.html">Reports and CV list</a></p>
+<div style="margin: 20px 0;">
+  <a href="reports.html"
+     style="
+       display: inline-block;
+       background: #2563eb;
+       color: white;
+       padding: 12px 25px;
+       border-radius: 8px;
+       text-decoration: none;
+       font-weight: bold;
+       font-size: 16px;
+     ">
+    📊 View Reports
+  </a>
+</div>
+
+  <p class="meta">
+    Approve a company only after you have checked its website and phone number.
+    <a href="jobs.html">Back to site</a>
+  </p>
 <p id="msg" class="meta">Checking...</p>
 <p id="loginLink" class="hidden"><a href="login.html">Go to login</a></p>
 <div id="panel" class="panel hidden"><div id="list"></div></div>
-<div id="inboxPanel" class="panel hidden">
-<h2 style="margin:0 0 10px;font-size:1.1rem">Mailbox (POP3)</h2>
-<button class="btn" id="inboxBtn">Load latest 10 messages</button>
-<div id="inbox" style="margin-top:12px"></div>
-</div>
 <div id="inboxPanel" class="panel hidden">
 <h2 style="margin:0 0 10px;font-size:1.1rem">Mailbox (POP3)</h2>
 <button class="btn" id="inboxBtn">Load latest 10 messages</button>
