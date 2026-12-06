@@ -4,122 +4,506 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HireHub: Reports</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
-:root{--bg:#f6f7f9;--card:#fff;--text:#12232a;--muted:#5b6b72;--line:#e3e8ea;--accent:#0a5f5a;--on:#fff}
-@media (prefers-color-scheme:dark){:root{--bg:#0e181a;--card:#162326;--text:#e8f0ef;--muted:#9bb0b2;--line:#25383b;--accent:#47bdb2;--on:#05201e}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 48px}
-a{color:var(--accent)}
-.meta{color:var(--muted);font-size:.9rem}
-.hidden{display:none}
-.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:6px 0 18px;border-bottom:1px solid var(--line);margin-bottom:20px}
-.top .links{display:flex;gap:18px}
-.top .links a{text-decoration:none;font-weight:600;color:var(--text)}
-.titlebar{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:18px}
-.titlebar h1{margin:0;font-size:1.8rem}
-.btn{padding:9px 16px;border:1px solid var(--accent);border-radius:10px;background:var(--accent);color:var(--on);font:inherit;font-weight:600;cursor:pointer}
-.btn.ghost{background:transparent;color:var(--accent)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:6px 0 22px}
-.stat{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;padding:16px}
-.stat span{display:block;color:var(--muted);font-size:.82rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
-.stat b{display:block;font-size:2rem;line-height:1.2;font-weight:800}
-.stat small{color:var(--muted);font-size:.8rem}
-nav{display:flex;gap:24px;border-bottom:1px solid var(--line);margin-bottom:20px;overflow-x:auto}
-nav button{flex:none;padding:12px 2px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:transparent;color:var(--muted);font:inherit;font-weight:600;cursor:pointer}
-nav button.on{color:var(--accent);border-bottom-color:var(--accent)}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
-.panel h2{margin:0 0 12px;font-size:1.05rem}
-.hbar{display:flex;align-items:center;gap:10px;margin:10px 0;font-size:.88rem}
-.hbar .lab{flex:0 0 42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
-.hbar i{display:block;height:12px;min-width:3px;border-radius:6px;background:var(--accent)}
-.hbar .num{font-weight:700}
-.toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}
-.toolbar h2{margin:0;font-size:1.15rem}
-.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:10px}
-input,select{width:100%;min-height:40px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font:inherit}
-.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
-table{width:100%;border-collapse:collapse;font-size:.88rem}
-th{background:color-mix(in srgb,var(--accent) 8%,var(--card));text-align:left;padding:10px 12px;font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);white-space:nowrap}
-td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
-tbody tr:hover td{background:color-mix(in srgb,var(--accent) 5%,transparent)}
-.empty{padding:26px;text-align:center;color:var(--muted)}
-@media print{.noprint{display:none!important}body{background:#fff}}
+:root {
+  --brand: #4e44ce;
+  --brand-dark: #3b32ad;
+  --brand-light: #6d63e8;
+  --deep: #271f73;
+  --night: #1c1842;
+  --soft: #efeeff;
+  --soft-border: #dad6ff;
+  --ink: #1e2038;
+  --ink-2: #4c4e6b;
+  --muted: #767896;
+  --line: #e6e6f2;
+  --bg: #f7f7fc;
+  --card: #ffffff;
+  --accent: #4e44ce;
+  --on: #ffffff;
+  --shadow-card: 0 4px 20px rgba(30, 32, 56, 0.06);
+  --shadow-hover: 0 12px 28px rgba(78, 68, 206, 0.12);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.6 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--brand); }
+.meta { color: var(--muted); font-size: 0.88rem; }
+.hidden { display: none !important; }
+.container { width: 100%; max-width: 100%; margin: 0; padding: 0 clamp(24px, 4vw, 56px); }
+
+/* Full-Width Top Navbar (Exact Match with index.html & jobs.html) */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 2px 12px rgba(28, 24, 66, 0.04);
+}
+.nav-inner {
+  width: 100%;
+  padding: 0 0 0 clamp(24px, 4vw, 56px);
+  min-height: 68px;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 20px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  font-weight: 800;
+  font-size: 1.55rem;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+  color: var(--brand);
+}
+.brand span { color: var(--ink); }
+.nav-right { display: flex; align-items: center; gap: 8px; }
+.navlink {
+  padding: 10px 15px;
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.15s;
+}
+.navlink:hover, .navlink.on { color: var(--brand); }
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 28px;
+  margin-left: 10px;
+  background: var(--brand);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+.nav-cta:hover { background: var(--brand-dark); }
+
+/* Corporate Page Banner */
+.page-banner {
+  width: 100%;
+  padding: 44px 0;
+  background:
+    linear-gradient(90deg, rgba(24, 19, 68, 0.92) 0%, rgba(43, 35, 122, 0.82) 60%, rgba(78, 68, 206, 0.65) 100%),
+    url("https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1920&q=80") center/cover no-repeat;
+  color: #fff;
+}
+.banner-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+.banner-box {
+  padding-left: 20px;
+  border-left: 4px solid var(--brand-light);
+  animation: slideInLeft 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.banner-box h1 {
+  margin: 0 0 6px;
+  font-size: clamp(1.85rem, 3.2vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.banner-box p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.96rem;
+}
+.banner-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  animation: fadeSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.main-wrap { padding: 32px 0 68px; }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: var(--brand);
+  color: #fff;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s, transform 0.1s;
+}
+.btn:hover { background: var(--brand-dark); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn.ghost { background: #fff; color: var(--ink); border-color: var(--line); }
+.btn.ghost:hover { background: var(--soft); color: var(--brand); border-color: var(--soft-border); }
+.btn.banner-ghost {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.32);
+  color: #fff;
+}
+.btn.banner-ghost:hover { background: rgba(255, 255, 255, 0.24); }
+.btn.banner-white { background: #fff; color: var(--deep); font-weight: 700; }
+.btn.banner-white:hover { background: #f4f3ff; }
+
+/* KPI Stat Cards */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 18px;
+  margin-bottom: 26px;
+}
+.stat {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--brand);
+  border-radius: 8px;
+  padding: 20px 22px;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.stat:nth-child(1) { animation-delay: 0.05s; }
+.stat:nth-child(2) { animation-delay: 0.11s; }
+.stat:nth-child(3) { animation-delay: 0.17s; }
+.stat:nth-child(4) { animation-delay: 0.23s; }
+.stat:nth-child(5) { animation-delay: 0.29s; }
+.stat:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+.stat span { display: block; color: var(--muted); font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+.stat b { display: block; font-size: 2.05rem; line-height: 1.25; font-weight: 800; color: var(--ink); margin: 4px 0; }
+.stat small { color: var(--brand); font-size: 0.82rem; font-weight: 600; }
+
+/* Report Tabs */
+nav#tabs {
+  display: flex;
+  gap: 6px;
+  background: #fff;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin-bottom: 22px;
+  overflow-x: auto;
+  box-shadow: var(--shadow-card);
+}
+nav#tabs button {
+  flex: none;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+nav#tabs button:hover { color: var(--brand); background: var(--soft); }
+nav#tabs button.on { background: var(--brand); color: #fff; }
+
+/* Panels & Bar Charts */
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+.panel {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--brand);
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+  animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.panel h2 { margin: 0 0 16px; font-size: 1.08rem; font-weight: 700; color: var(--ink); }
+.hbar { display: flex; align-items: center; gap: 10px; margin: 12px 0; font-size: 0.88rem; }
+.hbar .lab { flex: 0 0 42%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-2); font-weight: 500; }
+.hbar i { display: block; height: 12px; min-width: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--brand), var(--brand-light)); }
+.hbar .num { font-weight: 700; color: var(--ink); }
+
+/* Section Card Wrapper for Tables */
+.report-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--brand);
+  border-radius: 8px;
+  padding: 24px 26px;
+  box-shadow: var(--shadow-card);
+  animation: fadeSlideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.toolbar h2 { margin: 0; font-size: 1.2rem; font-weight: 700; color: var(--ink); }
+.filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 12px; }
+input, select {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9rem;
+}
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(78, 68, 206, 0.14);
+}
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; margin-top: 10px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+th {
+  background: var(--soft);
+  text-align: left;
+  padding: 12px 14px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--deep);
+  white-space: nowrap;
+}
+td { padding: 12px 14px; border-top: 1px solid var(--line); vertical-align: top; color: var(--ink-2); }
+tbody tr:hover td { background: #faf9ff; }
+.empty { padding: 32px; text-align: center; color: var(--muted); }
+
+/* Multi-Column Corporate Footer */
+.footer {
+  width: 100%;
+  background: var(--night);
+  color: rgba(255, 255, 255, 0.72);
+  padding-top: 48px;
+}
+.foot-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; padding-bottom: 36px; }
+.footer h4 { margin: 0 0 14px; color: #fff; font-size: 1.02rem; font-weight: 700; }
+.foot-links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 9px; font-size: 0.88rem; }
+.foot-links a { color: rgba(255, 255, 255, 0.72); text-decoration: none; transition: color 0.15s, padding-left 0.15s; }
+.foot-links a:hover { color: #fff; padding-left: 4px; }
+.foot-bottom { border-top: 1px solid rgba(255, 255, 255, 0.1); padding: 18px 0; font-size: 0.84rem; }
+.foot-bottom .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+/* PowerPoint-Style Animations */
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-36px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 900px) {
+  .foot-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 760px) {
+  .nav-inner { flex-wrap: wrap; padding: 12px 20px; }
+  .nav-right { width: 100%; overflow-x: auto; }
+  .nav-cta { padding: 10px 18px; margin-left: 0; }
+  .foot-grid { grid-template-columns: 1fr; }
+}
+@media print {
+  .noprint, .navbar, .page-banner, nav#tabs, .filters, .footer { display: none !important; }
+  body { background: #fff !important; color: #000 !important; }
+  .main-wrap { padding: 0 !important; }
+  .container { padding: 0 12px !important; }
+  #printArea { display: block !important; }
+  #app { display: none !important; }
+  table { width: 100%; border-collapse: collapse; font-size: 11px; margin-bottom: 18px; }
+  th { background: #4e44ce !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 6px 8px; }
+  td { border-bottom: 1px solid #ddd; padding: 6px 8px; }
+  h2 { font-size: 15px; margin: 16px 0 6px; color: #1e2038; }
+}
+#printArea { display: none; }
 </style>
-<link rel="stylesheet" href="theme.css">
+</head>
 </head>
 <body>
-<div class="wrap">
 
-<header class="top noprint">
-<span class="logo">HireHub</span>
-<div class="links"><a href="jobs.html">Jobs</a><a href="admin.html">Admin</a><a href="contact.html">Contact</a></div>
+<!-- Full-Width Corporate Top Navbar -->
+<header class="navbar noprint">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">Hire<span>Hub</span></a>
+    <div class="nav-right">
+      <a class="navlink" href="index.html">Home</a>
+      <a class="navlink" href="jobs.html">Find Jobs</a>
+      <a class="navlink" href="dashboard.html">Dashboard</a>
+      <a class="navlink" href="admin.html">Admin</a>
+      <a class="navlink on" href="reports.html">Reports</a>
+      <a class="nav-cta" href="contact.html">Contact →</a>
+    </div>
+  </div>
 </header>
 
-<div class="titlebar">
-<div><h1>Reports</h1><p class="meta" style="margin:4px 0 0">Users, vacancies and CVs at a glance. Filter any list and download it as a PDF.</p></div>
-<div class="noprint"><button class="btn ghost" id="refreshBtn">Refresh</button> <button class="btn" id="fullBtn">Download full report (PDF)</button></div>
-</div>
-
-<p id="msg" class="meta">Checking...</p>
-<p id="loginLink" class="hidden"><a href="login.html">Go to login</a></p>
-
-<div id="app" class="hidden">
-<div class="stats" id="stats"></div>
-
-<nav id="tabs" class="noprint">
-<button id="t-overview" data-tab="overview" class="on">Overview</button>
-<button id="t-users" data-tab="users">Users</button>
-<button id="t-vacs" data-tab="vacs">Vacancies</button>
-<button id="t-apps" data-tab="apps">CVs</button>
-</nav>
-
-<section id="v-overview"></section>
-
-<section id="v-users" class="hidden">
-<div class="toolbar"><h2>Registered users</h2><div class="noprint"><button class="btn ghost" data-clear="users">Clear filters</button> <button class="btn" data-pdf="users">Download PDF</button></div></div>
-<div class="filters noprint">
-<input id="uQ" data-label="Search" placeholder="Search name or email">
-<select id="uRole" data-label="Role"><option value="">All roles</option><option value="candidate">Candidates</option><option value="company">Companies</option></select>
-<select id="uStatus" data-label="Company status"><option value="">Any status</option><option value="approved">Approved</option><option value="waiting">Waiting</option></select>
-</div>
-<p class="meta" id="uCount"></p>
-<div id="uTable"></div>
+<!-- Corporate Reports Banner -->
+<section class="page-banner">
+  <div class="container">
+    <div class="banner-row">
+      <div class="banner-box">
+        <h1>Executive Analytics &amp; Reports</h1>
+        <p>Users, vacancies, and CVs at a glance. Filter any dataset and export formatted PDF reports.</p>
+      </div>
+      <div class="banner-btns noprint">
+        <button class="btn banner-ghost" id="refreshBtn" type="button">Refresh Data</button>
+        <button class="btn banner-white" id="fullBtn" type="button">Download Full Report (PDF) ↓</button>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section id="v-vacs" class="hidden">
-<div class="toolbar"><h2>Vacancies</h2><div class="noprint"><button class="btn ghost" data-clear="vacs">Clear filters</button> <button class="btn" data-pdf="vacs">Download PDF</button></div></div>
-<div class="filters noprint">
-<input id="vQ" data-label="Search" placeholder="Search title, company or location">
-<select id="vLevel" data-label="Level"><option value="">All levels</option><option>Low</option><option>Average</option><option>Best</option></select>
-<select id="vType" data-label="Type"><option value="">All types</option><option>Full-time</option><option>Part-time</option><option>Remote</option></select>
-<select id="vStatus" data-label="Status"><option value="">Open and closed</option><option value="open">Open</option><option value="closed">Closed</option></select>
-</div>
-<p class="meta" id="vCount"></p>
-<div id="vTable"></div>
-</section>
+<main class="main-wrap">
+  <div class="container">
+    <p id="msg" class="meta">Checking...</p>
+    <p id="loginLink" class="hidden"><a href="login.html">Go to login</a></p>
 
-<section id="v-apps" class="hidden">
-<div class="toolbar"><h2>CVs received</h2><div class="noprint"><button class="btn ghost" data-clear="apps">Clear filters</button> <button class="btn" data-pdf="apps">Download PDF</button></div></div>
-<div class="filters noprint">
-<input id="aQ" data-label="Search" placeholder="Search name, email, skills">
-<select id="aLevel" data-label="Level"><option value="">All levels</option><option>Low</option><option>Average</option><option>Best</option></select>
-<select id="aVac" data-label="Vacancy"></select>
-<input id="aFrom" type="date" data-label="From">
-<input id="aTo" type="date" data-label="To">
-</div>
-<p class="meta" id="aCount"></p>
-<div id="aTable"></div>
-</section>
-</div>
-</div>
+    <div id="printArea"></div>
+    <div id="app" class="hidden">
+      <div class="stats" id="stats"></div>
 
+      <nav id="tabs" class="noprint">
+        <button id="t-overview" data-tab="overview" class="on" type="button">Overview</button>
+        <button id="t-users" data-tab="users" type="button">Users</button>
+        <button id="t-vacs" data-tab="vacs" type="button">Vacancies</button>
+        <button id="t-apps" data-tab="apps" type="button">CVs Received</button>
+      </nav>
 
+      <section id="v-overview"></section>
+
+      <section id="v-users" class="hidden">
+        <div class="report-card">
+          <div class="toolbar">
+            <h2>Registered Users</h2>
+            <div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn ghost" data-clear="users" type="button">Clear Filters</button>
+              <button class="btn" data-pdf="users" type="button">Download PDF</button>
+            </div>
+          </div>
+          <div class="filters noprint">
+            <input id="uQ" data-label="Search" placeholder="Search name or email">
+            <select id="uRole" data-label="Role"><option value="">All roles</option><option value="candidate">Candidates</option><option value="company">Companies</option></select>
+            <select id="uStatus" data-label="Company status"><option value="">Any status</option><option value="approved">Approved</option><option value="waiting">Waiting</option></select>
+          </div>
+          <p class="meta" id="uCount"></p>
+          <div id="uTable"></div>
+        </div>
+      </section>
+
+      <section id="v-vacs" class="hidden">
+        <div class="report-card">
+          <div class="toolbar">
+            <h2>Vacancies</h2>
+            <div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn ghost" data-clear="vacs" type="button">Clear Filters</button>
+              <button class="btn" data-pdf="vacs" type="button">Download PDF</button>
+            </div>
+          </div>
+          <div class="filters noprint">
+            <input id="vQ" data-label="Search" placeholder="Search title, company or location">
+            <select id="vLevel" data-label="Level"><option value="">All levels</option><option>Low</option><option>Average</option><option>Best</option></select>
+            <select id="vType" data-label="Type"><option value="">All types</option><option>Full-time</option><option>Part-time</option><option>Remote</option></select>
+            <select id="vStatus" data-label="Status"><option value="">Open and closed</option><option value="open">Open</option><option value="closed">Closed</option></select>
+          </div>
+          <p class="meta" id="vCount"></p>
+          <div id="vTable"></div>
+        </div>
+      </section>
+
+      <section id="v-apps" class="hidden">
+        <div class="report-card">
+          <div class="toolbar">
+            <h2>CVs Received</h2>
+            <div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn ghost" data-clear="apps" type="button">Clear Filters</button>
+              <button class="btn" data-pdf="apps" type="button">Download PDF</button>
+            </div>
+          </div>
+          <div class="filters noprint">
+            <input id="aQ" data-label="Search" placeholder="Search name, email, skills">
+            <select id="aLevel" data-label="Level"><option value="">All levels</option><option>Low</option><option>Average</option><option>Best</option></select>
+            <select id="aVac" data-label="Vacancy"></select>
+            <input id="aFrom" type="date" data-label="From">
+            <input id="aTo" type="date" data-label="To">
+          </div>
+          <p class="meta" id="aCount"></p>
+          <div id="aTable"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<!-- Multi-Column Corporate Footer -->
+<footer class="footer noprint">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h4>HireHub</h4>
+        <p style="font-size:0.88rem;line-height:1.65;margin:0">Connecting verified companies with skilled professionals across every career level.</p>
+      </div>
+      <div>
+        <h4>Admin Tools</h4>
+        <ul class="foot-links">
+          <li><a href="dashboard.html">Admin Dashboard</a></li>
+          <li><a href="admin.html">Manage Companies</a></li>
+          <li><a href="reports.html">Analytics &amp; Reports</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Platform</h4>
+        <ul class="foot-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="jobs.html">Browse Vacancies</a></li>
+          <li><a href="contact.html">Contact Support</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul class="foot-links">
+          <li>Dhaka, Bangladesh</li>
+          <li>support@hirehub.local</li>
+          <li>Executive Reporting Suite</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div class="container">
+      <span>© 2026 HireHub. All Rights Reserved.</span>
+      <span>Built for modern recruitment</span>
+    </div>
+  </div>
+</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.4/jspdf.plugin.autotable.min.js"></script>
-
 <script type="module">
 import { auth, db } from "./firebase.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -380,7 +764,25 @@ function setTab(t) {
 }
 
 /* ---------- PDF ---------- */
-const pdfLib = () => window.jspdf && window.jspdf.jsPDF;
+function loadScript(src) {
+  return new Promise((res, rej) => {
+    const s = document.createElement("script");
+    s.src = src;
+    s.onload = res;
+    s.onerror = rej;
+    document.head.appendChild(s);
+  });
+}
+
+async function ensurePdfLib() {
+  if (!window.jspdf || !window.jspdf.jsPDF) {
+    await loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+  }
+  if (!window.jspdf.jsPDF.API.autoTable) {
+    await loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.4/jspdf.plugin.autotable.min.js");
+  }
+  return window.jspdf.jsPDF;
+}
 const textRows = (kind, rows) => rows.map(r => COLS[kind].map(c => {
   const v = c.f(r);
   return v instanceof Node ? v.textContent : (v == null ? "" : String(v));
@@ -408,20 +810,26 @@ function filterSummary(kind) {
   });
   return parts.length ? "Filters: " + parts.join(", ") : "No filters (all records)";
 }
-function listPdf(kind) {
-  const J = pdfLib();
-  if (!J) { window.print(); return; }
+function openAndDownloadPdf(pdf, filename) {
+  const blobUrl = URL.createObjectURL(pdf.output("blob"));
+  window.open(blobUrl, "_blank");
+  pdf.save(filename);
+}
+
+async function listPdf(kind) {
+  let J;
+  try { J = await ensurePdfLib(); } catch (e) { alert("Could not load PDF library. Check internet connection."); return; }
   const rows = LISTS[kind].rows();
   const pdf = new J({ orientation: "landscape", unit: "pt", format: "a4" });
   pdfHeader(pdf, LISTS[kind].title, rows.length + " records");
   pdf.setFontSize(10);
   pdf.text(filterSummary(kind), 40, 78);
   addTable(pdf, kind, rows, 92);
-  pdf.save("hirehub-" + kind + "-" + ymd(new Date()) + ".pdf");
+  openAndDownloadPdf(pdf, "hirehub-" + kind + "-" + ymd(new Date()) + ".pdf");
 }
-function fullPdf() {
-  const J = pdfLib();
-  if (!J) { window.print(); return; }
+async function fullPdf() {
+  let J;
+  try { J = await ensurePdfLib(); } catch (e) { alert("Could not load PDF library. Check internet connection."); return; }
   const pdf = new J({ orientation: "landscape", unit: "pt", format: "a4" });
   pdfHeader(pdf, "Full report", "all records");
   pdf.autoTable({
@@ -437,7 +845,7 @@ function fullPdf() {
     pdf.text(LISTS[kind].title + " (" + rows.length + ")", 40, y);
     y = addTable(pdf, kind, rows, y + 10);
   });
-  pdf.save("hirehub-full-report-" + ymd(new Date()) + ".pdf");
+  openAndDownloadPdf(pdf, "hirehub-full-report-" + ymd(new Date()) + ".pdf");
 }
 
 /* ---------- wiring ---------- */
@@ -505,6 +913,20 @@ async function refreshAll() {
   if (tab !== "overview") {
     showList(tab);
   }
+  /* Build 2nd-picture style clean report for browser Print menu too */
+const pa = $("printArea");
+pa.textContent = "";
+pa.append(
+  el("h1", { style: "font-size:20px;margin:0 0 4px", textContent: "HireHub: Full Report" }),
+  el("p", { style: "font-size:11px;color:#666;margin:0 0 14px", textContent: "Generated " + new Date().toLocaleString() + " | all records" }),
+  table([{ h: "Measure", f: s => s.label }, { h: "Value", f: s => s.value + " (" + s.sub + ")" }], computeStats()),
+  el("h2", { textContent: "Registered Users (" + users.length + ")" }),
+  table(COLS.users, users),
+  el("h2", { textContent: "Vacancies (" + vacs.length + ")" }),
+  table(COLS.vacs, vacs),
+  el("h2", { textContent: "CVs Received (" + apps.length + ")" }),
+  table(COLS.apps, apps)
+);
 }
 $("refreshBtn").onclick = () => refreshAll().catch(e => { console.error(e); alert("Could not refresh."); });
 
@@ -550,7 +972,15 @@ onAuthStateChanged(auth, async (u) => {
     $("msg").textContent = "Error: " + e.message;
   }
 });
-
+/* Intercept Ctrl+P / Cmd+P so it ALWAYS generates the 2nd-picture jsPDF report */
+window.addEventListener("keydown", (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "p") {
+    e.preventDefault();
+    if (!$("app").classList.contains("hidden")) {
+      fullPdf();
+    }
+  }
+});
 </script>
 </body>
 </html>

@@ -4,84 +4,790 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>HireHub: Jobs for every level</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root {
+  --brand: #4e44ce;
+  --brand-dark: #3b32ad;
+  --brand-light: #6d63e8;
+  --deep: #271f73;
+  --night: #1c1842;
+  --soft: #efeeff;
+  --soft-border: #dad6ff;
+  --ink: #1e2038;
+  --ink-2: #4c4e6b;
+  --muted: #767896;
+  --line: #e6e6f2;
+  --bg: #ffffff;
+  --bg-alt: #f7f7fc;
+  --shadow-card: 0 4px 20px rgba(30, 32, 56, 0.06);
+  --shadow-hover: 0 12px 28px rgba(78, 68, 206, 0.12);
+  color-scheme: light;
+}
 
-<link rel="stylesheet" href="theme.css">
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font: 15px/1.65 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--brand); }
+.container { width: 100%; max-width: 100%; margin: 0; padding: 0 clamp(24px, 4vw, 56px); }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 28px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: var(--brand);
+  color: #fff;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+.btn:hover { background: var(--brand-dark); }
+.btn:active { transform: translateY(1px); }
+.btn.accent { background: #0ea5e9; }
+.btn.accent:hover { background: #0284c7; }
+.btn.white {
+  background: #ffffff;
+  color: var(--deep);
+  font-weight: 700;
+}
+.btn.white:hover { background: #f4f3ff; }
+
+/* Full-Width Top Navbar (Exact Match with jobs.html) */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 2px 12px rgba(28, 24, 66, 0.04);
+}
+.nav-inner {
+  width: 100%;
+  padding: 0 0 0 clamp(24px, 4vw, 56px);
+  min-height: 68px;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 20px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.55rem;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+  color: var(--brand);
+}
+.brand span { color: var(--ink); }
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.navlink {
+  padding: 10px 15px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s;
+}
+.navlink:hover, .navlink.on { color: var(--brand); }
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 32px;
+  margin-left: 10px;
+  border: 0;
+  background: var(--brand);
+  color: #fff;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.nav-cta:hover { background: var(--brand-dark); }
+
+/* Edge-to-Edge Full-Window Hero Banner */
+.hero-full {
+  position: relative;
+  width: 100%;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(90deg, rgba(24, 19, 68, 0.92) 0%, rgba(43, 35, 122, 0.80) 58%, rgba(78, 68, 206, 0.55) 100%),
+    url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1920&q=80") center/cover no-repeat;
+  color: #fff;
+}
+.hero-grid {
+  width: 100%;
+  padding: 64px clamp(24px, 4vw, 56px);
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr;
+  gap: 48px;
+  align-items: center;
+}
+.hero-box {
+  padding-left: 24px;
+  border-left: 4px solid var(--brand-light);
+}
+.hero-box h1 {
+  margin: 0 0 18px;
+  font-size: clamp(2.35rem, 4.2vw, 3.65rem);
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+.hero-box p {
+  margin: 0 0 30px;
+  font-size: 1.06rem;
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.65;
+  max-width: 620px;
+}
+.hero-btns { display: flex; flex-wrap: wrap; gap: 14px; }
+
+/* Right Hero Skill Level Ladder (Polished Glass Cards) */
+.level-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.level-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+  text-decoration: none;
+  color: #fff;
+  transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+.level-pill:hover {
+  transform: translateX(6px);
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+.level-pill-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.level-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  background: var(--brand);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.9rem;
+  flex: none;
+}
+.level-pill strong { display: block; font-size: 1.05rem; font-weight: 700; }
+.level-pill small { display: block; font-size: 0.86rem; color: rgba(255, 255, 255, 0.8); }
+
+/* Solid Brand Strip under Hero */
+.brand-strip {
+  width: 100%;
+  background: var(--brand);
+  color: #fff;
+  padding: 22px 0;
+}
+.strip-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.strip-row p {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 600;
+}
+
+/* Sections */
+.sec { padding: 64px 0; }
+.sec.alt { background: var(--bg-alt); }
+.sec-head {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 42px;
+}
+.sec-kicker {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 4px;
+  background: var(--soft);
+  color: var(--brand);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.sec-head h2 {
+  margin: 0 0 10px;
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.sec-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+/* How It Works 3-Column Connected Flow */
+.how-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.how-grid::before {
+  content: "";
+  position: absolute;
+  top: 58px;
+  left: 16%;
+  right: 16%;
+  border-top: 2px dashed var(--soft-border);
+  z-index: 0;
+}
+.how-card {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  padding: 34px 30px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.how-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--brand), var(--brand-light));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.how-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--soft-border);
+  box-shadow: 0 18px 36px rgba(78, 68, 206, 0.14);
+}
+.how-card:hover::before { transform: scaleX(1); }
+.how-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+.how-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background: var(--soft);
+  color: var(--brand);
+  display: grid;
+  place-items: center;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+.how-card:hover .how-icon {
+  background: var(--brand);
+  color: #fff;
+  transform: scale(1.08) rotate(-4deg);
+}
+.how-num {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--soft);
+  -webkit-text-stroke: 1.5px var(--soft-border);
+  line-height: 1;
+}
+.how-card h3 {
+  margin: 0 0 10px;
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.how-card p {
+  margin: 0 0 18px;
+  color: var(--ink-2);
+  font-size: 0.94rem;
+}
+.how-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: var(--bg-alt);
+  color: var(--brand);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+/* Rich Dual Role CTA Split Band */
+.split-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+.role-card {
+  position: relative;
+  overflow: hidden;
+  padding: 40px 36px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.role-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+.role-card::after {
+  content: "";
+  position: absolute;
+  right: -45px;
+  bottom: -45px;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: var(--soft);
+  pointer-events: none;
+}
+.role-card.dark {
+  background: linear-gradient(145deg, #271f73 0%, #483ec7 100%);
+  color: #fff;
+  border-color: transparent;
+}
+.role-card.dark::after { background: rgba(255, 255, 255, 0.08); }
+.role-card > * { position: relative; z-index: 1; }
+.role-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 4px;
+  background: var(--soft);
+  color: var(--brand);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+.role-card.dark .role-badge {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+.role-card h3 {
+  margin: 0 0 10px;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+.role-card p {
+  margin: 0 0 18px;
+  font-size: 0.96rem;
+  color: var(--ink-2);
+}
+.role-card.dark p { color: rgba(255, 255, 255, 0.86); }
+.role-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--ink-2);
+}
+.role-card.dark .role-list { color: rgba(255, 255, 255, 0.9); }
+.role-list li { display: flex; align-items: center; gap: 8px; }
+.role-list svg { color: var(--brand); flex: none; }
+.role-card.dark .role-list svg { color: #a5b4fc; }
+/* Multi-Column Corporate Footer (Exact Match with jobs.html) */
+.footer {
+  width: 100%;
+  background: var(--night);
+  color: rgba(255, 255, 255, 0.72);
+  padding-top: 52px;
+}
+.foot-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  padding-bottom: 40px;
+}
+.footer h4 {
+  margin: 0 0 16px;
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.foot-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+.foot-links a {
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  transition: color 0.15s, padding-left 0.15s;
+}
+.foot-links a:hover {
+  color: #fff;
+  padding-left: 4px;
+}
+.foot-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 20px 0;
+  font-size: 0.85rem;
+}
+.foot-bottom .container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+@media (max-width: 980px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .how-grid, .split-grid { grid-template-columns: 1fr; }
+  .foot-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 760px) {
+  .nav-inner { flex-wrap: wrap; padding: 12px 20px; }
+  .nav-right { width: 100%; overflow-x: auto; }
+  .nav-cta { padding: 10px 18px; margin-left: 0; }
+  .foot-grid { grid-template-columns: 1fr; }
+}
+/* PowerPoint-Style Slide & Reveal Animations */
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-44px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(44px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Hero Entrance Animations */
+.hero-box h1 {
+  animation: slideInLeft 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-box p {
+  animation: slideInLeft 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+.hero-btns {
+  animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+
+/* Staggered Slide-In for 3 Skill Level Pills */
+.level-pill:nth-child(1) { animation: slideInRight 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both; }
+.level-pill:nth-child(2) { animation: slideInRight 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.30s both; }
+.level-pill:nth-child(3) { animation: slideInRight 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both; }
+
+/* Scroll-Triggered Slide Reveal (for sections below fold) */
+.reveal {
+  opacity: 0;
+  transform: translateY(34px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.from-left  { transform: translateX(-40px); }
+.reveal.from-right { transform: translateX(40px); }
+.reveal.zoom-in    { transform: scale(0.94) translateY(20px); }
+
+.reveal.visible {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+}
+
+/* Stagger delays for cards */
+.delay-1 { transition-delay: 0.10s; }
+.delay-2 { transition-delay: 0.22s; }
+.delay-3 { transition-delay: 0.34s; }
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .hero-box h1, .hero-box p, .hero-btns, .level-pill { animation: none !important; }
+  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+</style>
 </head>
 <body>
-<div class="wrap">
-<header class="main-header">
-    <a href="index.html" class="brand">HireHub<span>.</span></a>
 
-    <nav class="site-nav">
-        <div class="nav-links">
-            <a href="index.html" class="nav-link active">Home</a>
-            <a href="jobs.html" class="nav-link">Find Jobs</a>
-            <a href="#how" class="nav-link">How It Works</a>
-            <a href="contact.html" class="nav-link">Contact</a>
-        </div>
-
-        <div class="nav-actions">
-            <a href="login.html" class="nav-link">Login</a>
-            <a href="login.html" class="nav-btn">Get Started</a>
-        </div>
-    </nav>
+<!-- Full-Width Top Navigation -->
+<header class="navbar">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">Hire<span>Hub</span></a>
+    <div class="nav-right">
+      <a class="navlink on" href="index.html">Home</a>
+      <a class="navlink" href="jobs.html">Find Jobs</a>
+      <a class="navlink" href="#how">How It Works</a>
+      <a class="navlink" href="contact.html">Contact</a>
+      <a class="navlink" href="login.html">Login</a>
+      <a class="nav-cta" href="login.html">Get Started →</a>
+    </div>
+  </div>
 </header>
 
-<section class="hero">
-<div>
-<h1>Every skill level has a place to work.</h1>
-<p>Companies post vacancies and read CVs. Students, early-career and experienced people apply in minutes, with a profile that shows where they stand.</p>
-<div class="cta">
-<a class="btn" href="jobs.html">Find a job</a>
-<a class="btn ghost" href="jobs.html">Post a vacancy</a>
-</div>
-</div>
-<div class="steps" role="img" aria-label="Three levels: Low, Average and Best">
-<div class="a">Low<small>Students, first job</small></div>
-<div class="b">Average<small>Some experience</small></div>
-<div class="c">Best<small>Highly skilled</small></div>
-</div>
-</section>
+<main>
+  <!-- Edge-to-Edge Corporate Hero -->
+  <section class="hero-full">
+    <div class="hero-grid">
+      <div class="hero-box">
+        <h1>Every skill level has a place to work.</h1>
+        <p>Companies post vacancies and read CVs. Students, early-career and experienced people apply in minutes, with a profile that shows where they stand.</p>
+        <div class="hero-btns">
+          <a class="btn" href="jobs.html">Find A Job</a>
+          <a class="btn accent" href="jobs.html">Post A Vacancy</a>
+        </div>
+      </div>
 
-<section class="band" id="how">
-  <div class="how-header">
-    <span class="how-badge">✦ HOW IT WORKS</span>
-    <h2>Simple Steps. Big Opportunities.</h2>
-    <p>Get started in just a few easy steps and move closer to your dream job.</p>
+      <!-- Three Skill Levels Showcase -->
+      <div class="level-stack" aria-label="Three levels: Low, Average and Best">
+        <a class="level-pill" href="jobs.html">
+          <div class="level-pill-left">
+            <div class="level-badge">01</div>
+            <div>
+              <strong>Low · Entry Level</strong>
+              <small>Students, fresh graduates, first job</small>
+            </div>
+          </div>
+          <span>→</span>
+        </a>
+        <a class="level-pill" href="jobs.html">
+          <div class="level-pill-left">
+            <div class="level-badge">02</div>
+            <div>
+              <strong>Average · Mid Level</strong>
+              <small>Candidates with hands-on experience</small>
+            </div>
+          </div>
+          <span>→</span>
+        </a>
+        <a class="level-pill" href="jobs.html">
+          <div class="level-pill-left">
+            <div class="level-badge">03</div>
+            <div>
+              <strong>Best · Senior Level</strong>
+              <small>Highly skilled specialists &amp; leads</small>
+            </div>
+          </div>
+          <span>→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full-Width Brand Strip -->
+  <section class="brand-strip">
+    <div class="container">
+      <div class="strip-row reveal">
+        <p>Ready to explore live openings across Full-time, Part-time, and Remote roles?</p>
+        <a class="btn white" href="jobs.html" style="padding:10px 22px;font-size:0.9rem">Browse All Vacancies →</a>
+      </div>
+    </div>
+  </section>
+
+ <!-- How It Works Section -->
+  <section class="sec" id="how">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-kicker">How It Works</span>
+        <h2>Simple Steps. Big Opportunities.</h2>
+        <p>Get started in just a few easy steps and move closer to your dream job.</p>
+      </div>
+
+      <div class="how-grid">
+        <div class="how-card reveal delay-1">
+          <div class="how-top">
+            <div class="how-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            </div>
+            <span class="how-num">01</span>
+          </div>
+          <h3>Companies post</h3>
+          <p>Share the vacancy, the scope of work, salary range, and the skill level you want.</p>
+          <span class="how-tag">For Verified Employers</span>
+        </div>
+
+        <div class="how-card reveal delay-2">
+          <div class="how-top">
+            <div class="how-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <span class="how-num">02</span>
+          </div>
+          <h3>Candidates apply</h3>
+          <p>Fill in your information once, choose your skill level, and drop your CV on any vacancy.</p>
+          <span class="how-tag">One-Click CV Submission</span>
+        </div>
+
+        <div class="how-card reveal delay-3">
+          <div class="how-top">
+            <div class="how-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <span class="how-num">03</span>
+          </div>
+          <h3>Interview by email</h3>
+          <p>Filter CVs by skill level, pick the best fit, and send the interview invitation directly from the site.</p>
+          <span class="how-tag">Direct Email Invite</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dual Role CTA Section -->
+  <section class="sec alt">
+    <div class="container">
+      <div class="split-grid">
+        <div class="role-card reveal from-left">
+          <div>
+            <span class="role-badge">For Job Seekers</span>
+            <h3>Looking for your next role?</h3>
+            <p>Create a candidate account, bookmark openings, and track every application in real time.</p>
+            <ul class="role-list">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Filter jobs by Low, Average, or Best level</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Save vacancies &amp; upload PDF/DOCX CV</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Track application progress from dashboard</li>
+            </ul>
+          </div>
+          <div>
+            <a class="btn" href="jobs.html">Explore Open Jobs →</a>
+          </div>
+        </div>
+
+        <div class="role-card dark reveal from-right">
+          <div>
+            <span class="role-badge">For Employers</span>
+            <h3>Hiring for your team?</h3>
+            <p>Register as a verified company on HireHub, publish vacancies, and review CVs effortlessly.</p>
+            <ul class="role-list">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Post targeted vacancies by skill level</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Filter applicant CVs &amp; view profiles</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Send interview invitations in one click</li>
+            </ul>
+          </div>
+          <div>
+            <a class="btn white" href="login.html">Register Company Account →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+</main>
+
+<!-- Multi-Column Corporate Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h4>HireHub</h4>
+        <p style="font-size:0.88rem;line-height:1.65;margin:0">Connecting verified companies with skilled professionals across every career level.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="foot-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="jobs.html">Find Jobs</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Skill Levels</h4>
+        <ul class="foot-links">
+          <li><a href="jobs.html">Low (Entry Level)</a></li>
+          <li><a href="jobs.html">Average (Mid Level)</a></li>
+          <li><a href="jobs.html">Best (Senior Level)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul class="foot-links">
+          <li>Dhaka, Bangladesh</li>
+          <li>support@hirehub.local</li>
+          <li>Every skill level has a place to work.</li>
+        </ul>
+      </div>
+    </div>
   </div>
-
-  <div class="cols">
-    <div class="how-card">
-      <div class="how-card-top">
-        <span class="how-icon">💼</span>
-        <span class="how-number">01</span>
-      </div>
-      <h3>Companies post</h3>
-      <p>Share the vacancy, the scope of work and the level you want.</p>
-    </div>
-
-    <div class="how-card">
-      <div class="how-card-top">
-        <span class="how-icon">📄</span>
-        <span class="how-number">02</span>
-      </div>
-      <h3>Candidates apply</h3>
-      <p>Fill in your information once, then drop your CV on any vacancy.</p>
-    </div>
-
-    <div class="how-card">
-      <div class="how-card-top">
-        <span class="how-icon">✉</span>
-        <span class="how-number">03</span>
-      </div>
-      <h3>Interview by email</h3>
-      <p>Filter CVs by level, pick the best fit and send the invitation from the site.</p>
+  <div class="foot-bottom">
+    <div class="container">
+      <span>© 2026 HireHub. All Rights Reserved.</span>
+      <span>Demo project</span>
     </div>
   </div>
-</section>
+</footer>
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.14 });
 
-<footer>© 2026 HireHub. Demo project.</footer>
-</div>
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+</script>
 </body>
-</html>
+</body>
+</html>s

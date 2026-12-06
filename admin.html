@@ -2,42 +2,470 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HireHub: Admin</title>
-<link rel="stylesheet" href="theme.css">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HireHub: Admin Control Panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root {
+  --brand: #4e44ce;
+  --brand-dark: #3b32ad;
+  --brand-light: #6d63e8;
+  --deep: #271f73;
+  --night: #1c1842;
+  --soft: #efeeff;
+  --soft-border: #dad6ff;
+  --ink: #1e2038;
+  --ink-2: #4c4e6b;
+  --muted: #767896;
+  --line: #e6e6f2;
+  --bg: #ffffff;
+  --bg-alt: #f7f7fc;
+  --shadow-card: 0 4px 20px rgba(30, 32, 56, 0.06);
+  --shadow-hover: 0 12px 28px rgba(78, 68, 206, 0.12);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font: 15px/1.6 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--bg-alt);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--brand); text-decoration: none; font-weight: 600; }
+a:hover { text-decoration: underline; }
+.meta { color: var(--muted); font-size: 0.88rem; }
+.hidden { display: none !important; }
+.container { width: 100%; max-width: 100%; margin: 0; padding: 0 clamp(24px, 4vw, 56px); }
+
+/* Full-Width Top Navbar (Exact Match with All Pages) */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 2px 12px rgba(28, 24, 66, 0.04);
+}
+.nav-inner {
+  width: 100%;
+  padding: 0 0 0 clamp(24px, 4vw, 56px);
+  min-height: 68px;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 20px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  font-weight: 800;
+  font-size: 1.55rem;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+  color: var(--brand);
+}
+.brand:hover { text-decoration: none; }
+.brand span { color: var(--ink); }
+.nav-right { display: flex; align-items: center; gap: 8px; }
+.navlink {
+  padding: 10px 15px;
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.15s;
+}
+.navlink:hover, .navlink.on { color: var(--brand); text-decoration: none; }
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 30px;
+  margin-left: 10px;
+  background: var(--brand);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+.nav-cta:hover { background: var(--brand-dark); text-decoration: none; }
+
+/* Corporate Admin Banner */
+.page-banner {
+  width: 100%;
+  padding: 46px 0;
+  background:
+    linear-gradient(90deg, rgba(24, 19, 68, 0.92) 0%, rgba(43, 35, 122, 0.82) 60%, rgba(78, 68, 206, 0.65) 100%),
+    url("https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1920&q=80") center/cover no-repeat;
+  color: #fff;
+}
+.banner-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+.banner-box {
+  padding-left: 22px;
+  border-left: 4px solid var(--brand-light);
+  animation: slideInLeft 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.banner-box h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.9rem, 3.3vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.banner-box p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.96rem;
+  max-width: 680px;
+}
+.banner-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  animation: fadeSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+/* Main Admin Workspace */
+.main-wrap {
+  flex: 1;
+  padding: 36px 0 72px;
+}
+.admin-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 28px;
+  align-items: start;
+}
+
+/* Panels */
+.panel {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--brand);
+  border-radius: 10px;
+  padding: 28px 30px;
+  box-shadow: var(--shadow-card);
+}
+#panel { animation: slideInLeft 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both; }
+#inboxPanel { animation: slideInRight 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both; }
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.panel-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.panel-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  background: var(--soft);
+  color: var(--brand);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.panel-title h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.panel-title span {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* Company & Inbox Row Cards (Preserving .app, .actions, .badge.ok) */
+.app {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.app:last-child { margin-bottom: 0; }
+.app:hover {
+  transform: translateY(-2px);
+  border-color: var(--soft-border);
+  box-shadow: var(--shadow-hover);
+}
+.app strong {
+  display: block;
+  font-size: 1.02rem;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Status Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 99px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+.badge.ok {
+  background: #ecfdf5;
+  color: #065f46;
+  border-color: #a7f3d0;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: var(--brand);
+  color: #fff;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s, transform 0.1s;
+}
+.btn:hover { background: var(--brand-dark); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn.ghost {
+  background: #fff;
+  color: var(--ink);
+  border-color: var(--line);
+}
+.btn.ghost:hover {
+  background: var(--soft);
+  color: var(--brand);
+  border-color: var(--soft-border);
+}
+.btn.banner-white {
+  background: #fff;
+  color: var(--deep);
+  font-weight: 700;
+  padding: 11px 22px;
+}
+.btn.banner-white:hover { background: #f4f3ff; text-decoration: none; }
+.btn.banner-ghost {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.32);
+  color: #fff;
+  padding: 11px 20px;
+}
+.btn.banner-ghost:hover { background: rgba(255, 255, 255, 0.24); text-decoration: none; }
+
+.empty {
+  padding: 28px;
+  text-align: center;
+  color: var(--muted);
+  background: var(--bg-alt);
+  border-radius: 8px;
+}
+
+/* Multi-Column Corporate Footer (Exact Match with All Pages) */
+.footer {
+  width: 100%;
+  background: var(--night);
+  color: rgba(255, 255, 255, 0.72);
+  padding-top: 48px;
+}
+.foot-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; padding-bottom: 36px; }
+.footer h4 { margin: 0 0 14px; color: #fff; font-size: 1.02rem; font-weight: 700; }
+.foot-links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 9px; font-size: 0.88rem; }
+.foot-links a { color: rgba(255, 255, 255, 0.72); text-decoration: none; font-weight: 400; transition: color 0.15s, padding-left 0.15s; }
+.foot-links a:hover { color: #fff; padding-left: 4px; text-decoration: none; }
+.foot-bottom { border-top: 1px solid rgba(255, 255, 255, 0.1); padding: 18px 0; font-size: 0.84rem; }
+.foot-bottom .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+/* PowerPoint-Style Slide Animations */
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-38px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(38px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 980px) {
+  .admin-grid { grid-template-columns: 1fr; }
+  .foot-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 760px) {
+  .nav-inner { flex-wrap: wrap; padding: 12px 20px; }
+  .nav-right { width: 100%; overflow-x: auto; }
+  .nav-cta { padding: 10px 18px; margin-left: 0; }
+  .foot-grid { grid-template-columns: 1fr; }
+}
+</style>
 </head>
 <body>
-<div class="wrap">
-<h1>Admin</h1>
-<div style="margin: 20px 0;">
-  <a href="reports.html"
-     style="
-       display: inline-block;
-       background: #2563eb;
-       color: white;
-       padding: 12px 25px;
-       border-radius: 8px;
-       text-decoration: none;
-       font-weight: bold;
-       font-size: 16px;
-     ">
-    📊 View Reports
-  </a>
-</div>
 
-  <p class="meta">
-    Approve a company only after you have checked its website and phone number.
-    <a href="jobs.html">Back to site</a>
-  </p>
-<p id="msg" class="meta">Checking...</p>
-<p id="loginLink" class="hidden"><a href="login.html">Go to login</a></p>
-<div id="panel" class="panel hidden"><div id="list"></div></div>
-<div id="inboxPanel" class="panel hidden">
-<h2 style="margin:0 0 10px;font-size:1.1rem">Mailbox (POP3)</h2>
-<button class="btn" id="inboxBtn">Load latest 10 messages</button>
-<div id="inbox" style="margin-top:12px"></div>
-</div>
-</div>
+<!-- Full-Width Top Navigation -->
+<header class="navbar">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">Hire<span>Hub</span></a>
+    <div class="nav-right">
+      <a class="navlink" href="index.html">Home</a>
+      <a class="navlink" href="jobs.html">Find Jobs</a>
+      <a class="navlink" href="dashboard.html">Dashboard</a>
+      <a class="navlink on" href="admin.html">Admin</a>
+      <a class="navlink" href="reports.html">Reports</a>
+      <a class="nav-cta" href="reports.html">View Reports →</a>
+    </div>
+  </div>
+</header>
+
+<!-- Corporate Admin Banner -->
+<section class="page-banner">
+  <div class="container">
+    <div class="banner-row">
+      <div class="banner-box">
+        <h1>Admin Control Panel</h1>
+        <p>Approve a company only after verifying its official website and phone number. Monitor incoming POP3 support messages.</p>
+      </div>
+      <div class="banner-btns">
+        <a class="btn banner-ghost" href="jobs.html">← Back to Site</a>
+        <a class="btn banner-white" href="reports.html">📊 View Reports</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Main Admin Workspace -->
+<main class="main-wrap">
+  <div class="container">
+    <p id="msg" class="meta">Checking...</p>
+    <p id="loginLink" class="hidden"><a href="login.html">Go to login</a></p>
+
+    <div class="admin-grid">
+      <!-- Left: Company Verification List -->
+      <div id="panel" class="panel hidden">
+        <div class="panel-head">
+          <div class="panel-title">
+            <div class="panel-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            </div>
+            <div>
+              <h2>Company Verification</h2>
+              <span>Review registered employers and manage posting access</span>
+            </div>
+          </div>
+        </div>
+        <div id="list"></div>
+      </div>
+
+      <!-- Right: POP3 Mailbox Panel -->
+      <div id="inboxPanel" class="panel hidden">
+        <div class="panel-head">
+          <div class="panel-title">
+            <div class="panel-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <h2>Mailbox (POP3)</h2>
+              <span>Latest contact messages from your server</span>
+            </div>
+          </div>
+          <button class="btn" id="inboxBtn" type="button">Load latest 10</button>
+        </div>
+        <div id="inbox"><div class="empty">Click "Load latest 10" to fetch recent inbox messages.</div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Multi-Column Corporate Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h4>HireHub</h4>
+        <p style="font-size:0.88rem;line-height:1.65;margin:0">Connecting verified companies with skilled professionals across every career level.</p>
+      </div>
+      <div>
+        <h4>Admin Tools</h4>
+        <ul class="foot-links">
+          <li><a href="dashboard.html">Admin Dashboard</a></li>
+          <li><a href="admin.html">Manage Companies</a></li>
+          <li><a href="reports.html">Analytics &amp; Reports</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Platform</h4>
+        <ul class="foot-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="jobs.html">Browse Vacancies</a></li>
+          <li><a href="contact.html">Contact Support</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul class="foot-links">
+          <li>Dhaka, Bangladesh</li>
+          <li>ummekshimla8949@gmail.com</li>
+          <li>Administrative Suite</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div class="container">
+      <span>© 2026 HireHub. All Rights Reserved.</span>
+      <span>Built for modern recruitment</span>
+    </div>
+  </div>
+</footer>
 
 <script type="module">
 import { auth, db } from "./firebase.js";
@@ -115,9 +543,10 @@ onAuthStateChanged(auth, async (u) => {
   }
   $("msg").textContent = "";
   $("panel").classList.remove("hidden");
-    $("inboxPanel").classList.remove("hidden");
+  $("inboxPanel").classList.remove("hidden");
   load();
 });
+
 $("inboxBtn").onclick = async () => {
   const box = $("inbox");
   box.textContent = "Loading...";

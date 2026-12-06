@@ -2,65 +2,520 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>HireHub: Privacy Policy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root {
+  --brand: #4e44ce;
+  --brand-dark: #3b32ad;
+  --brand-light: #6d63e8;
+  --deep: #271f73;
+  --night: #1c1842;
+  --soft: #efeeff;
+  --soft-border: #dad6ff;
+  --ink: #1e2038;
+  --ink-2: #4c4e6b;
+  --muted: #767896;
+  --line: #e6e6f2;
+  --bg: #ffffff;
+  --bg-alt: #f7f7fc;
+  --shadow-card: 0 4px 20px rgba(30, 32, 56, 0.06);
+  --shadow-hover: 0 12px 28px rgba(78, 68, 206, 0.12);
+  color-scheme: light;
+}
 
-<link rel="stylesheet" href="theme.css">
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font: 15px/1.7 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--bg-alt);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--brand); text-decoration: none; font-weight: 600; }
+a:hover { text-decoration: underline; }
+.container { width: 100%; max-width: 100%; margin: 0; padding: 0 clamp(24px, 4vw, 56px); }
+
+/* Full-Width Top Navbar (Exact Match with index.html & jobs.html) */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 2px 12px rgba(28, 24, 66, 0.04);
+}
+.nav-inner {
+  width: 100%;
+  padding: 0 0 0 clamp(24px, 4vw, 56px);
+  min-height: 68px;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 20px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  font-weight: 800;
+  font-size: 1.55rem;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+  color: var(--brand);
+}
+.brand:hover { text-decoration: none; }
+.brand span { color: var(--ink); }
+.nav-right { display: flex; align-items: center; gap: 8px; }
+.navlink {
+  padding: 10px 15px;
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.15s;
+}
+.navlink:hover, .navlink.on { color: var(--brand); text-decoration: none; }
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 32px;
+  margin-left: 10px;
+  background: var(--brand);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+.nav-cta:hover { background: var(--brand-dark); text-decoration: none; }
+
+/* Corporate Page Banner */
+.page-banner {
+  width: 100%;
+  padding: 48px 0;
+  background:
+    linear-gradient(90deg, rgba(24, 19, 68, 0.92) 0%, rgba(43, 35, 122, 0.82) 60%, rgba(78, 68, 206, 0.65) 100%),
+    url("https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1920&q=80") center/cover no-repeat;
+  color: #fff;
+}
+.banner-box {
+  padding-left: 22px;
+  border-left: 4px solid var(--brand-light);
+  animation: slideInLeft 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.banner-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.banner-box h1 {
+  margin: 0 0 8px;
+  font-size: clamp(2rem, 3.5vw, 2.7rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.banner-box p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.98rem;
+  max-width: 720px;
+}
+
+/* Main Content Layout with Sticky Table of Contents */
+.policy-wrap {
+  padding: 40px 0 72px;
+}
+.policy-grid {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+/* Left Sticky Quick Navigation */
+.toc-card {
+  position: sticky;
+  top: 90px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--brand);
+  border-radius: 8px;
+  padding: 22px;
+  box-shadow: var(--shadow-card);
+  animation: slideInLeft 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+.toc-card h3 {
+  margin: 0 0 14px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+}
+.toc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.toc-list a {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: var(--ink-2);
+  font-size: 0.88rem;
+  font-weight: 500;
+  transition: background-color 0.15s, color 0.15s, padding-left 0.15s;
+}
+.toc-list a:hover {
+  background: var(--soft);
+  color: var(--brand);
+  padding-left: 16px;
+  text-decoration: none;
+}
+
+/* Right Policy Sections */
+.policy-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.policy-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 28px 32px;
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.policy-card:hover {
+  border-color: var(--soft-border);
+  box-shadow: var(--shadow-hover);
+}
+.policy-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.policy-num {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  background: var(--soft);
+  color: var(--brand);
+  font-weight: 800;
+  font-size: 0.86rem;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.policy-card h2 {
+  margin: 0;
+  font-size: 1.22rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.policy-card p {
+  margin: 0 0 12px;
+  color: var(--ink-2);
+  font-size: 0.95rem;
+}
+.policy-card p:last-child { margin-bottom: 0; }
+.policy-card ul {
+  margin: 0 0 12px;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--ink-2);
+  font-size: 0.94rem;
+}
+.policy-card ul:last-child { margin-bottom: 0; }
+.policy-card li strong { color: var(--ink); }
+
+.contact-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 6px;
+  background: var(--soft);
+  border: 1px solid var(--soft-border);
+  color: var(--brand);
+  font-weight: 600;
+  font-size: 0.94rem;
+}
+
+.btn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 6px;
+  background: var(--brand);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background-color 0.15s;
+}
+.btn-back:hover { background: var(--brand-dark); text-decoration: none; }
+
+/* Multi-Column Corporate Footer (Exact Match with index.html & jobs.html) */
+.footer {
+  width: 100%;
+  background: var(--night);
+  color: rgba(255, 255, 255, 0.72);
+  padding-top: 52px;
+}
+.foot-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; padding-bottom: 40px; }
+.footer h4 { margin: 0 0 16px; color: #fff; font-size: 1.05rem; font-weight: 700; }
+.foot-links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; font-size: 0.9rem; }
+.foot-links a { color: rgba(255, 255, 255, 0.72); text-decoration: none; font-weight: 400; transition: color 0.15s, padding-left 0.15s; }
+.foot-links a:hover { color: #fff; padding-left: 4px; text-decoration: none; }
+.foot-bottom { border-top: 1px solid rgba(255, 255, 255, 0.1); padding: 20px 0; font-size: 0.85rem; }
+.foot-bottom .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+/* PowerPoint-Style Slide & Scroll Reveal Animations */
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-36px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 960px) {
+  .policy-grid { grid-template-columns: 1fr; }
+  .toc-card { position: static; }
+  .foot-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 760px) {
+  .nav-inner { flex-wrap: wrap; padding: 12px 20px; }
+  .nav-right { width: 100%; overflow-x: auto; }
+  .nav-cta { padding: 10px 18px; margin-left: 0; }
+  .foot-grid { grid-template-columns: 1fr; }
+}
+</style>
 </head>
 <body>
-<main>
-<h1>Privacy Policy</h1>
-<p class="meta">Last updated: 28 November 2026</p>
 
-<p>HireHub connects job seekers with companies. This page explains what information we collect, why, and who can see it.</p>
+<!-- Full-Width Top Navigation -->
+<header class="navbar">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">Hire<span>Hub</span></a>
+    <div class="nav-right">
+      <a class="navlink" href="index.html">Home</a>
+      <a class="navlink" href="jobs.html">Find Jobs</a>
+      <a class="navlink" href="contact.html">Contact</a>
+      <a class="navlink on" href="privacy.html">Privacy</a>
+      <a class="nav-cta" href="login.html">Get Started →</a>
+    </div>
+  </div>
+</header>
 
-<h2>What we collect</h2>
-<ul>
-<li><strong>Account details:</strong> your name (or company name), email address, and whether you are a job seeker or a company.</li>
-<li><strong>Company verification details:</strong> companies also give a website or Facebook page link and a phone number, so we can check that the company is real before it can post vacancies. These details are used only by us for this check and are not shown to job seekers.</li>
-<li><strong>Application details:</strong> your phone number, your skill level (Low, Average or Best), a short description of your skills and experience, and the CV file you upload.</li>
-<li><strong>Vacancy details</strong> that companies post: job title, company name, location, type, level and scope of work.</li>
-</ul>
+<!-- Corporate Page Banner -->
+<section class="page-banner">
+  <div class="container">
+    <div class="banner-box">
+      <span class="banner-badge">Last updated: 28 November 2026</span>
+      <h1>Privacy Policy</h1>
+      <p>HireHub connects job seekers with companies. This page explains what information we collect, why, and who can see it.</p>
+    </div>
+  </div>
+</section>
 
-<h2>Why we collect it</h2>
-<ul>
-<li>To let you create an account and log in.</li>
-<li>To let companies read applications for their own vacancies and contact the candidates they choose.</li>
-<li>To send interview invitations and password reset emails.</li>
-<li>To check that companies are real before they can post vacancies.</li>
-<li>To improve the site and fix problems.</li>
-</ul>
+<main class="policy-wrap">
+  <div class="container">
+    <div class="policy-grid">
+      <!-- Left Sticky Contents Card -->
+      <aside class="toc-card">
+        <h3>Contents</h3>
+        <ul class="toc-list">
+          <li><a href="#collect">01. What we collect</a></li>
+          <li><a href="#why">02. Why we collect it</a></li>
+          <li><a href="#visibility">03. Who can see your info</a></li>
+          <li><a href="#services">04. Services we use</a></li>
+          <li><a href="#retention">05. How long we keep it</a></li>
+          <li><a href="#choices">06. Your choices</a></li>
+          <li><a href="#contact">07. Contact</a></li>
+          <li><a href="#changes">08. Changes</a></li>
+        </ul>
+      </aside>
 
-<h2>Who can see your information</h2>
-<ul>
-<li>When you apply for a job, <strong>only the company that posted that vacancy</strong> can see your application on the site.</li>
-<li>Your CV is stored as a file with a private-looking web address. Anyone who has that exact address could open it, so please do not share it, and avoid putting very sensitive details (such as ID numbers) in your CV.</li>
-<li>We do not sell your information.</li>
-</ul>
+      <!-- Right Policy Content Cards -->
+      <div class="policy-cards">
+        <article class="policy-card reveal" id="collect">
+          <div class="policy-head">
+            <span class="policy-num">01</span>
+            <h2>What we collect</h2>
+          </div>
+          <ul>
+            <li><strong>Account details:</strong> your name (or company name), email address, and whether you are a job seeker or a company.</li>
+            <li><strong>Company verification details:</strong> companies also give a website or Facebook page link and a phone number, so we can check that the company is real before it can post vacancies. These details are used only by us for this check and are not shown to job seekers.</li>
+            <li><strong>Application details:</strong> your phone number, your skill level (Low, Average or Best), a short description of your skills and experience, and the CV file you upload.</li>
+            <li><strong>Vacancy details</strong> that companies post: job title, company name, location, type, level and scope of work.</li>
+          </ul>
+        </article>
 
-<h2>Services we use</h2>
-<p>To run the site we use these providers, who process data on our behalf:</p>
-<ul>
-<li><strong>Google Firebase:</strong> accounts, login and the database.</li>
-<li><strong>Cloudinary:</strong> storage of uploaded CV files.</li>
-<li><strong>EmailJS and Gmail:</strong> sending interview and reset emails.</li>
-<li><strong>Netlify:</strong> hosting this website.</li>
-</ul>
-<p>These providers may store data on servers outside Bangladesh.</p>
+        <article class="policy-card reveal" id="why">
+          <div class="policy-head">
+            <span class="policy-num">02</span>
+            <h2>Why we collect it</h2>
+          </div>
+          <ul>
+            <li>To let you create an account and log in.</li>
+            <li>To let companies read applications for their own vacancies and contact the candidates they choose.</li>
+            <li>To send interview invitations and password reset emails.</li>
+            <li>To check that companies are real before they can post vacancies.</li>
+            <li>To improve the site and fix problems.</li>
+          </ul>
+        </article>
 
-<h2>How long we keep it</h2>
-<p>We keep applications for 12 months after you apply, then delete them. You can ask us to delete your data sooner at any time.</p>
+        <article class="policy-card reveal" id="visibility">
+          <div class="policy-head">
+            <span class="policy-num">03</span>
+            <h2>Who can see your information</h2>
+          </div>
+          <ul>
+            <li>When you apply for a job, <strong>only the company that posted that vacancy</strong> can see your application on the site.</li>
+            <li>Your CV is stored as a file with a private-looking web address. Anyone who has that exact address could open it, so please do not share it, and avoid putting very sensitive details (such as ID numbers) in your CV.</li>
+            <li>We do not sell your information.</li>
+          </ul>
+        </article>
 
-<h2>Your choices</h2>
-<p>You can ask to see, correct or delete your information, or withdraw an application, by emailing us at the address below. We will reply as soon as we can.</p>
+        <article class="policy-card reveal" id="services">
+          <div class="policy-head">
+            <span class="policy-num">04</span>
+            <h2>Services we use</h2>
+          </div>
+          <p>To run the site we use these providers, who process data on our behalf:</p>
+          <ul>
+            <li><strong>Google Firebase:</strong> accounts, login and the database.</li>
+            <li><strong>Cloudinary:</strong> storage of uploaded CV files.</li>
+            <li><strong>EmailJS and Gmail:</strong> sending interview and reset emails.</li>
+            <li><strong>Netlify:</strong> hosting this website.</li>
+          </ul>
+          <p>These providers may store data on servers outside Bangladesh.</p>
+        </article>
 
-<h2 id="contact">Contact</h2>
-<p><a href="mailto:ummekshimla8949@gmail.com">ummekshimla8949@gmail.com</a></p>
+        <article class="policy-card reveal" id="retention">
+          <div class="policy-head">
+            <span class="policy-num">05</span>
+            <h2>How long we keep it</h2>
+          </div>
+          <p>We keep applications for 12 months after you apply, then delete them. You can ask us to delete your data sooner at any time.</p>
+        </article>
 
-<h2>Changes</h2>
-<p>If we change this policy, we will update the date at the top of this page.</p>
+        <article class="policy-card reveal" id="choices">
+          <div class="policy-head">
+            <span class="policy-num">06</span>
+            <h2>Your choices</h2>
+          </div>
+          <p>You can ask to see, correct or delete your information, or withdraw an application, by emailing us at the address below. We will reply as soon as we can.</p>
+        </article>
 
-<p class="meta"><a href="index.html">Back to HireHub</a></p>
+        <article class="policy-card reveal" id="contact">
+          <div class="policy-head">
+            <span class="policy-num">07</span>
+            <h2>Contact</h2>
+          </div>
+          <p>For any privacy questions or data requests, reach out to us directly:</p>
+          <p><a class="contact-pill" href="mailto:ummekshimla8949@gmail.com">ummekshimla8949@gmail.com</a></p>
+        </article>
+
+        <article class="policy-card reveal" id="changes">
+          <div class="policy-head">
+            <span class="policy-num">08</span>
+            <h2>Changes</h2>
+          </div>
+          <p>If we change this policy, we will update the date at the top of this page.</p>
+          <p style="margin-top:18px"><a class="btn-back" href="index.html">← Back to HireHub</a></p>
+        </article>
+      </div>
+    </div>
+  </div>
 </main>
+
+<!-- Multi-Column Corporate Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h4>HireHub</h4>
+        <p style="font-size:0.88rem;line-height:1.65;margin:0">Connecting verified companies with skilled professionals across every career level.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="foot-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="jobs.html">Find Jobs</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Skill Levels</h4>
+        <ul class="foot-links">
+          <li><a href="jobs.html">Low (Entry Level)</a></li>
+          <li><a href="jobs.html">Average (Mid Level)</a></li>
+          <li><a href="jobs.html">Best (Senior Level)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul class="foot-links">
+          <li>Dhaka, Bangladesh</li>
+          <li>ummekshimla8949@gmail.com</li>
+          <li>Every skill level has a place to work.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div class="container">
+      <span>© 2026 HireHub. All Rights Reserved.</span>
+      <span>Built for modern recruitment</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+</script>
 </body>
 </html>
