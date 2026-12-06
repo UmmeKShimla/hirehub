@@ -3,319 +3,339 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>HireHub Demo</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&display=swap">
+<title>HireHub | Find Your Future</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--brand:#5b36e0;--brand2:#7c5cf0;--deep:#2a1d8f;--soft:#ede9fe;--text:#15123a;--muted:#6b6a8c;--line:#e8e5fb;--bg:#f7f5ff;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:15px/1.6 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);-webkit-font-smoothing:antialiased;
+background:radial-gradient(900px 420px at 85% -80px,#e3dbff,transparent 70%),radial-gradient(700px 360px at -5% 0,#efeaff,transparent 70%),var(--bg);background-repeat:no-repeat}
+a{color:var(--brand)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.hidden{display:none!important}
+.meta{color:var(--muted);font-size:.9rem}
 
-<link rel="stylesheet" href="theme.css">
-<style> .btn.bookmark {
-  background: transparent;
-  color: var(--accent);
-  border: 1px solid var(--accent);
-}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 20px;border:1px solid transparent;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;transition:transform .08s,box-shadow .15s}
+.btn:hover{box-shadow:0 8px 20px rgba(91,54,224,.28)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
+.btn.ghost{background:#fff;color:var(--brand);border-color:var(--brand)}
+.btn.white{background:#fff;color:var(--deep)}
+.btn.small{padding:7px 14px;font-size:.88rem}
+:focus-visible{outline:3px solid rgba(91,54,224,.45);outline-offset:2px}
 
-.btn.bookmark.saved {
-  background: var(--accent);
-  color: white;
-}
+/* top bar */
+.topbar{position:sticky;top:10px;z-index:30;width:min(1180px,calc(100% - 24px));margin:12px auto 0;padding:10px 14px 10px 18px;display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 30px rgba(91,54,224,.10)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.3rem;text-decoration:none;color:var(--text);flex:none}
+.mark{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font-weight:800}
+.navlinks{display:flex;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none}
+.navlink{padding:9px 16px;border:0;border-radius:999px;background:transparent;color:var(--text);font:inherit;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap}
+.navlink:hover{background:var(--soft)}
+.navlink.on{background:var(--brand);color:#fff}
+.navuser{display:flex;align-items:center;gap:10px;flex:none}
+.chip{padding:6px 12px;border-radius:999px;background:var(--soft);color:var(--deep);font-size:.82rem;font-weight:700;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:center;padding:42px 0 18px}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--deep);font-size:.82rem;font-weight:700}
+.hero h1{margin:18px 0 12px;font-size:clamp(2.2rem,5.4vw,3.7rem);line-height:1.06;letter-spacing:-.035em;font-weight:800}
+.hero h1 span{color:var(--brand);background:linear-gradient(transparent 80%,#d7ccff 80%)}
+.hero p{margin:0 0 22px;max-width:46ch;color:var(--muted);font-size:1.05rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.art{width:100%;height:auto;max-height:330px}
+
+/* search card */
+.searchcard{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:10px;padding:14px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 16px 40px rgba(91,54,224,.12)}
+input,select,textarea{width:100%;min-height:44px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--text);font:inherit}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(91,54,224,.18)}
+select{appearance:none;-webkit-appearance:none;padding-right:34px;background-repeat:no-repeat;background-position:right 12px center;background-size:14px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b6a8c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
+
+/* level chips */
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.lvlchip{display:flex;align-items:center;gap:14px;padding:14px 18px;border:2px solid transparent;border-radius:16px;font:inherit;text-align:left;cursor:pointer;transition:border-color .15s,transform .1s}
+.lvlchip:hover{transform:translateY(-1px)}
+.lvlchip.on{border-color:var(--brand)}
+.lvlchip .ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:1.4rem;background:#fff}
+.lvlchip strong{display:block}
+.lvlchip small{color:var(--muted)}
+.lvlchip[data-level="Low"]{background:#e9f7ef}
+.lvlchip[data-level="Average"]{background:#e8f0fe}
+.lvlchip[data-level="Best"]{background:#fff3e3}
+
+/* list and sidebar */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;margin:26px 0 40px}
+.listhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.listhead h2{margin:0;font-size:1.45rem;letter-spacing:-.02em}
+.job{display:grid;grid-template-columns:64px 1fr auto;gap:16px;align-items:center;padding:18px;background:#fff;border:1px solid var(--line);border-radius:18px;margin-bottom:14px;transition:box-shadow .2s,border-color .2s}
+.job:hover{box-shadow:0 12px 30px rgba(91,54,224,.12);border-color:#cfc4fb}
+.logo{width:60px;height:60px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:1.5rem}
+.job h3{margin:0;font-size:1.12rem}
+.jco{color:var(--muted);font-size:.9rem}
+.jmeta{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0;font-size:.86rem;color:var(--muted)}
+.job p{margin:4px 0 8px;font-size:.93rem}
+.jfoot{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.86rem;color:var(--muted);align-items:center}
+.lvl{display:inline-flex;align-items:flex-end;gap:2px;margin-right:6px}
+.lvl i{display:block;width:4px;border-radius:2px;background:#d6d0fb}
+.lvl i:nth-child(1){height:6px}.lvl i:nth-child(2){height:10px}.lvl i:nth-child(3){height:14px}
+.lvl[data-l="1"] i:nth-child(-n+1),.lvl[data-l="2"] i:nth-child(-n+2),.lvl[data-l="3"] i{background:var(--brand)}
+.jactions{display:flex;align-items:center;gap:10px}
+.heart{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--brand);font-size:1.2rem;cursor:pointer}
+.heart.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.closed{padding:3px 10px;border-radius:999px;background:#fdecec;color:#b3261e;font-weight:700;font-size:.78rem}
+.empty{padding:34px;text-align:center;color:var(--muted);background:#fff;border:1px dashed #cfc4fb;border-radius:16px}
+.side{position:sticky;top:96px;align-self:start}
+.joincard{padding:28px;border-radius:22px;color:#fff;text-align:center;background:linear-gradient(160deg,#4b2fd0 0%,#6a4be8 60%,#8a6cf5 100%);box-shadow:0 18px 40px rgba(91,54,224,.28)}
+.joincard h3{margin:10px 0 8px;font-size:1.5rem}
+.joincard p{margin:0 0 18px;opacity:.9}
+.joincard .big{font-size:2.4rem}
+
+/* panels (company and my applications) */
+.page{padding:30px 0 50px}
+.page h1{margin:0 0 4px;font-size:1.8rem;letter-spacing:-.02em}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:18px}
+.panel h2{margin:0 0 12px;font-size:1.1rem}
+label{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin:12px 0 4px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bar2{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-bottom:12px}
+.app{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-top:1px solid var(--line)}
+.app:first-child{border-top:0}
+.notice{background:#fff6e5;border:1px solid #f4d9a6;border-radius:12px;padding:12px 16px;margin-top:14px}
+
+/* modal and toast */
+.modal{position:fixed;inset:0;background:rgba(21,18,58,.55);backdrop-filter:blur(3px);display:none;align-items:flex-end;justify-content:center;z-index:60}
+.modal.open{display:flex}
+.sheet{background:#fff;width:100%;max-width:540px;max-height:92%;overflow:auto;border-radius:20px 20px 0 0;padding:0 20px 22px;border-top:4px solid var(--brand)}
+.sheet h2{margin:0 -20px;padding:18px 20px 12px;border-bottom:1px solid var(--line);font-size:1.15rem}
+.steps{color:var(--muted);font-size:.88rem;margin:12px 0 4px}
+@media (min-width:600px){.modal{align-items:center}.sheet{border-radius:20px}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--text);color:#fff;padding:11px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.2s;z-index:80;max-width:92%;font-weight:500}
+.toast.show{opacity:1;transform:translateX(-50%)}
+
+/* footer */
+.foot{border-top:1px solid var(--line);background:rgba(255,255,255,.75);padding:28px 0}
+.foot .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.foot nav{display:flex;flex-wrap:wrap;gap:20px}
+.foot nav a{color:var(--text);text-decoration:none;font-weight:600}
+.foot nav a:hover{color:var(--brand)}
+
+@media (max-width:980px){.layout{grid-template-columns:1fr}.side{position:static}.hero{grid-template-columns:1fr}.art{max-height:260px}.searchcard{grid-template-columns:1fr 1fr}.searchcard #q{grid-column:1/-1}}
+@media (max-width:720px){.topbar{flex-wrap:wrap}.navlinks{order:3;flex-basis:100%}.job{grid-template-columns:52px 1fr}.job .logo{width:52px;height:52px}.jactions{grid-column:1/-1;justify-content:flex-end}.levels{grid-template-columns:1fr}.row2,.bar2{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* ===== purple premium theme (same family as dashboard and homepage) ===== */
+:root{--brand:#4a3fd1;--brand2:#6a63f4;--deep:#2f2a86;--night:#1d1a5e;--soft:#eeecff;--line:#e6e4fa;--bg:#f5f4ff;--muted:#66658a;--peach:#ff9d7a}
+body{background:radial-gradient(1000px 460px at 92% -120px,rgba(106,99,244,.22),transparent 70%),radial-gradient(760px 380px at -6% 0,rgba(74,63,209,.12),transparent 70%),var(--bg);background-repeat:no-repeat}
+input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(74,63,209,.18)}
+:focus-visible{outline:3px solid rgba(74,63,209,.5);outline-offset:2px}
+.topbar :focus-visible{outline-color:#fff}
+.btn{background:linear-gradient(135deg,var(--brand),var(--brand2))}
+.btn:hover{box-shadow:0 10px 22px rgba(74,63,209,.3)}
+
+/* top bar */
+.topbar{background:linear-gradient(135deg,var(--night) 0%,var(--deep) 55%,#3b32c4 100%);border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 40px rgba(29,26,94,.35);backdrop-filter:none;-webkit-backdrop-filter:none}
+.topbar .brand{color:#fff}
+.topbar .mark{background:#fff;color:var(--brand)}
+.navlink{color:rgba(255,255,255,.86)}
+.navlink:hover{background:rgba(255,255,255,.12);color:#fff}
+.navlink.on{background:#fff;color:var(--brand)}
+.chip{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.22)}
+.topbar .btn{background:#fff;color:var(--brand);box-shadow:none}
+.topbar .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+
+/* hero banner */
+.hero{position:relative;overflow:hidden;margin-top:22px;padding:56px 52px 104px;border-radius:30px;color:#fff;
+background:radial-gradient(520px 320px at 88% 10%,rgba(255,255,255,.18),transparent 70%),linear-gradient(135deg,#2a2487 0%,#4a3fd1 55%,#6a63f4 100%);box-shadow:0 28px 60px rgba(74,63,209,.35)}
+.hero::after{content:"";position:absolute;right:-90px;bottom:-130px;width:360px;height:360px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hero>*{position:relative;z-index:1}
+.tag{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff}
+.hero h1{color:#fff}
+.hero h1 span{color:#d6d1ff;background:linear-gradient(transparent 82%,rgba(255,157,122,.55) 82%)}
+.hero p{color:rgba(255,255,255,.84)}
+.hero .btn{background:#fff;color:var(--deep)}
+.hero .btn.ghost{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.55)}
+.hero .btn:hover{box-shadow:0 10px 24px rgba(13,10,64,.35)}
+
+/* floating search card and level chips */
+.searchcard{position:relative;z-index:3;margin:-58px 28px 0;border:1px solid var(--line);box-shadow:0 26px 54px rgba(29,26,94,.22)}
+.levels{margin-top:18px}
+.lvlchip{border:1px solid var(--line);box-shadow:0 6px 18px rgba(29,26,94,.06)}
+.lvlchip:hover{box-shadow:0 14px 30px rgba(74,63,209,.16)}
+.lvlchip.on{border-color:var(--brand);box-shadow:0 0 0 3px rgba(74,63,209,.15)}
+.lvlchip[data-level="Low"]{background:#f1faf5}
+.lvlchip[data-level="Average"]{background:#f3f2ff}
+.lvlchip[data-level="Best"]{background:#fff6f1}
+.lvlchip[data-level="Low"] .ic{background:#d8f3e4}
+.lvlchip[data-level="Average"] .ic{background:#e0defe}
+.lvlchip[data-level="Best"] .ic{background:linear-gradient(135deg,#ffd6c4,var(--peach))}
+
+/* list */
+.listhead h2{display:flex;align-items:center;gap:12px}
+.listhead h2::before{content:"";width:6px;height:26px;border-radius:3px;background:linear-gradient(var(--brand),var(--brand2))}
+#count{background:var(--soft);color:var(--deep);padding:5px 12px;border-radius:999px;font-weight:700;font-size:.82rem}
+.job{position:relative;overflow:hidden;border-radius:20px;padding:20px 20px 20px 24px;box-shadow:0 6px 20px rgba(29,26,94,.05)}
+.job::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(var(--brand),var(--brand2));opacity:0;transition:opacity .2s}
+.job:hover{border-color:#cdc8fb;box-shadow:0 18px 40px rgba(74,63,209,.16);transform:translateY(-2px)}
+.job:hover::before{opacity:1}
+.logo{box-shadow:inset 0 0 0 1px rgba(74,63,209,.08)}
+.job h3{font-size:1.15rem;letter-spacing:-.01em}
+.jmeta span{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--deep);font-weight:600;font-size:.8rem}
+.job p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:#3a3963}
+.jfoot>span:first-child{display:inline-flex;align-items:center;padding:3px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--deep);font-weight:700}
+.heart{transition:transform .1s,border-color .15s}
+.heart:hover{transform:scale(1.07);border-color:var(--brand)}
+.heart.on{background:linear-gradient(135deg,var(--brand),var(--brand2))}
+
+/* right card */
+.joincard{position:relative;overflow:hidden;background:radial-gradient(260px 200px at 100% 0,rgba(255,255,255,.2),transparent 70%),linear-gradient(160deg,#2a2487 0%,#4a3fd1 58%,#6a63f4 100%);box-shadow:0 24px 50px rgba(74,63,209,.32)}
+.joincard::after{content:"";position:absolute;left:-60px;bottom:-80px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.08)}
+.joincard>*{position:relative;z-index:1}
+.joincard .btn.white{color:var(--deep)}
+.joincard .big{filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+
+/* company and my applications pages */
+.pagehead{padding:26px 30px;border-radius:22px;color:#fff;background:linear-gradient(135deg,#2f2a86 0%,#4a3fd1 55%,#6a63f4 100%);box-shadow:0 18px 40px rgba(74,63,209,.28)}
+.pagehead h1{margin:0 0 4px;color:#fff}
+.pagehead .meta{margin:0;color:rgba(255,255,255,.85)}
+.panel{border-radius:20px;border-top:3px solid var(--brand);box-shadow:0 10px 28px rgba(29,26,94,.06)}
+.app:hover{background:rgba(74,63,209,.04)}
+
+/* apply form and toast */
+.modal{background:rgba(29,26,94,.6)}
+.sheet{border-top:0;box-shadow:0 30px 70px rgba(13,10,64,.45)}
+.sheet h2{background:linear-gradient(135deg,#2f2a86,#4a3fd1);color:#fff;border-bottom:0;border-radius:20px 20px 0 0}
+.toast{background:var(--night)}
+
+/* footer */
+.foot{margin-top:20px;border-top:0;color:#fff;background:linear-gradient(135deg,var(--night),var(--deep) 60%,#3b32c4)}
+.foot .brand{color:#fff}
+.foot .mark{background:#fff;color:var(--brand)}
+.foot nav a{color:rgba(255,255,255,.9)}
+.foot nav a:hover{color:#fff;text-decoration:underline}
+.foot .meta{color:rgba(255,255,255,.72)}
+
+@media (max-width:980px){.searchcard{margin:-58px 16px 0}}
+@media (max-width:720px){.hero{padding:34px 22px 90px;border-radius:24px}.searchcard{margin:-50px 8px 0}}
 </style>
 </head>
-
-
-<script type="module">
-import { auth, db } from "./firebase.js";
-import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {
-  doc, getDoc, updateDoc, arrayUnion, arrayRemove
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-window.savedJobIds = new Set();
-
-function esc(s) {
-  return $("<div>").text(s).html();
-}
-
-onAuthStateChanged(auth, async function(user) {
-  window.savedJobIds = new Set();
-
-  if (!user) {
-    $("#who").html(`
-      <a href="login.html" style="
-        display:inline-block;
-        padding:11px 23px;
-        background:#ffffff;
-        color:#5145e5;
-        border:2px solid #635bff;
-        border-radius:11px;
-        font-size:14px;
-        font-weight:700;
-        text-decoration:none;
-        box-shadow:0 4px 12px rgba(79,70,229,.12);
-      ">🔐 Log In / Sign Up</a>
-    `);
-
-    renderJobs();
-    return;
-  }
-
-  var name = user.email;
-  var role = "user";
-
-  try {
-    var snap = await getDoc(doc(db, "users", user.uid));
-
-    if (snap.exists()) {
-      name = snap.data().name || user.email;
-      role = snap.data().role || "user";
-
-      if (role === "candidate") {
-        window.savedJobIds = new Set(
-  (snap.data().bookmarks || []).map(String)
-);
-      }
-    }
-  } catch (e) {
-    console.error("User data error:", e);
-  }
-
-  $("#who").html(
-    "Logged in as <strong>" + esc(name) +
-    "</strong> (" + esc(role) +
-    ") · <a href='#' id='logout'>Log out</a>"
-  );
-
-  renderJobs();
-});
-
-$("#who").on("click", "#logout", async function(e) {
-  e.preventDefault();
-  await signOut(auth);
-});
-
-$("#jobList").on("click", ".bookmark", async function() {
-  var button = this;
-  var jobId = button.getAttribute("data-bookmark-id");
-  var user = auth.currentUser;
-
-  if (!user) {
-    alert("Please log in as a candidate to save jobs.");
-    return;
-  }
-
-  button.disabled = true;
-
-  try {
-    var userRef = doc(db, "users", user.uid);
-    var snap = await getDoc(userRef);
-
-    if (!snap.exists() || snap.data().role !== "candidate") {
-      alert("Only candidates can save jobs.");
-      return;
-    }
-
-    if (window.savedJobIds.has(jobId)) {
-      await updateDoc(userRef, {
-        bookmarks: arrayRemove(jobId)
-      });
-
-      window.savedJobIds.delete(jobId);
-    } else {
-      await updateDoc(userRef, {
-        bookmarks: arrayUnion(jobId)
-      });
-
-      window.savedJobIds.add(jobId);
-    }
-
-    renderJobs();
-
-  } catch (error) {
-    console.error("Bookmark error:", error);
-    alert("Could not update bookmark: " + error.message);
-  } finally {
-    button.disabled = false;
-  }
-});
-</script>
-
 <body>
-<div class="wrap">
-<header>
 
-<h1>HireHub</h1>
-<p>Companies post vacancies. Candidates apply with a CV. Every level is welcome: Low, Average and Best.</p>
-<div id="who" class="meta"></div>
-<p style="margin-top:20px;">
-  <a href="dashboard.html" style="
-    display:inline-block;
-    padding:13px 26px;
-    background:linear-gradient(135deg,#6366f1,#4338ca);
-    color:white;
-    border-radius:12px;
-    font-size:15px;
-    font-weight:700;
-    text-decoration:none;
-    box-shadow:0 6px 18px rgba(79,70,229,.25);
-    transition:all .3s ease;
-  ">🚀 Open My Dashboard</a>
-</p>
+<header class="topbar">
+<a class="brand" href="index.html"><span class="mark">H</span>HireHub</a>
+<nav class="navlinks" aria-label="Main">
+<a class="navlink" href="index.html">Home</a>
+<button class="navlink on" id="nav-jobs" type="button">Find Jobs</button>
+<button class="navlink" id="nav-co" type="button">For Companies</button>
+<button class="navlink hidden" id="nav-mine" type="button">My Applications</button>
+<a class="navlink hidden" id="nav-dash" href="dashboard.html">Dashboard</a>
+<a class="navlink hidden" id="nav-rep" href="reports.html">Reports</a>
+</nav>
+<div class="navuser" id="navUser"><a class="btn small" href="login.html">Log In / Sign Up</a></div>
 </header>
 
-<section class="modern-hero">
-  <div class="hero-content">
-    <span class="hero-tag">✦ YOUR CAREER STARTS HERE</span>
-
-    <h2>Find Your Dream Job</h2>
-
-    <p>
-      Explore exciting opportunities and connect with
-      companies that help you grow.
-    </p>
-
-    <button class="hero-cta"
-      onclick="document.getElementById('jobsView').scrollIntoView({behavior:'smooth'})">
-      Explore Opportunities →
-    </button>
-  </div>
-
-  <div class="hero-visual">
-    <div class="hero-icon">💼</div>
-    <div class="hero-floating">
-      <strong>Build Your Future</strong>
-      <span>Discover. Apply. Grow.</span>
-    </div>
-  </div>
-</section>
-  <div>
-    <span style="
-      display:inline-block;
-      padding:7px 13px;
-      border-radius:30px;
-      background:rgba(255,255,255,.15);
-      color:#34043d;
-      font-size:13px;
-      font-weight:700;
-      margin-bottom:18px;
-    ">
-      ✨<p class="hero-label">✦ CONNECTING TALENT WITH OPPORTUNITY</p>
-      <p class="hero-label">✦ YOUR CAREER. YOUR OPPORTUNITY. YOUR FUTURE.</p>
-
-    </span>
-
-    <h1>Find a Job That Fits Your Future.</h1>
-
-    <p>
-      Discover opportunities, connect with companies
-      and take the next step in your career.
-      Whether you are a beginner or an expert,
-      HireHub is here for you.
-    </p>
-
-    <div class="cta">
-      <button class="btn" onclick="document.getElementById('jobsView').scrollIntoView({behavior:'smooth'})">
-        Explore Jobs →
-      </button>
-      <button class="btn ghost" onclick="document.getElementById('tabCo').click()">
-        For Companies
-      </button>
-    </div>
-  </div>
-
-  <div class="steps">
-    <div class="a">
-      Low
-      <small>Start your journey</small>
-    </div>
-    <div class="b">
-      Average
-      <small>Grow your skills</small>
-    </div>
-    <div class="c">
-      Best
-      <small>Reach your goals</small>
-    </div>
-  </div>
-
-<nav>
-  <button id="tabJobs" class="on">🔎 Find Jobs</button>
-  <button id="tabCo">🏢 For Companies</button>
-  <button id="tabMine" class="hidden">📄 My applications</button>
-
-  <a href="reports.html" id="adminReportsLink">
-    📊 Reports
-  </a>
-</nav>
-
-<section id="jobsView">
-<div class="bar">
-  <input id="q" type="search"
-    placeholder="Search job title or company"
-    aria-label="Search jobs">
-
-  <select id="lvlFilter" aria-label="Filter by level">
-    <option value="">All levels</option>
-    <option>Low</option>
-    <option>Average</option>
-    <option>Best</option>
-  </select>
-
-  <select id="locFilter" aria-label="Filter by location">
-    <option value="">All locations</option>
-    <option value="Dhaka">Dhaka</option>
-    <option value="Savar">Savar</option>
-    <option value="Gazipur">Gazipur</option>
-    <option value="Remote">Remote</option>
-  </select>
-
-  <select id="typeFilter" aria-label="Filter by job type">
-    <option value="">All job types</option>
-    <option>Full-time</option>
-    <option>Part-time</option>
-    <option>Remote</option>
-  </select>
+<main>
+<div id="viewJobs">
+<div class="wrap">
+<section class="hero">
+<div>
+<span class="tag">✦ Connecting talent with opportunity</span>
+<h1>Find a Job That Fits Your <span>Future.</span></h1>
+<p>Discover opportunities, connect with companies and take the next step in your career, whether you are a beginner or an expert.</p>
+<div class="cta">
+<button class="btn" id="exploreBtn" type="button">Explore Jobs →</button>
+<button class="btn ghost" id="heroCo" type="button">For Companies</button>
 </div>
+</div>
+<svg class="art" viewBox="0 0 460 340" role="img" aria-label="Illustration of a job application card">
+<defs><filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#0d0a40" flood-opacity=".35"/></filter></defs>
+<g fill="none" stroke="#fff" opacity=".16"><circle cx="230" cy="170" r="120"/><circle cx="230" cy="170" r="165"/></g>
+<g fill="#fff" opacity=".10"><rect x="18" y="170" width="46" height="170" rx="6"/><rect x="74" y="118" width="40" height="222" rx="6"/><rect x="340" y="130" width="50" height="210" rx="6"/><rect x="400" y="186" width="44" height="154" rx="6"/></g>
+<g transform="rotate(-4 230 130)" filter="url(#sh)">
+<rect x="120" y="36" width="230" height="196" rx="22" fill="#fff"/>
+<rect x="142" y="58" width="48" height="44" rx="12" fill="#4a3fd1"/>
+<rect x="154" y="72" width="24" height="16" rx="3" fill="none" stroke="#fff" stroke-width="3"/>
+<text x="204" y="76" font-size="15" font-weight="800" fill="#6a63f4" font-family="Inter,sans-serif">Dream Big...</text>
+<text x="204" y="98" font-size="20" font-weight="800" fill="#2f2a86" font-family="Inter,sans-serif">Get Hired!</text>
+<circle cx="158" cy="138" r="12" fill="#ede9fe"/><circle cx="158" cy="176" r="12" fill="#ede9fe"/>
+<g fill="none" stroke="#4a3fd1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m152 138 5 5 9-10"/><path d="m152 176 5 5 9-10"/></g>
+<rect x="180" y="132" width="140" height="10" rx="5" fill="#e3dcff"/><rect x="180" y="170" width="110" height="10" rx="5" fill="#e3dcff"/><rect x="180" y="202" width="84" height="10" rx="5" fill="#efeaff"/>
+</g>
+<g filter="url(#sh)"><rect x="300" y="236" width="140" height="44" rx="22" fill="#fff"/><circle cx="324" cy="258" r="12" fill="#ff9d7a"/><text x="342" y="263" font-size="13" font-weight="800" fill="#2f2a86" font-family="Inter,sans-serif">Easy apply</text></g>
+<g><path d="M92 330c-26-18-42-46-26-82 20 18 30 44 26 82z" fill="#cfc6ff"/><path d="M92 330c24-16 38-44 24-78-18 16-28 42-24 78z" fill="#a99bff"/><path d="M90 330c-5-36-2-68 12-96 5 32 2 66-12 96z" fill="#e6e1ff"/><rect x="68" y="322" width="48" height="18" rx="6" fill="#ff9d7a"/></g>
+</svg>
+</section>
+
+<section class="searchcard" id="searchCard" aria-label="Search jobs">
+<input id="q" type="search" placeholder="Search job title or company" aria-label="Search jobs">
+<select id="lvlFilter" aria-label="Level"><option value="">All levels</option><option>Low</option><option>Average</option><option>Best</option></select>
+<select id="locFilter" aria-label="Location"><option value="">All locations</option></select>
+<select id="typeFilter" aria-label="Job type"><option value="">All job types</option><option>Full-time</option><option>Part-time</option><option>Remote</option></select>
+<button class="btn" id="searchBtn" type="button">Search</button>
+</section>
+
+<section class="levels" aria-label="Skill levels">
+<button class="lvlchip" data-level="Low" type="button"><span class="ic">🌱</span><span><strong>Low</strong><small>Start your journey</small></span></button>
+<button class="lvlchip" data-level="Average" type="button"><span class="ic">📊</span><span><strong>Average</strong><small>Grow your skills</small></span></button>
+<button class="lvlchip" data-level="Best" type="button"><span class="ic">🏆</span><span><strong>Best</strong><small>Reach your goals</small></span></button>
+</section>
+
+<div class="layout" id="listTop">
+<section>
+<div class="listhead"><h2>Latest Job Openings</h2><span class="meta" id="count"></span></div>
 <div id="jobList"></div>
-<button class="btn" id="loadMoreBtn" style="display:none;margin:16px auto">
-  Load more jobs
-</button>
+<p style="text-align:center"><button class="btn ghost hidden" id="loadMoreBtn" type="button">Load more jobs</button></p>
 </section>
-
-<section id="mineView" class="hidden">
-<div class="panel">
-<h2>My applications</h2>
-<div id="mineList"></div>
+<aside class="side">
+<div class="joincard" id="joinCard"><div class="big">👥</div><h3>Join HireHub Today!</h3><p>Get discovered by top companies and grow your career.</p><a class="btn white" href="login.html">Create Account →</a></div>
+<div class="joincard hidden" id="dashCard"><div class="big">🚀</div><h3>Your dashboard</h3><p>See your applications, vacancies and CVs in one place.</p><a class="btn white" href="dashboard.html">Open Dashboard →</a></div>
+</aside>
 </div>
-</section>
-<section id="coView" class="hidden">
+</div>
+</div>
+
+<section id="viewCo" class="page hidden"><div class="wrap">
+<h1>For companies</h1>
+<p class="meta">Post a vacancy and review the CVs you receive.</p>
+<div class="notice hidden" id="coNotice">Your company account is waiting for approval. You can post vacancies after the admin approves it.</div>
 <div class="panel">
 <h2>Post a vacancy</h2>
-<label for="vTitle">Job title</label><input id="vTitle">
+<label for="vTitle">Job title</label><input id="vTitle" maxlength="120">
 <div class="row2">
-<div><label for="vCompany">Company</label><input id="vCompany"></div>
-<div><label for="vLoc">Location</label><input id="vLoc" value="Dhaka"></div>
+<div><label for="vCompany">Company</label><input id="vCompany" maxlength="120"></div>
+<div><label for="vLoc">Location</label><input id="vLoc" value="Dhaka" maxlength="80"></div>
 </div>
 <div class="row2">
 <div><label for="vType">Type</label><select id="vType"><option>Full-time</option><option>Part-time</option><option>Remote</option></select></div>
 <div><label for="vLevel">Level wanted</label><select id="vLevel"><option>Low</option><option>Average</option><option>Best</option></select></div>
 </div>
 <div class="row2">
-<div><label for="vSalary">Salary (optional)</label><input id="vSalary" placeholder="e.g. BDT 25,000 - 35,000"></div>
+<div><label for="vSalary">Salary (optional)</label><input id="vSalary" placeholder="e.g. BDT 25,000 - 35,000" maxlength="60"></div>
 <div><label for="vDeadline">Apply by (optional)</label><input id="vDeadline" type="date"></div>
 </div>
-<label for="vScope">Scope of work</label><textarea id="vScope" rows="3"></textarea>
-<p><button class="btn" id="postBtn">Post vacancy</button></p>
+<label for="vScope">Scope of work</label><textarea id="vScope" rows="3" maxlength="1500"></textarea>
+<p><button class="btn" id="postBtn" type="button">Post vacancy</button></p>
 </div>
-
 <div class="panel">
 <h2>Review CVs</h2>
-<div class="bar">
+<div class="bar2">
 <select id="coVac" aria-label="Choose vacancy"></select>
 <select id="coLvl" aria-label="Filter candidates by level"><option value="">All levels</option><option>Low</option><option>Average</option><option>Best</option></select>
 </div>
 <div id="appList"></div>
 </div>
-</section>
-</div>
+</div></section>
+
+<section id="viewMine" class="page hidden"><div class="wrap">
+<h1>My applications</h1>
+<p class="meta">Jobs you have applied for.</p>
+<div class="panel"><div id="mineList"></div></div>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+<div class="brand"><span class="mark">H</span><span>HireHub<br><small class="meta" style="font-weight:500">Your Career. Our Mission.</small></span></div>
+<nav aria-label="Footer"><a href="index.html">About Us</a><a href="privacy.html">Privacy Policy</a><a href="contact.html">Contact</a></nav>
+<span class="meta">© 2026 HireHub. All rights reserved.</span>
+</div></footer>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
 <div class="sheet">
@@ -328,652 +348,292 @@ $("#jobList").on("click", ".bookmark", async function() {
 <div><label for="aPhone">Phone</label><input id="aPhone" type="tel"></div>
 <div><label for="aLvl">Your level</label><select id="aLvl"><option>Low</option><option>Average</option><option>Best</option></select></div>
 </div>
-<label for="aExp">Skills and experience</label><textarea id="aExp" rows="3"></textarea>
-<p><button class="btn" id="next">Continue to CV</button> <button class="btn ghost" data-close>Cancel</button></p>
+<label for="aExp">Skills and experience</label><textarea id="aExp" rows="3" maxlength="1500"></textarea>
+<p><button class="btn" id="next" type="button">Continue to CV</button> <button class="btn ghost" data-close type="button">Cancel</button></p>
 </div>
 <div id="step2" class="hidden">
-<label for="aCv">Choose your CV (PDF)</label><input id="aCv" type="file" accept=".pdf,.doc,.docx">
+<label for="aCv">Choose your CV (PDF, DOC or DOCX)</label><input id="aCv" type="file" accept=".pdf,.doc,.docx">
 <p class="meta">Allowed files: PDF, DOC or DOCX, up to 5 MB.</p>
-<p><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input type="checkbox" id="aConsent" style="width:auto;margin-top:5px"><span>I have read the <a href="privacy.html" target="_blank">Privacy Policy</a> and agree that the company I apply to can see my details and CV.</span></label></p>
-<p><button class="btn" id="submitCv">Send application</button> <button class="btn ghost" id="back">Back</button></p>
+<p><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:.9rem"><input type="checkbox" id="aConsent" style="width:auto;min-height:0;margin-top:5px"><span>I have read the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and agree that the company I apply to can see my details and CV.</span></label></p>
+<p><button class="btn" id="submitCv" type="button">Send application</button> <button class="btn ghost" id="back" type="button">Back</button></p>
 </div>
 </div>
 </div>
-<footer class="wrap" style="color:var(--muted);font-size:.9rem;padding:24px 16px">
-<div>© 2026 HireHub</div>
-<div style="margin-top:6px"><a href="index.html">Home</a> · <a href="privacy.html">Privacy Policy</a> · <a href="privacy.html#contact">Contact</a></div>
-</footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-<script>
-// Sample data. Later, load it with $.getJSON("vacancies.json", ...) or from your backend.
-var vacancies=[
-{id:1,title:"Junior Web Developer",company:"BrightSoft Ltd",location:"Dhaka",type:"Full-time",level:"Low",scope:"Build and fix pages with HTML, CSS and JavaScript, guided by a senior developer."},
-{id:2,title:"Customer Support Executive",company:"Padma Mobile",location:"Savar",type:"Part-time",level:"Low",scope:"Answer customer chats and emails, log issues, and share daily reports."},
-{id:3,title:"Frontend Developer",company:"Meghna Digital",location:"Remote",type:"Remote",level:"Average",scope:"Turn designs into responsive pages and connect them to APIs using AJAX and JSON."},
-{id:4,title:"Accounts Officer",company:"Jamuna Traders",location:"Gazipur",type:"Full-time",level:"Average",scope:"Handle invoices, monthly ledgers and bank reconciliation."},
-{id:5,title:"Senior Software Engineer",company:"BrightSoft Ltd",location:"Dhaka",type:"Full-time",level:"Best",scope:"Lead a small team, design the backend and review code quality."}
-];
-var applicants=[
-{vid:3,name:"Nusrat Jahan",email:"nusrat@example.com",level:"Average",exp:"2 years building landing pages and a jQuery dashboard.",cv:"nusrat_cv.pdf"},
-{vid:3,name:"Sabbir Hossain",email:"sabbir@example.com",level:"Low",exp:"Final-year student, 3 personal projects.",cv:"sabbir_cv.pdf"},
-{vid:3,name:"Tania Akter",email:"tania@example.com",level:"Best",exp:"6 years in web development, team lead.",cv:"tania_cv.pdf"}
-];
-var current=null;
-window.savedJobIds = new Set();
-function esc(s){return $("<div>").text(s).html();}
-function toast(m){var t=$("#toast").text(m).fadeIn(150);clearTimeout(t.data("h"));t.data("h",setTimeout(function(){t.fadeOut(200);},2600));}
-function meter(l){var n={Low:1,Average:2,Best:3}[l];var h="";for(var i=1;i<=3;i++)h+='<i class="'+(i<=n?"f":"")+'"></i>';return '<div class="lvl"><div class="meter" aria-hidden="true">'+h+'</div>'+l+'</div>';}
+<script type="module">
+import { auth, db } from "./firebase.js";
+import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { doc, getDoc, getDocs, addDoc, updateDoc, collection, query, where, orderBy, serverTimestamp, arrayUnion, arrayRemove }
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+const PAGE = 6;
+let vacancies = [], shown = PAGE, user = null, me = null, saved = new Set(), current = null, coApps = [];
+
+const esc = s => $("<div>").text(s == null ? "" : s).html();
+const attr = s => esc(s).replace(/"/g, "&quot;");
+const pad = n => String(n).padStart(2, "0");
+const today = () => { const d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); };
+const isOpen = v => !v.deadline || v.deadline >= today();
+const niceDate = s => { const d = new Date(s + "T00:00:00"); return isNaN(d) ? s : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }); };
+const fmt = ts => { try { return ts.toDate().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }); } catch (e) { return ""; } };
+const hue = s => { let h = 0; for (const c of String(s || "")) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
+const logo = c => { const h = hue(c); return '<div class="logo" style="background:hsl(' + h + ' 70% 94%);color:hsl(' + h + ' 55% 34%)">' + esc(String(c || "?").trim().slice(0, 1).toUpperCase()) + '</div>'; };
+const bars = l => '<span class="lvl" data-l="' + ({ Low: 1, Average: 2, Best: 3 }[l] || 1) + '"><i></i><i></i><i></i></span>';
+const cvLink = a => /^https:\/\/res\.cloudinary\.com\//.test(a.cvUrl || "")
+  ? '<a href="' + attr(a.cvUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(a.cv) + '</a>' : esc(a.cv);
+
+function toast(m) {
+  const t = $("#toast").text(m).addClass("show");
+  clearTimeout(t.data("h"));
+  t.data("h", setTimeout(() => t.removeClass("show"), 3200));
+}
+
+/* ---------- views ---------- */
+function view(name) {
+  $("#viewJobs").toggleClass("hidden", name !== "jobs");
+  $("#viewCo").toggleClass("hidden", name !== "co");
+  $("#viewMine").toggleClass("hidden", name !== "mine");
+  $("#nav-jobs").toggleClass("on", name === "jobs");
+  $("#nav-co").toggleClass("on", name === "co");
+  $("#nav-mine").toggleClass("on", name === "mine");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (name === "co") loadCompany();
+  if (name === "mine") loadMine();
+}
+function openCompany() {
+  if (!user) { toast("Please log in with a company account."); setTimeout(() => { location.href = "login.html"; }, 900); return; }
+  if (!me || me.role !== "company") { toast("This page is for company accounts."); return; }
+  view("co");
+}
+$("#nav-jobs").on("click", () => view("jobs"));
+$("#nav-co,#heroCo").on("click", openCompany);
+$("#nav-mine").on("click", () => view("mine"));
+$("#exploreBtn").on("click", () => document.getElementById("searchCard").scrollIntoView({ behavior: "smooth" }));
+
+/* ---------- vacancies ---------- */
+function fillLocations() {
+  const sel = $("#locFilter"), old = sel.val();
+  const locs = [...new Set(vacancies.map(v => String(v.location || "").trim()).filter(Boolean))].sort();
+  sel.html('<option value="">All locations</option>' + locs.map(l => '<option value="' + attr(l) + '">' + esc(l) + '</option>').join(""));
+  if (old && locs.includes(old)) sel.val(old);
+}
+function filtered() {
+  const q = $("#q").val().trim().toLowerCase(), lv = $("#lvlFilter").val();
+  const loc = $("#locFilter").val().toLowerCase(), ty = $("#typeFilter").val().toLowerCase();
+  return vacancies.filter(v => (!lv || v.level === lv)
+    && (!loc || String(v.location || "").toLowerCase() === loc)
+    && (!ty || String(v.type || "").toLowerCase() === ty)
+    && (!q || (String(v.title || "") + " " + String(v.company || "")).toLowerCase().includes(q)));
+}
+function card(v) {
+  const open = isOpen(v), on = saved.has(String(v.id));
+  return '<article class="job">' + logo(v.company) +
+    '<div><h3>' + esc(v.title) + '</h3><div class="jco">' + esc(v.company) + '</div>' +
+    '<div class="jmeta"><span>📍 ' + esc(v.location) + '</span><span>🕒 ' + esc(v.type) + '</span>' + (v.salary ? '<span>💵 ' + esc(v.salary) + '</span>' : '') + '</div>' +
+    '<p>' + esc(v.scope) + '</p>' +
+    '<div class="jfoot"><span>' + bars(v.level) + esc(v.level) + '</span>' +
+    (v.deadline ? '<span>📅 Apply by ' + esc(niceDate(v.deadline)) + '</span>' : '') +
+    (open ? '' : '<span class="closed">Closed</span>') + '</div></div>' +
+    '<div class="jactions"><button class="heart' + (on ? ' on' : '') + '" type="button" data-save="' + attr(v.id) + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Remove from saved jobs' : 'Save job') + '">' + (on ? '♥' : '♡') + '</button>' +
+    '<button class="btn apply" type="button" data-id="' + attr(v.id) + '"' + (open ? '' : ' disabled') + '>Apply Now →</button></div></article>';
+}
 function renderJobs() {
-  var q = $("#q").val().toLowerCase().trim();
-  var lv = $("#lvlFilter").val();
-  var loc = $("#locFilter").val().toLowerCase();
-  var type = $("#typeFilter").val().toLowerCase();
-
-  var h = "";
-
-  $.each(vacancies, function(_, v) {
-
-    if (lv && v.level !== lv) return;
-
-    if (loc && String(v.location || "").toLowerCase() !== loc) return;
-
-    if (type && String(v.type || "").toLowerCase() !== type) return;
-
-    if (q && !(String(v.title || "") + " " +
-               String(v.company || "")).toLowerCase().includes(q)) {
-      return;
-    }
-
-    h += '<article class="job"><div><h3>' +
-      esc(v.title) +
-      '</h3><div class="meta">' +
-      esc(v.company) + ' · ' +
-      esc(v.location) + ' · ' +
-      esc(v.type) +
-      '</div></div>' +
-      meter(v.level) +
-      '<p>' + esc(v.scope) + '</p>' +
-
-      ((v.salary || v.deadline)
-        ? '<div class="meta" style="grid-column:1/-1">' +
-          (v.salary ? 'Salary: ' + esc(v.salary) : '') +
-          ((v.salary && v.deadline) ? ' · ' : '') +
-          (v.deadline ? 'Apply by ' + esc(v.deadline) : '') +
-          '</div>'
-        : '') +
-
-      '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-      '<button class="btn apply" data-id="' + v.id + '">Apply with CV</button>' +
-
-      '<button class="btn bookmark" type="button" data-bookmark-id="' + v.id + '">' +
-      (window.savedJobIds && window.savedJobIds.has(String(v.id))
-        ? '♥ Saved'
-        : '♡ Save') +
-      '</button>' +
-
-      '</div></article>';
-  });
-
-  $("#jobList").html(
-    h || '<div class="empty">No vacancies match. Clear the search or choose another filter.</div>'
-  );
+  const list = filtered();
+  $("#count").text(list.length + " opening" + (list.length === 1 ? "" : "s"));
+  $("#jobList").html(list.slice(0, shown).map(card).join("") || '<div class="empty">No vacancies match. Clear the search or choose another filter.</div>');
+  $("#loadMoreBtn").toggleClass("hidden", list.length <= shown);
 }
-function renderCo(){
-var sel=$("#coVac"),old=sel.val(),o="";
-$.each(vacancies,function(_,v){o+='<option value="'+v.id+'">'+esc(v.title)+' – '+esc(v.company)+'</option>';});
-sel.html(o);if(old)sel.val(old);
-var vid=+sel.val(),lv=$("#coLvl").val(),h="";
-$.each(applicants,function(i,a){
-if(a.vid!==vid||(lv&&a.level!==lv))return;
-h+='<div class="app"><div><strong>'+esc(a.name)+'</strong><div class="meta">'+esc(a.exp)+'<br>CV: '+esc(a.cv)+'</div></div>'+meter(a.level)+'<button class="btn invite" data-i="'+i+'">Email for interview</button></div>';
-});
-$("#appList").html(h||'<div class="empty">No CVs for this vacancy and level yet.</div>');
-}
-function show(tab){
-var jobs=tab==="jobs";
-$("#jobsView").toggleClass("hidden",!jobs);$("#coView").toggleClass("hidden",jobs);
-$("#tabJobs").toggleClass("on",jobs);$("#tabCo").toggleClass("on",!jobs);
-if(!jobs)renderCo();
-}
-function openModal(v){
-current=v;$("#mTitle").text("Apply: "+v.title);
-$("#mStep").text("Step 1 of 2: your information");
-$("#step1").removeClass("hidden");$("#step2").addClass("hidden");
-$("#modal").addClass("open");$("#aName").focus();
-}
-function closeModal(){$("#modal").removeClass("open");}
-
-$("#tabJobs").on("click",function(){show("jobs");});
-$("#tabCo").on("click",function(){show("co");});
-$("#q,#lvlFilter,#locFilter,#typeFilter").on("input change", renderJobs);
-$("#coVac,#coLvl").on("change",renderCo);
-$("#jobList").on("click",".apply",function(){var id=+$(this).data("id");openModal(vacancies.filter(function(v){return v.id===id;})[0]);});
-$("[data-close]").on("click",closeModal);
-$("#modal").on("click",function(e){if(e.target===this)closeModal();});
-$(document).on("keydown",function(e){if(e.key==="Escape")closeModal();});
-$("#next").on("click", function () {
-
-    var name = $("#aName").val().trim();
-    var email = $("#aEmail").val().trim();
-    var phone = $("#aPhone").val().trim();
-
-    if (name === "") {
-        alert("Please enter your full name.");
-        $("#aName").focus();
-        return;
-    }
-
-    if (email === "") {
-        alert("Please enter your email address.");
-        $("#aEmail").focus();
-        return;
-    }
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        alert("Please enter a valid email address.");
-        $("#aEmail").focus();
-        return;
-    }
-
-    if (phone === "") {
-        alert("Please enter your phone number.");
-        $("#aPhone").focus();
-        return;
-    }
-
-    if (!/^[0-9+\-\s()]{7,20}$/.test(phone)) {
-        alert("Please enter a valid phone number.");
-        $("#aPhone").focus();
-        return;
-    }
-
-    $("#mStep").text("Step 2 of 2: upload your CV");
-    $("#step1").addClass("hidden");
-    $("#step2").removeClass("hidden");
-
-});
-$("#back").on("click",function(){$("#mStep").text("Step 1 of 2: your information");$("#step2").addClass("hidden");$("#step1").removeClass("hidden");});
-$("#submitCv").on("click",function(){
-var f=$("#aCv")[0].files[0];
-if(!f){toast("Choose a CV file to continue.");return;}
-applicants.push({vid:current.id,name:$("#aName").val().trim(),email:$("#aEmail").val().trim(),level:$("#aLvl").val(),exp:$("#aExp").val().trim()||"No details added.",cv:f.name});
-closeModal();toast("Application sent to "+current.company+".");
-$("#step1 input,#step1 textarea,#aCv").val("");
-});
-$("#postBtn").on("click",function(){
-var t=$("#vTitle").val().trim(),c=$("#vCompany").val().trim();
-if(!t||!c){toast("Add a job title and company name.");return;}
-vacancies.unshift({id:Date.now(),title:t,company:c,location:$("#vLoc").val().trim()||"Not set",type:$("#vType").val(),level:$("#vLevel").val(),scope:$("#vScope").val().trim()||"Details coming soon."});
-$("#vTitle,#vScope").val("");renderJobs();renderCo();toast("Vacancy posted. Candidates can now see it.");
-});
-$("#appList").on("click",".invite",function(){var a=applicants[+$(this).data("i")];toast("Interview email sent to "+a.email+" (demo).");});
-renderJobs();
-
-
-let savedJobIds = new Set();
-
-async function loadBookmarks() {
-  const user = auth.currentUser;
-  if (!user) return;
-
-  const snap = await getDoc(doc(db, "users", user.uid));
-
-  if (snap.exists() && snap.data().role === "candidate") {
-    savedJobIds = new Set(snap.data().bookmarks || []);
-  }
-
+function syncChips() { $(".lvlchip").each(function () { $(this).toggleClass("on", this.dataset.level === $("#lvlFilter").val()); }); }
+async function loadVacancies() {
+  try {
+    const snap = await getDocs(query(collection(db, "vacancies"), orderBy("createdAt", "desc")));
+    vacancies = snap.docs.map(d => ({ ...d.data(), id: d.id }));
+  } catch (e) { console.error(e); toast("Could not load vacancies."); }
+  fillLocations();
   renderJobs();
 }
-
-async function toggleBookmark(jobId, button) {
-  const user = auth.currentUser;
-
-  if (!user) {
-    alert("Please log in as a candidate to save jobs.");
-    return;
-  }
-
-  button.disabled = true;
-
-  try {
-    const userRef = doc(db, "users", user.uid);
-    const snap = await getDoc(userRef);
-
-    if (!snap.exists() || snap.data().role !== "candidate") {
-      alert("Only candidates can save jobs.");
-      return;
-    }
-
-    if (savedJobIds.has(jobId)) {
-      await updateDoc(userRef, {
-        bookmarks: arrayRemove(jobId)
-      });
-      savedJobIds.delete(jobId);
-    } else {
-      await updateDoc(userRef, {
-        bookmarks: arrayUnion(jobId)
-      });
-      savedJobIds.add(jobId);
-    }
-
-    renderJobs();
-
-  } catch (error) {
-    console.error("Bookmark error:", error);
-    alert("Could not update bookmark: " + error.message);
-  } finally {
-    button.disabled = false;
-  }
-}
-
-</script>
-<script type="module">
-import { auth, db } from "./firebase.js";
-import { collection, addDoc, doc, getDoc, serverTimestamp, arrayUnion, arrayRemove, updateDoc }
-  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-document.addEventListener("click", async function(e){
-  if (!e.target.closest("#postBtn")) return;
-
-  var v = {
-    title: $("#vTitle").val().trim(),
-    company: $("#vCompany").val().trim(),
-    location: $("#vLoc").val().trim() || "Not set",
-    type: $("#vType").val(),
-    level: $("#vLevel").val(),
-    scope: $("#vScope").val().trim() || "Details coming soon.",
-    salary: $("#vSalary").val().trim(),
-    deadline: $("#vDeadline").val()
-  };
-  if (!v.title || !v.company) return;
-
-  var user = auth.currentUser;
-  if (!user) { alert("Log in as a company to save vacancies."); return; }
-
-  try {
-    var snap = await getDoc(doc(db, "users", user.uid));
-    if (!snap.exists() || snap.data().role !== "company") {
-      alert("Only company accounts can post vacancies.");
-      return;
-    }
-        if (snap.data().approved !== true) {
-      alert("Your company account is waiting for approval. You will be able to post vacancies once it is approved.");
-      return;
-    }
-    v.ownerId = user.uid;
-    v.createdAt = serverTimestamp();
-    await addDoc(collection(db, "vacancies"), v);
-    await window.loadVacancies();
-    await window.loadCompany();
-    alert("Saved to Firebase.");
-  } catch (err) {
-    console.error(err);
-    alert("Could not save. Check the Console (F12) for the error.");
-  }
-}, true);
-console.log("Bookmark module loaded!");
-
-
-$("#jobList").on("click", ".bookmark", async function() {
-  var button = this;
-  var jobId = button.getAttribute("data-bookmark-id");
-  var user = auth.currentUser;
-
-  console.log("Bookmark clicked:", jobId);
-
-  if (!user) {
-    alert("Please log in first.");
-    return;
-  }
-
-  button.disabled = true;
-
-  try {
-    var userRef = doc(db, "users", user.uid);
-    var snap = await getDoc(userRef);
-
-    if (!snap.exists()) {
-      alert("User document not found!");
-      return;
-    }
-
-    if (snap.data().role !== "candidate") {
-      alert("Only candidates can save jobs.");
-      return;
-    }
-
-    var bookmarks = snap.data().bookmarks || [];
-
-    if (bookmarks.includes(jobId)) {
-      await updateDoc(userRef, {
-        bookmarks: arrayRemove(jobId)
-      });
-      console.log("Bookmark removed!");
-    } else {
-      await updateDoc(userRef, {
-        bookmarks: arrayUnion(jobId)
-      });
-      console.log("Bookmark saved!");
-    }
-
-    var updatedSnap = await getDoc(userRef);
-    window.savedJobIds = new Set(updatedSnap.data().bookmarks || []);
-
-    renderJobs();
-    alert("Bookmark updated successfully!");
-
-  } catch (error) {
-    console.error("BOOKMARK ERROR:", error);
-    alert("Bookmark error: " + error.message);
-  } finally {
-    button.disabled = false;
-  }
+$("#q,#lvlFilter,#locFilter,#typeFilter").on("input change", () => { shown = PAGE; syncChips(); renderJobs(); });
+$("#searchBtn").on("click", () => { shown = PAGE; renderJobs(); document.getElementById("listTop").scrollIntoView({ behavior: "smooth" }); });
+$("#loadMoreBtn").on("click", () => { shown += PAGE; renderJobs(); });
+$(".lvlchip").on("click", function () {
+  const l = this.dataset.level;
+  $("#lvlFilter").val($("#lvlFilter").val() === l ? "" : l);
+  syncChips(); shown = PAGE; renderJobs();
+  document.getElementById("listTop").scrollIntoView({ behavior: "smooth" });
 });
 
-</script>
-<script type="module">
-import { db } from "./firebase.js";
-import { collection, getDocs, query, orderBy }
-  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-async function loadVacancies(){
+/* ---------- saved jobs ---------- */
+$("#jobList").on("click", ".heart", async function () {
+  const id = this.dataset.save, btn = this;
+  if (!user) { toast("Log in as a job seeker to save jobs."); return; }
+  if (!me || me.role !== "candidate") { toast("Only job seeker accounts can save jobs."); return; }
+  btn.disabled = true;
   try {
-    var snap = await getDocs(query(collection(db, "vacancies"), orderBy("createdAt", "desc")));
-    vacancies.length = 0;
-    snap.docs.forEach(function(d, i){
-      var v = d.data();
-      v.id = 1000 + i;
-      v.fid = d.id;
-      vacancies.push(v);
-    });
+    const ref = doc(db, "users", user.uid);
+    if (saved.has(id)) { await updateDoc(ref, { bookmarks: arrayRemove(id) }); saved.delete(id); }
+    else { await updateDoc(ref, { bookmarks: arrayUnion(id) }); saved.add(id); }
     renderJobs();
-  } catch (err) {
-    console.error(err);
-  }
+  } catch (e) { console.error(e); toast("Could not update your saved jobs."); btn.disabled = false; }
+});
+
+/* ---------- apply ---------- */
+function openModal(v) {
+  current = v;
+  $("#mTitle").text("Apply: " + v.title);
+  $("#mStep").text("Step 1 of 2: your information");
+  $("#aName").val(me && me.name ? me.name : "");
+  $("#aEmail").val(me && me.email ? me.email : (user ? user.email : ""));
+  $("#step1").removeClass("hidden"); $("#step2").addClass("hidden");
+  $("#modal").addClass("open"); $("#aName").trigger("focus");
 }
-window.loadVacancies = loadVacancies;
-loadVacancies();
-</script>
-<script type="module">
-import { auth, db } from "./firebase.js";
-import { collection, addDoc, doc, getDoc, serverTimestamp }
-  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-document.addEventListener("click", async function(e){
-  if (!e.target.closest("#submitCv")) return;
-  e.stopImmediatePropagation();
-
-  var file = $("#aCv")[0].files[0];
-  if (!file) {
-    alert("Please select your CV before submitting.");
-    document.getElementById("aCv").focus();
-    return;
-}
-    if (!document.getElementById("aConsent").checked) {
-    alert("Please accept the Privacy Policy before submitting.");
-    return;
-}
-
-  var a = {
-    name: $("#aName").val().trim(),
-    email: $("#aEmail").val().trim(),
-    phone: $("#aPhone").val().trim(),
-    level: $("#aLvl").val(),
-    status: "Applied",
-    exp: $("#aExp").val().trim() || "No details added.",
-    cv: file.name
-  };
-  var vac = current;
-
-  var user = auth.currentUser;
-  if (!user) { toast("Log in as a job seeker to apply."); return; }
-
+function closeModal() { $("#modal").removeClass("open"); }
+$("#jobList").on("click", ".apply", function () {
+  if (!user) { toast("Please log in as a job seeker to apply."); setTimeout(() => { location.href = "login.html"; }, 900); return; }
+  if (!me || me.role !== "candidate") { toast("Only job seeker accounts can apply."); return; }
+  const v = vacancies.find(x => x.id === this.dataset.id);
+  if (v) openModal(v);
+});
+$("[data-close]").on("click", closeModal);
+$("#modal").on("click", function (e) { if (e.target === this) closeModal(); });
+$(document).on("keydown", e => { if (e.key === "Escape") closeModal(); });
+$("#next").on("click", () => {
+  const name = $("#aName").val().trim(), email = $("#aEmail").val().trim(), phone = $("#aPhone").val().trim();
+  if (!name) { toast("Please enter your full name."); $("#aName").trigger("focus"); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { toast("Please enter a valid email address."); $("#aEmail").trigger("focus"); return; }
+  if (!/^[0-9+\-\s()]{7,20}$/.test(phone)) { toast("Please enter a valid phone number."); $("#aPhone").trigger("focus"); return; }
+  $("#mStep").text("Step 2 of 2: upload your CV");
+  $("#step1").addClass("hidden"); $("#step2").removeClass("hidden");
+});
+$("#back").on("click", () => { $("#mStep").text("Step 1 of 2: your information"); $("#step2").addClass("hidden"); $("#step1").removeClass("hidden"); });
+$("#submitCv").on("click", async function () {
+  const btn = $(this), file = $("#aCv")[0].files[0];
+  if (!file) { toast("Choose your CV file first."); return; }
+  if (!/\.(pdf|docx?)$/i.test(file.name)) { toast("CV must be a PDF, DOC or DOCX file."); return; }
+  if (file.size > 5 * 1024 * 1024) { toast("CV must be under 5 MB."); return; }
+  if (!$("#aConsent").prop("checked")) { toast("Please accept the Privacy Policy to continue."); return; }
+  if (!user || !current) return;
+  btn.prop("disabled", true);
   try {
-    var snap = await getDoc(doc(db, "users", user.uid));
-    if (!snap.exists() || snap.data().role !== "candidate") {
-      toast("Only job seeker accounts can apply.");
-      return;
-    }
-    
-        if (file.size > 5 * 1024 * 1024) { toast("CV must be under 5 MB."); return; }
     toast("Uploading CV...");
-    var fd = new FormData();
+    const fd = new FormData();
     fd.append("file", file);
     fd.append("upload_preset", "hirehub_cv");
-    var res = await fetch("https://api.cloudinary.com/v1_1/yyaoct4t/auto/upload", { method: "POST", body: fd });
+    const res = await fetch("https://api.cloudinary.com/v1_1/yyaoct4t/auto/upload", { method: "POST", body: fd });
     if (!res.ok) throw new Error("CV upload failed");
-    var up = await res.json();
-    a.cvUrl = up.secure_url;
-    a.vid = vac.fid;
-    a.vtitle = vac.title;
-    a.companyId = vac.ownerId;
-    a.candidateId = user.uid;
-    a.createdAt = serverTimestamp();
-    await addDoc(collection(db, "applications"), a);
+    const up = await res.json();
+    await addDoc(collection(db, "applications"), {
+      name: $("#aName").val().trim(), email: $("#aEmail").val().trim(), phone: $("#aPhone").val().trim(),
+      level: $("#aLvl").val(), exp: $("#aExp").val().trim() || "No details added.", status: "Applied",
+      cv: file.name, cvUrl: up.secure_url, vid: current.id, vtitle: current.title,
+      companyId: current.ownerId, candidateId: user.uid, createdAt: serverTimestamp()
+    });
     closeModal();
-    toast("Application sent to " + vac.company + ".");
-    $("#step1 input,#step1 textarea,#aCv").val("");
-  } catch (err) {
-    console.error(err);
-    toast("Could not send the application. Check Console (F12).");
-  }
-}, true);
-</script>
-<script type="module">
-import { auth, db } from "./firebase.js";
-import { collection, getDocs, query, where }
-  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    toast("Application sent to " + current.company + ".");
+    $("#step1 textarea,#aPhone,#aCv").val(""); $("#aConsent").prop("checked", false);
+  } catch (e) { console.error(e); toast("Could not send the application. Check the Console (F12)."); }
+  btn.prop("disabled", false);
+});
 
-var apps = [];
-function esc(s){ return $("<div>").text(s).html(); }
-
-function renderApps(){
-  var lv = $("#coLvl").val(), h = "";
-  apps.forEach(function(a, i){
-    if (lv && a.level !== lv) return;
-    h += '<div class="app"><div><strong>' + esc(a.name) + '</strong><div class="meta">' + esc(a.exp) +'<br>CV: ' + (/^https:\/\/res\.cloudinary\.com\//.test(a.cvUrl || "") ? '<a href="' + a.cvUrl.replace(/"/g, "%22") + '" target="_blank" rel="noopener">' + esc(a.cv) + '</a>' : esc(a.cv)) +'</div></div>' + meter(a.level) + '<button class="btn invite" data-i="' + i + '">Email for interview</button></div>';
-  });
-  $("#appList").html(h || '<div class="empty">No CVs for this vacancy and level yet.</div>');
-}
-
-async function loadCompany(){
-  var u = auth.currentUser;
-  if (!u) return;
-  var mine = vacancies.filter(function(v){ return v.ownerId === u.uid; });
-  var sel = $("#coVac"), old = sel.val(), o = "";
-  mine.forEach(function(v){ o += '<option value="' + esc(v.fid) + '">' + esc(v.title) + '</option>'; });
-  sel.html(o);
-  if (old && mine.some(function(v){ return v.fid === old; })) sel.val(old);
-  if (!mine.length) {
-    apps = [];
-    $("#appList").html('<div class="empty">Post a vacancy first. CVs will appear here.</div>');
-    return;
-  }
+/* ---------- company ---------- */
+$("#postBtn").on("click", async function () {
+  if (!user || !me || me.role !== "company") { toast("Only company accounts can post vacancies."); return; }
+  if (me.approved !== true) { toast("Your company account is waiting for approval."); return; }
+  const v = {
+    title: $("#vTitle").val().trim(), company: $("#vCompany").val().trim(),
+    location: $("#vLoc").val().trim() || "Not set", type: $("#vType").val(), level: $("#vLevel").val(),
+    scope: $("#vScope").val().trim() || "Details coming soon.", salary: $("#vSalary").val().trim(), deadline: $("#vDeadline").val()
+  };
+  if (!v.title || !v.company) { toast("Add a job title and company name."); return; }
+  v.ownerId = user.uid; v.createdAt = serverTimestamp();
+  const btn = $(this).prop("disabled", true);
   try {
-    var snap = await getDocs(query(collection(db, "applications"),
-      where("companyId", "==", u.uid), where("vid", "==", sel.val())));
-    apps = snap.docs.map(function(d){ return d.data(); });
-  } catch (err) {
-    console.error(err);
-    apps = [];
-    toast("Could not load CVs. Check Console (F12).");
-  }
+    await addDoc(collection(db, "vacancies"), v);
+    $("#vTitle,#vScope,#vSalary,#vDeadline").val("");
+    await loadVacancies(); await loadCompany();
+    toast("Vacancy posted. Candidates can now see it.");
+  } catch (e) { console.error(e); toast("Could not post the vacancy. Check the Console (F12)."); }
+  btn.prop("disabled", false);
+});
+function renderApps() {
+  const lv = $("#coLvl").val();
+  $("#appList").html(coApps.map((a, i) => (lv && a.level !== lv) ? "" :
+    '<div class="app"><div><strong>' + esc(a.name) + '</strong><div class="meta">' + esc(a.exp) + '<br>' + esc(a.email) + ' · CV: ' + cvLink(a) + '</div></div>' +
+    '<span>' + bars(a.level) + esc(a.level) + '</span><button class="btn small invite" type="button" data-i="' + i + '">Email for interview</button></div>').join("")
+    || '<div class="empty">No CVs for this vacancy and level yet.</div>');
+}
+async function loadCompany() {
+  if (!user) return;
+  $("#coNotice").toggleClass("hidden", !me || me.approved === true);
+  if (!$("#vCompany").val() && me && me.name) $("#vCompany").val(me.name);
+  const mine = vacancies.filter(v => v.ownerId === user.uid), sel = $("#coVac"), old = sel.val();
+  sel.html(mine.map(v => '<option value="' + attr(v.id) + '">' + esc(v.title) + '</option>').join(""));
+  if (old && mine.some(v => v.id === old)) sel.val(old);
+  if (!mine.length) { coApps = []; $("#appList").html('<div class="empty">Post a vacancy first. CVs will appear here.</div>'); return; }
+  try {
+    const snap = await getDocs(query(collection(db, "applications"), where("companyId", "==", user.uid), where("vid", "==", sel.val())));
+    coApps = snap.docs.map(d => d.data());
+  } catch (e) { console.error(e); coApps = []; toast("Could not load CVs."); }
   renderApps();
 }
-
-window.loadCompany = loadCompany;
-document.getElementById("tabCo").addEventListener("click", function(){
-  setTimeout(loadCompany, 0);
-});
-
-document.addEventListener("change", function(e){
-  if (e.target.id === "coVac") { e.stopImmediatePropagation(); loadCompany(); }
-  if (e.target.id === "coLvl") { e.stopImmediatePropagation(); renderApps(); }
-}, true);
-
-document.addEventListener("click", async function(e){
-  var b = e.target.closest(".invite");
-  if (!b) return;
-  e.stopImmediatePropagation();
-  var a = apps[+b.getAttribute("data-i")];
+$("#coVac").on("change", loadCompany);
+$("#coLvl").on("change", renderApps);
+$("#appList").on("click", ".invite", async function () {
+  const a = coApps[+this.dataset.i], btn = $(this);
   if (!a) return;
-  var vac = vacancies.filter(function(v){ return v.fid === a.vid; })[0];
-  b.disabled = true;
-    if (location.hostname === "localhost") {
-    try {
-      var token = await auth.currentUser.getIdToken();
-      await $.ajax({
-        url: "api/send_interview.php", method: "POST", contentType: "application/json", dataType: "json",
-        headers: { Authorization: "Bearer " + token },
-        data: JSON.stringify({ to_name: a.name, to_email: a.email, job_title: a.vtitle,
-          company_name: vac ? vac.company : "Our company" })
-      });
-      toast("Interview email sent to " + a.email + " (PHP + SMTP).");
-    } catch (err) {
-      console.error(err);
-      toast((err.responseJSON && err.responseJSON.error) || "PHP mail server error. Is Apache running?");
-    }
-    b.disabled = false;
-    return;
-  }
-    if (location.hostname === "localhost") {
-    try {
-      var token = await auth.currentUser.getIdToken();
-      await $.ajax({
-        url: "api/send_interview.php", method: "POST", contentType: "application/json", dataType: "json",
-        headers: { Authorization: "Bearer " + token },
-        data: JSON.stringify({ to_name: a.name, to_email: a.email, job_title: a.vtitle,
-          company_name: vac ? vac.company : "Our company" })
-      });
-      toast("Interview email sent to " + a.email + " (PHP + SMTP).");
-    } catch (err) {
-      console.error(err);
-      toast((err.responseJSON && err.responseJSON.error) || "PHP mail server error. Is Apache running?");
-    }
-    b.disabled = false;
-    return;
-  }
+  if (location.hostname !== "localhost") { toast("Interview emails are sent by the PHP mail server. Open the site from XAMPP (http://localhost/...) to send."); return; }
+  const vac = vacancies.find(v => v.id === a.vid);
+  btn.prop("disabled", true);
   try {
-    await emailjs.send("service_tp038yb", "template_otbg7he", {
-      to_name: a.name,
-      to_email: a.email,
-      job_title: a.vtitle,
-      company_name: vac ? vac.company : "Our company",
-      reply_to: auth.currentUser.email
-    }, { publicKey: "VgiENy-nxeHMMVRZZ" });
-    toast("Interview email sent to " + a.email + ".");
+    const token = await auth.currentUser.getIdToken();
+    await $.ajax({
+      url: "api/send_interview.php", method: "POST", contentType: "application/json", dataType: "json",
+      headers: { Authorization: "Bearer " + token },
+      data: JSON.stringify({ to_name: a.name, to_email: a.email, job_title: a.vtitle, company_name: vac ? vac.company : "Our company" })
+    });
+    toast("Interview email sent to " + a.email + " (PHP + SMTP).");
   } catch (err) {
     console.error(err);
-    toast("Could not send the email. Check Console (F12).");
+    toast((err.responseJSON && err.responseJSON.error) || "PHP mail server error. Is Apache running?");
   }
-  b.disabled = false;
-}, true);
-</script>
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
-<script type="module">
-import { auth, db } from "./firebase.js";
-import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { doc, getDoc, collection, getDocs, query, where }
-  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+  btn.prop("disabled", false);
+});
 
-function esc(s){ return $("<div>").text(s == null ? "" : s).html(); }
-function fmt(ts){
-  try { return ts.toDate().toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }); }
-  catch (e) { return ""; }
-}
-
-async function loadMine(){
-  var u = auth.currentUser;
-  if (!u) return;
+/* ---------- my applications ---------- */
+async function loadMine() {
+  if (!user) return;
   $("#mineList").html('<div class="empty">Loading...</div>');
   try {
-    var snap = await getDocs(query(collection(db, "applications"), where("candidateId", "==", u.uid)));
-    var list = snap.docs.map(function(d){ return d.data(); }).sort(function(a, b){
-      return (b.createdAt ? b.createdAt.seconds : 0) - (a.createdAt ? a.createdAt.seconds : 0);
-    });
-    var h = list.map(function(a){
-      return '<div class="app"><div><strong>' + esc(a.vtitle) + '</strong><div class="meta">Applied ' + esc(fmt(a.createdAt)) + ' · CV: ' + esc(a.cv) + '</div></div><div class="meta">Your level: ' + esc(a.level) + '</div></div>';
-    }).join("");
-    $("#mineList").html(h || '<div class="empty">You have not applied for any job yet.</div>');
-  } catch (err) {
-    console.error(err);
-    $("#mineList").html('<div class="empty">Could not load your applications.</div>');
-  }
+    const snap = await getDocs(query(collection(db, "applications"), where("candidateId", "==", user.uid)));
+    const list = snap.docs.map(d => d.data()).sort((a, b) => (b.createdAt ? b.createdAt.seconds : 0) - (a.createdAt ? a.createdAt.seconds : 0));
+    $("#mineList").html(list.map(a => '<div class="app"><div><strong>' + esc(a.vtitle) + '</strong><div class="meta">Applied ' + esc(fmt(a.createdAt)) + ' · CV: ' + cvLink(a) + '</div></div>' +
+      '<span class="meta">' + bars(a.level) + 'Your level: ' + esc(a.level) + (a.status ? ' · ' + esc(a.status) : '') + '</span></div>').join("")
+      || '<div class="empty">You have not applied for any job yet.</div>');
+  } catch (e) { console.error(e); $("#mineList").html('<div class="empty">Could not load your applications.</div>'); }
 }
 
-function showMine(){
-  $("#jobsView,#coView").addClass("hidden");
-  $("#mineView").removeClass("hidden");
-  $("#tabJobs,#tabCo").removeClass("on");
-  $("#tabMine").addClass("on");
-  loadMine();
-}
-
-$("#tabMine").on("click", showMine);
-$("#tabJobs,#tabCo").on("click", function(){
-  $("#mineView").addClass("hidden");
-  $("#tabMine").removeClass("on");
-});
-window.savedJobIds = new Set();
-onAuthStateChanged(auth, async function(u){
-  var isCandidate = false;
-  window.savedJobIds = new Set();
-
-  if (u) {
-    try {
-      var s = await getDoc(doc(db, "users", u.uid));
-      isCandidate = s.exists() && s.data().role === "candidate";
-
-      if (isCandidate) {
-        window.savedJobIds = new Set(s.data().bookmarks || []);
-      }
-    } catch (e) {
-      console.error("Could not load bookmarks:", e);
-    }
-  }
-
-  $("#tabMine").toggleClass("hidden", !isCandidate);
-
-  if (!isCandidate && !$("#mineView").hasClass("hidden")) {
-    $("#mineView").addClass("hidden");
-    $("#jobsView").removeClass("hidden");
-    $("#tabJobs").addClass("on");
-    $("#tabMine").removeClass("on");
-  }
-
+/* ---------- login state ---------- */
+$(document).on("click", "#logout", async e => { e.preventDefault(); await signOut(auth); });
+onAuthStateChanged(auth, async u => {
+  user = u; me = null; saved = new Set();
+  if (u) { try { const s = await getDoc(doc(db, "users", u.uid)); if (s.exists()) me = s.data(); } catch (e) { console.error(e); } }
+  const role = me ? me.role : null;
+  if (role === "candidate") saved = new Set((me.bookmarks || []).map(String));
+  $("#navUser").html(u
+    ? '<span class="chip">' + esc((me && me.name) || u.email) + (role ? ' · ' + esc(role) : '') + '</span><button class="btn small ghost" id="logout" type="button">Log out</button>'
+    : '<a class="btn small" href="login.html">Log In / Sign Up</a>');
+  $("#nav-mine").toggleClass("hidden", role !== "candidate");
+  $("#nav-dash").toggleClass("hidden", !u);
+  $("#nav-rep").toggleClass("hidden", role !== "admin");
+  $("#joinCard").toggleClass("hidden", !!u);
+  $("#dashCard").toggleClass("hidden", !u);
+  if ((!u || role !== "company") && !$("#viewCo").hasClass("hidden")) view("jobs");
+  if (role !== "candidate" && !$("#viewMine").hasClass("hidden")) view("jobs");
   renderJobs();
 });
+
+loadVacancies();
 </script>
-<script type="module">
-import { auth, db } from "./firebase.js";
-
-import { onAuthStateChanged }
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
-import { doc, getDoc }
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-const reportsLink = document.getElementById("adminReportsLink");
-
-onAuthStateChanged(auth, async (user) => {
-  reportsLink.style.display = "none";
-
-  if (!user) return;
-
-  try {
-    const userDoc = await getDoc(doc(db, "users", user.uid));
-
-    if (userDoc.exists() && userDoc.data().role === "admin") {
-      reportsLink.style.display = "inline-block";
-    }
-  } catch (error) {
-    console.error("Admin check failed:", error);
-  }
-});
-</script>
-
 </body>
 </html>

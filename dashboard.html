@@ -112,7 +112,7 @@ tbody tr:hover td{background:color-mix(in srgb,var(--accent) 5%,transparent)}
 import { auth, db } from "./firebase.js";
 import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {
-  doc, getDoc, getDocs, collection, query, where, updateDoc
+  doc, getDoc, getDocs, collection, query, where, updateDoc, writeBatch
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const $ = id => document.getElementById(id);
@@ -279,6 +279,41 @@ function statusEditor(a) {
   return el("div", {
     style: "display:grid;gap:7px;min-width:150px"
   }, select, button);
+}
+async function bulkUpdateStatus(applicants, newStatus) {
+  if (!applicants.length) {
+    alert("Please select at least one applicant.");
+    return;
+  }
+
+  const confirmUpdate = confirm(
+    `Update ${applicants.length} applicant(s) to "${newStatus}"?`
+  );
+
+  if (!confirmUpdate) return;
+
+  try {
+    const batch = writeBatch(db);
+
+    applicants.forEach(a => {
+      batch.update(doc(db, "applications", a.id), {
+        status: newStatus
+      });
+    });
+
+    await batch.commit();
+
+    applicants.forEach(a => {
+      a.status = newStatus;
+    });
+
+    alert("Selected applicants updated successfully!");
+    show("applicants");
+
+  } catch (error) {
+    console.error(error);
+    alert("Bulk update failed. Check Firestore Rules.");
+  }
 }
 
 function interviewScheduler(a) {
@@ -735,26 +770,370 @@ const VIEWS = {
     vacancies() {
       return D.vacs.length ? table(VAC_COLS, D.vacs) : el("div", { className: "panel empty", textContent: "You have not posted any vacancy yet." });
     },
-    applicants() {
-      const root = el("div");
-      const q = el("input", { placeholder: "Search name, email or skills" });
-      const lv = el("select", {}, el("option", { value: "", textContent: "All levels" }), ...LEVELS.map(l => el("option", { value: l, textContent: l })));
-      const vs = el("select", {}, el("option", { value: "", textContent: "All vacancies" }), ...D.vacs.map(v => el("option", { value: v.id, textContent: v.title })));
-      const count = el("p", { className: "meta" });
-      const holder = el("div");
-      const draw = () => {
-        const s = q.value.trim().toLowerCase();
-        const rows = D.apps.filter(a => (!lv.value || a.level === lv.value) && (!vs.value || a.vid === vs.value)
-          && (!s || has(a.name, s) || has(a.email, s) || has(a.exp, s)));
-        count.textContent = rows.length + " CVs match";
-        holder.textContent = "";
-        holder.append(rows.length ? table(APP_COLS, rows) : el("div", { className: "empty", textContent: "No CVs match these filters." }));
-      };
-      [q, lv, vs].forEach(i => { i.oninput = draw; i.onchange = draw; });
-      root.append(el("div", { className: "filters" }, q, lv, vs), count, holder);
-      draw();
-      return root;
+    
+
+
+applicants() {
+  const root = el("div");
+
+  const q = el("input", {
+    placeholder: "Search name, email or skills"
+  });
+
+  const lv = el("select", {},
+    el("option", { value: "", textContent: "All levels" }),
+    ...LEVELS.map(l =>
+      el("option", { value: l, textContent: l })
+    )
+  );
+
+  const vs = el("select", {},
+    el("option", { value: "", textContent: "All vacancies" }),
+    ...D.vacs.map(v =>
+      el("option", { value: v.id, textContent: v.title })
+    )
+  );
+
+  const st = el("select", {},
+    el("option", { value: "", textContent: "All statuses" }),
+    ...APP_STATUSES.map(s =>
+      el("option", { value: s, textContent: s })
+    )
+  );
+
+  // Applicant Sorting
+  const sort = el("select", {},
+    el("option", { value: "newest", textContent: "Newest First" }),
+    el("option", { value: "oldest", textContent: "Oldest First" }),
+    el("option", { value: "name-asc", textContent: "Name A-Z" }),
+    el("option", { value: "name-desc", textContent: "Name Z-A" }),
+    el("option", { value: "status", textContent: "Sort by Status" })
+  );
+
+  const stats = el("div");
+  const count = el("p", { className: "meta" });
+  const holder = el("div");
+  const selectedApplicants = new Set();
+
+const selectAll = el("input", {
+  type: "checkbox"
+});
+
+const bulkStatus = el("select", {},
+  el("option", {
+    value: "",
+    textContent: "Choose new status"
+  }),
+  ...APP_STATUSES.map(s =>
+    el("option", { value: s, textContent: s })
+  )
+);
+
+const bulkButton = el("button", {
+  className: "btn",
+  textContent: "Update Selected"
+});
+
+const selectedCount = el("span", {
+  className: "meta",
+  textContent: "0 selected"
+});
+
+bulkButton.onclick = async () => {
+  const selected = D.apps.filter(a =>
+    selectedApplicants.has(a.id)
+  );
+
+  if (!bulkStatus.value) {
+    alert("Please choose a status.");
+    return;
+  }
+
+  await bulkUpdateStatus(selected, bulkStatus.value);
+};
+
+selectAll.onchange = () => {
+  const s = q.value.trim().toLowerCase();
+
+  const rows = D.apps.filter(a =>
+    (!lv.value || a.level === lv.value) &&
+    (!vs.value || a.vid === vs.value) &&
+    (!st.value || (a.status || "Applied") === st.value) &&
+    (!s || has(a.name, s) ||
+      has(a.email, s) || has(a.exp, s))
+  );
+
+  rows.forEach(a => {
+    if (selectAll.checked) {
+      selectedApplicants.add(a.id);
+    } else {
+      selectedApplicants.delete(a.id);
     }
+  });
+
+  draw();
+};
+
+  const exportBtn = el("button", {
+    className: "btn",
+    textContent: "Export CSV"
+  });
+
+  // Get filtered and sorted applicants
+  const getRows = () => {
+    const s = q.value.trim().toLowerCase();
+
+    const rows = D.apps.filter(a =>
+      (!lv.value || a.level === lv.value) &&
+      (!vs.value || a.vid === vs.value) &&
+      (!st.value || (a.status || "Applied") === st.value) &&
+      (!s ||
+        has(a.name, s) ||
+        has(a.email, s) ||
+        has(a.exp, s)
+      )
+    );
+
+    return [...rows].sort((a, b) => {
+      switch (sort.value) {
+
+        case "oldest": {
+          const dateA = dateOf(a.createdAt)?.getTime() || 0;
+          const dateB = dateOf(b.createdAt)?.getTime() || 0;
+          return dateA - dateB;
+        }
+
+        case "name-asc":
+          return (a.name || "").localeCompare(
+            b.name || ""
+          );
+
+        case "name-desc":
+          return (b.name || "").localeCompare(
+            a.name || ""
+          );
+
+        case "status": {
+          const statusA = APP_STATUSES.indexOf(
+            a.status || "Applied"
+          );
+          const statusB = APP_STATUSES.indexOf(
+            b.status || "Applied"
+          );
+          return statusA - statusB;
+        }
+
+        case "newest":
+        default: {
+          const dateA = dateOf(a.createdAt)?.getTime() || 0;
+          const dateB = dateOf(b.createdAt)?.getTime() || 0;
+          return dateB - dateA;
+        }
+      }
+    });
+  };
+
+  const draw = () => {
+    const rows = getRows();
+
+    // Applicant statistics
+    const statusCounts = {};
+
+    APP_STATUSES.forEach(status => {
+      statusCounts[status] = rows.filter(
+        a => (a.status || "Applied") === status
+      ).length;
+    });
+
+    stats.textContent = "";
+
+    stats.append(statCards([
+      { label: "Total Applicants", value: rows.length },
+      { label: "Applied", value: statusCounts["Applied"] },
+      { label: "Under Review", value: statusCounts["Under Review"] },
+      { label: "Shortlisted", value: statusCounts["Shortlisted"] },
+      { label: "Interview Scheduled", value: statusCounts["Interview Scheduled"] },
+      { label: "Hired", value: statusCounts["Hired"] },
+      { label: "Rejected", value: statusCounts["Rejected"] }
+    ]));
+
+    count.textContent = rows.length + " applicants found";
+
+    
+// Applicant table with checkboxes
+holder.textContent = "";
+
+if (rows.length) {
+  const head = el("thead", {},
+    el("tr", {},
+      el("th", {}, selectAll),
+      ...APP_COLS.map(c =>
+        el("th", { textContent: c.h })
+      )
+    )
+  );
+
+  const body = el("tbody");
+
+  rows.forEach(a => {
+    const checkbox = el("input", {
+      type: "checkbox",
+      checked: selectedApplicants.has(a.id)
+    });
+
+    checkbox.onchange = () => {
+      if (checkbox.checked) {
+        selectedApplicants.add(a.id);
+      } else {
+        selectedApplicants.delete(a.id);
+      }
+
+      selectedCount.textContent =
+        selectedApplicants.size + " selected";
+
+      bulkButton.disabled =
+        selectedApplicants.size === 0;
+
+      selectAll.checked = rows.every(r =>
+        selectedApplicants.has(r.id)
+      );
+    };
+
+    const cells = APP_COLS.map(c => {
+      const value = c.f(a);
+
+      return value instanceof Node
+        ? el("td", {}, value)
+        : el("td", {
+            textContent: value == null ? "" : String(value)
+          });
+    });
+
+    body.append(
+      el("tr", {},
+        el("td", {}, checkbox),
+        ...cells
+      )
+    );
+  });
+
+  selectAll.checked = rows.every(a =>
+    selectedApplicants.has(a.id)
+  );
+
+  holder.append(
+    el("div", { className: "tablewrap" },
+      el("table", {}, head, body)
+    )
+  );
+
+} else {
+  holder.append(
+    el("div", {
+      className: "empty",
+      textContent: "No applicants match these filters."
+    })
+  );
+}
+
+selectedCount.textContent =
+  selectedApplicants.size + " selected";
+
+bulkButton.disabled =
+  selectedApplicants.size === 0;
+
+
+    exportBtn.disabled = rows.length === 0;
+  };
+
+  // CSV Export
+  exportBtn.onclick = () => {
+    const rows = getRows();
+
+    if (!rows.length) return;
+
+    const columns = [
+      "Candidate",
+      "Email",
+      "Level",
+      "Applied For",
+      "Skills / Experience",
+      "Application Date",
+      "Status"
+    ];
+
+    const escapeCSV = value =>
+      '"' + String(value ?? "").replace(/"/g, '""') + '"';
+
+    const csvRows = [
+      columns,
+      ...rows.map(a => [
+        a.name,
+        a.email,
+        a.level,
+        a.vtitle,
+        a.exp,
+        ymd(dateOf(a.createdAt)),
+        a.status || "Applied"
+      ])
+    ];
+
+    const csv = "\uFEFF" + csvRows
+      .map(row => row.map(escapeCSV).join(","))
+      .join("\r\n");
+
+    const blob = new Blob([csv], {
+      type: "text/csv;charset=utf-8;"
+    });
+
+    const url = URL.createObjectURL(blob);
+
+    const a = el("a", {
+      href: url,
+      download: "HireHub_Applicants.csv"
+    });
+
+    document.body.append(a);
+    a.click();
+    a.remove();
+
+    URL.revokeObjectURL(url);
+  };
+
+  // Search and filters
+  [q, lv, vs, st, sort].forEach(i => {
+    i.oninput = draw;
+    i.onchange = draw;
+  });
+
+  
+root.append(
+  el("div", { className: "filters" }, q, lv, vs, st, sort),
+  stats,
+  count,
+  el("div", { className: "actions" }, exportBtn),
+
+  el("div", { className: "panel" },
+    el("h2", { textContent: "Bulk Status Update" }),
+    el("p", {
+      className: "meta",
+      textContent: "Select applicants from the table and choose a new status."
+    }),
+    selectedCount,
+    bulkStatus,
+    bulkButton
+  ),
+
+  holder
+);
+
+
+  draw();
+
+  return root;
+}
+
+
   },
   candidate: {
     overview() {

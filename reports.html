@@ -397,7 +397,7 @@ function pdfHeader(pdf, title, sub) {
 function addTable(pdf, kind, rows, y) {
   pdf.autoTable({
     startY: y, head: [COLS[kind].map(c => c.h)], body: textRows(kind, rows),
-    styles: { fontSize: 8, cellPadding: 4 }, headStyles: { fillColor: [10, 95, 90] }, margin: { left: 40, right: 40 }
+    styles: { fontSize: 8, cellPadding: 4 }, headStyles: { fillColor: [74, 63, 209] }, margin: { left: 40, right: 40 }
   });
   return pdf.lastAutoTable.finalY + 24;
 }
@@ -427,7 +427,7 @@ function fullPdf() {
   pdf.autoTable({
     startY: 80, head: [["Measure", "Value"]],
     body: computeStats().map(s => [s.label, s.value + "  (" + s.sub + ")"]),
-    styles: { fontSize: 10 }, headStyles: { fillColor: [10, 95, 90] }, margin: { left: 40, right: 40 }
+    styles: { fontSize: 10 }, headStyles: { fillColor: [74, 63, 209] }, margin: { left: 40, right: 40 }
   });
   let y = pdf.lastAutoTable.finalY + 28;
   [["users", users], ["vacs", vacs], ["apps", apps]].forEach(([kind, rows]) => {
