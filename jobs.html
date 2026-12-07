@@ -525,7 +525,21 @@ select {
   padding: 13px 20px;
   font-size: 0.96rem;
 }
-
+/* Verified Employer Badge */
+.v-tick {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  margin-left: 6px;
+  border-radius: 99px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
+  font-size: 0.72rem;
+  font-weight: 700;
+  vertical-align: middle;
+}
 /* Job Detail View */
 .detail-banner {
   width: 100%;
@@ -981,6 +995,94 @@ label {
 .app-card:nth-child(2) { animation-delay: 0.16s; }
 .app-card:nth-child(3) { animation-delay: 0.24s; }
 .app-card:nth-child(4) { animation-delay: 0.32s; }
+/* ===== Architectural Corporate Editorial Polish (Original Royal Indigo) ===== */
+body {
+  letter-spacing: -0.006em;
+}
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Crisp Buttons, Inputs & Navbar */
+.btn, .chip, .heart, .closed, .toast, input, select, textarea,
+.search-strip input, .search-strip select, .search-strip .btn-search {
+  border-radius: 4px;
+}
+.btn {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.btn.ghost {
+  border-color: #d6d8e8;
+}
+.navbar {
+  box-shadow: 0 1px 4px rgba(30, 32, 56, 0.04);
+}
+.navlink {
+  font-size: 0.83rem;
+  letter-spacing: 0.04em;
+}
+
+/* Editorial Hero & Search Strip */
+.hero-box {
+  border-left: 3px solid var(--brand-light);
+}
+.hero-box h1 {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+.sec-title {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Hairline Architectural Cards (Categories, Job Rows, Sidebar, Panels) */
+.cat-card, .job-row, .side-card, .panel, .summary-box, .app-card, .sheet, .empty, .notice {
+  border-radius: 4px;
+}
+.cat-card, .job-row, .panel, .app-card {
+  border: 1px solid #e2e4f0;
+  box-shadow: 0 1px 3px rgba(30, 32, 56, 0.04);
+}
+.cat-card:hover, .job-row:hover, .app-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--soft-border);
+  box-shadow: 0 10px 24px rgba(30, 32, 56, 0.07);
+}
+.cat-icon, .logo, .side-icon, .panel-icon, .app-avatar, .cv-badge {
+  border-radius: 4px;
+}
+.job-row {
+  padding: 24px 28px;
+}
+.job-title {
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+/* Executive Sidebar Card & Workspace Panels */
+.side-card {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 28px rgba(39, 31, 115, 0.16);
+}
+.side-card h3 {
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.panel {
+  border-top: 3px solid var(--brand);
+}
+.panel-head h2 {
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.detail-banner h1, .page-banner h1 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.detail-banner h1 { border-left-width: 3px; }
+.page-banner-box { border-left-width: 3px; }
 </style>
 </head>
 <body>
@@ -1315,6 +1417,10 @@ label {
     <h2 id="mTitle"></h2>
     <p class="steps" id="mStep"></p>
     <div id="step1">
+      <div id="autoFillBar" class="hidden" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;margin:10px 0 6px;border-radius:6px;background:var(--soft);border:1px solid var(--soft-border)">
+        <span style="font-size:0.84rem;color:var(--deep);font-weight:600">Saved profile details available</span>
+        <button class="btn small" id="autoFillBtn" type="button">Auto-Fill Profile</button>
+      </div>
       <label for="aName">Full name</label><input id="aName" autocomplete="name">
       <label for="aEmail">Email</label><input id="aEmail" type="email" autocomplete="email">
       <div class="row2">
@@ -1353,17 +1459,55 @@ import { doc, getDoc, getDocs, addDoc, updateDoc, collection, query, where, orde
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const PAGE = 6;
-let vacancies = [], shown = PAGE, user = null, me = null, saved = new Set(), current = null, coApps = [], detailJob = null;
+let vacancies = [], shown = PAGE, user = null, me = null, saved = new Set(), verifiedCos = new Set(), current = null, coApps = [], detailJob = null;
+const verifiedBadge = v => (v.companyVerified === true || verifiedCos.has(v.ownerId))
+  ? '<span class="v-tick" title="Admin Verified Employer">✓ Verified</span>'
+  : '';
 
 const esc = s => $("<div>").text(s == null ? "" : s).html();
 const attr = s => esc(s).replace(/"/g, "&quot;");
 const pad = n => String(n).padStart(2, "0");
 const today = () => { const d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); };
-const isOpen = v => !v.deadline || v.deadline >= today();
+const isOpen = v => v.status !== "closed" && (!v.deadline || v.deadline >= today());
 const niceDate = s => { const d = new Date(s + "T00:00:00"); return isNaN(d) ? s : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }); };
 const fmt = ts => { try { return ts.toDate().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }); } catch (e) { return ""; } };
-const logo = c => '<div class="logo">' + esc(String(c || "?").trim().slice(0, 1).toUpperCase()) + '</div>';
-const cvLink = a => /^https:\/\/res\.cloudinary\.com\//.test(a.cvUrl || "")
+const logo = (c, url) => /^https:\/\/res\.cloudinary\.com\//.test(url || "")
+  ? '<img class="logo" style="object-fit:cover;padding:0" src="' + attr(url) + '" alt="' + attr(c) + '">'
+  : '<div class="logo">' + esc(String(c || "?").trim().slice(0, 1).toUpperCase()) + '</div>';
+function computeSkillMatch(v) {
+  if (!me || me.role !== "candidate" || !me.skills || !me.skills.trim()) return null;
+  const userSkills = me.skills.split(/[,;\n|/]+/).map(s => s.trim()).filter(s => s.length > 1);
+  if (!userSkills.length) return null;
+
+  const jobText = ((v.title || "") + " " + (v.scope || "")).toLowerCase();
+  const matched = [];
+  const other = [];
+
+  userSkills.forEach(sk => {
+    const clean = sk.toLowerCase();
+    const escRe = clean.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const hit = new RegExp("(^|[^a-z0-9])" + escRe + "([^a-z0-9]|$)", "i").test(jobText) || jobText.includes(clean);
+    if (hit) matched.push(sk);
+    else other.push(sk);
+  });
+
+  // Base relevance + skill overlap ratio
+  const ratio = matched.length / userSkills.length;
+  const pct = matched.length ? Math.min(99, Math.round(45 + ratio * 55)) : 20;
+  return { pct, matched, other };
+}
+
+function matchBadgeHtml(v) {
+  const m = computeSkillMatch(v);
+  if (!m) return "";
+  const bg = m.pct >= 75 ? "#dcfce7" : m.pct >= 50 ? "#fef3c7" : "#f1f5f9";
+  const fg = m.pct >= 75 ? "#15803d" : m.pct >= 50 ? "#b45309" : "#475569";
+  const topPick = m.pct >= 75
+    ? `<span style="display:inline-flex;align-items:center;gap:3px;background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;font-size:.74rem;font-weight:800;padding:2px 9px;border-radius:999px;margin-left:6px;box-shadow:0 2px 6px rgba(217,119,6,.25)">⭐ Top Pick</span>`
+    : "";
+  return `<span style="display:inline-flex;align-items:center;gap:4px;background:${bg};color:${fg};font-size:.76rem;font-weight:700;padding:2px 9px;border-radius:999px;margin-left:8px" title="Based on your profile skills">🎯 ${m.pct}% Match</span>${topPick}`;
+}
+  const cvLink = a => /^https:\/\/res\.cloudinary\.com\//.test(a.cvUrl || "")
   ? '<a href="' + attr(a.cvUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(a.cv) + '</a>' : esc(a.cv);
 
 const icons = {
@@ -1408,15 +1552,27 @@ function openDetail(v) {
   detailJob = v;
   const open = isOpen(v);
   $("#dCrumbTitle").text(v.title);
-  $("#dLogo").html(logo(v.company));
+  $("#dLogo").html(logo(v.company, v.companyLogo));
   $("#dTitle").text(v.title);
   $("#dMeta").html(
     '<span>' + icons.pin + ' ' + esc(v.location) + '</span>' +
     '<span>' + icons.clock + ' ' + esc(v.type) + '</span>' +
     (v.salary ? '<span>' + icons.cash + ' ' + esc(v.salary) + '</span>' : '')
   );
-  $("#dScope").text(v.scope || "No detailed scope provided.");
-  $("#dCompany").text(v.company);
+const sm = computeSkillMatch(v);
+let scopeHtml = '<div style="white-space:pre-wrap">' + esc(v.scope || "Details coming soon.") + '</div>';
+if (sm) {
+  const tags = [
+    ...sm.matched.map(s => `<span style="background:#dcfce7;color:#15803d;padding:3px 9px;border-radius:999px;font-size:.78rem;font-weight:600">✓ ${esc(s)}</span>`),
+    ...sm.other.map(s => `<span style="background:#f1f5f9;color:#64748b;padding:3px 9px;border-radius:999px;font-size:.78rem">${esc(s)}</span>`)
+  ].join(" ");
+  scopeHtml += `<div style="margin-top:16px;padding:12px 14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px">
+    <div style="font-weight:700;font-size:.86rem;color:#1e293b;margin-bottom:8px">🎯 Profile Skill Match: <span style="color:#4a3fd1">${sm.pct}%</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px">${tags}</div>
+  </div>`;
+}
+$("#dScope").html(scopeHtml);
+  $("#dCompany").html(esc(v.company) + verifiedBadge(v));
   $("#dSummary").html(
     '<li>' + icons.cal + ' <span>Published: <strong>' + esc(fmt(v.createdAt) || "Recently") + '</strong></span></li>' +
     '<li>' + icons.clock + ' <span>Job Nature: <strong>' + esc(v.type) + '</strong></span></li>' +
@@ -1459,12 +1615,13 @@ function filtered() {
 }
 function card(v) {
   const open = isOpen(v), on = saved.has(String(v.id));
+  const isApplied = window.appliedJobIds && window.appliedJobIds.has(String(v.id));
   return '<article class="job-row">' +
-    '<div class="job-left">' + logo(v.company) +
+    '<div class="job-left">' + logo(v.company, v.companyLogo) +
       '<div>' +
-        '<h3 class="job-title" data-detail="' + attr(v.id) + '">' + esc(v.title) + '</h3>' +
+        '<h3 class="job-title" data-detail="' + attr(v.id) + '">' + esc(v.title) + matchBadgeHtml(v) + '</h3>' +
         '<div class="job-meta">' +
-          '<span><strong>' + esc(v.company) + '</strong></span>' +
+          '<span><strong>' + esc(v.company) + '</strong>' + verifiedBadge(v) + '</span>' +
           '<span>' + icons.pin + ' ' + esc(v.location) + '</span>' +
           '<span>' + icons.clock + ' ' + esc(v.type) + '</span>' +
           (v.salary ? '<span>' + icons.cash + ' ' + esc(v.salary) + '</span>' : '') +
@@ -1476,7 +1633,9 @@ function card(v) {
       '<div class="job-btns">' +
         '<button class="heart' + (on ? ' on' : '') + '" type="button" data-save="' + attr(v.id) + '" aria-pressed="' + on + '" aria-label="Save job">' + icons.heart(on) + '</button>' +
         '<button class="btn small ghost detail-btn" type="button" data-detail="' + attr(v.id) + '">Details</button>' +
-        '<button class="btn small apply" type="button" data-id="' + attr(v.id) + '"' + (open ? '' : ' disabled') + '>Apply Now</button>' +
+        (isApplied
+          ? '<button class="btn small" type="button" disabled style="background:#dcfce7;color:#15803d;border:1px solid #86efac;cursor:not-allowed;font-weight:700">✓ Applied</button>'
+          : '<button class="btn small apply" type="button" data-id="' + attr(v.id) + '"' + (open ? '' : ' disabled') + '>Apply Now</button>') +
       '</div>' +
       '<div class="job-date">' +
         (open
@@ -1500,7 +1659,27 @@ async function loadVacancies() {
   try {
     const snap = await getDocs(query(collection(db, "vacancies"), orderBy("createdAt", "desc")));
     vacancies = snap.docs.map(d => ({ ...d.data(), id: d.id }));
-  } catch (e) { console.error(e); toast("Could not load vacancies."); }
+  } catch (e) {
+    console.error(e);
+    toast("Could not load vacancies.");
+  }
+
+  try {
+    const coSnap = await getDocs(query(collection(db, "users"), where("role", "==", "company")));
+    verifiedCos = new Set();
+    const logoMap = {};
+    coSnap.docs.forEach(d => {
+      const data = d.data();
+      if (data.approved === true) verifiedCos.add(d.id);
+      if (data.logoUrl) logoMap[d.id] = data.logoUrl;
+    });
+    vacancies.forEach(v => {
+      if (!v.companyLogo && logoMap[v.ownerId]) v.companyLogo = logoMap[v.ownerId];
+    });
+  } catch (e) {
+    verifiedCos = new Set();
+  }
+
   fillLocations();
   updateCounts();
   renderJobs();
@@ -1551,9 +1730,24 @@ function openModal(v) {
   $("#mStep").text("Step 1 of 2: your information");
   $("#aName").val(me && me.name ? me.name : "");
   $("#aEmail").val(me && me.email ? me.email : (user ? user.email : ""));
+  const hasSaved = me && (me.phone || me.skills || me.experience || me.education);
+  $("#autoFillBar").toggleClass("hidden", !hasSaved);
   $("#step1").removeClass("hidden"); $("#step2").addClass("hidden");
   $("#modal").addClass("open"); $("#aName").trigger("focus");
 }
+
+$("#autoFillBtn").on("click", () => {
+  if (!me) return;
+  if (me.name) $("#aName").val(me.name);
+  if (me.email) $("#aEmail").val(me.email);
+  if (me.phone) $("#aPhone").val(me.phone);
+  const parts = [];
+  if (me.education) parts.push("Education: " + me.education);
+  if (me.skills) parts.push("Skills: " + me.skills);
+  if (me.experience) parts.push("Experience: " + me.experience);
+  if (parts.length) $("#aExp").val(parts.join("\n"));
+  toast("Profile details filled automatically!");
+});
 function closeModal() { $("#modal").removeClass("open"); }
 $("#jobList").on("click", ".apply", function () {
   if (!user) { toast("Please log in as a job seeker to apply."); setTimeout(() => { location.href = "login.html"; }, 900); return; }
@@ -1595,6 +1789,8 @@ $("#submitCv").on("click", async function () {
       cv: file.name, cvUrl: up.secure_url, vid: current.id, vtitle: current.title,
       companyId: current.ownerId, candidateId: user.uid, createdAt: serverTimestamp()
     });
+    if (window.appliedJobIds && current) window.appliedJobIds.add(String(current.id));
+    renderJobs();
     closeModal();
     toast("Application sent to " + current.company + ".");
     $("#step1 textarea,#aPhone,#aCv").val(""); $("#aConsent").prop("checked", false);
@@ -1612,7 +1808,7 @@ $("#postBtn").on("click", async function () {
     scope: $("#vScope").val().trim() || "Details coming soon.", salary: $("#vSalary").val().trim(), deadline: $("#vDeadline").val()
   };
   if (!v.title || !v.company) { toast("Add a job title and company name."); return; }
-  v.ownerId = user.uid; v.createdAt = serverTimestamp();
+  v.ownerId = user.uid; v.companyVerified = me.approved === true; v.companyLogo = me.logoUrl || ""; v.createdAt = serverTimestamp();
   const btn = $(this).prop("disabled", true);
   try {
     await addDoc(collection(db, "vacancies"), v);
@@ -1684,7 +1880,11 @@ $("#appList").on("click", ".invite", async function () {
 /* ---------- my applications ---------- */
 async function loadMine() {
   if (!user) return;
-  $("#mineList").html(list.map(a =>
+  $("#mineList").html('<div class="empty">Loading your applications...</div>');
+  try {
+    const snap = await getDocs(query(collection(db, "applications"), where("candidateId", "==", user.uid)));
+    const list = snap.docs.map(d => d.data()).sort((a, b) => ((b.createdAt && b.createdAt.seconds) || 0) - ((a.createdAt && a.createdAt.seconds) || 0));
+    $("#mineList").html(list.map(a =>
       '<article class="app-card">' +
         '<div class="app-top">' +
           '<div class="app-user">' +
@@ -1698,13 +1898,29 @@ async function loadMine() {
         '</div>' +
       '</article>').join("")
       || '<div class="empty">You have not applied for any job yet.</div>');
+  } catch (e) {
+    console.error(e);
+    $("#mineList").html('<div class="empty">Could not load your applications.</div>');
+  }
 }
 
 /* ---------- login state ---------- */
 $(document).on("click", "#logout", async e => { e.preventDefault(); await signOut(auth); });
 onAuthStateChanged(auth, async u => {
-  user = u; me = null; saved = new Set();
-  if (u) { try { const s = await getDoc(doc(db, "users", u.uid)); if (s.exists()) me = s.data(); } catch (e) { console.error(e); } }
+  user = u; me = null; saved = new Set(); window.appliedJobIds = new Set();
+  if (u) {
+    try {
+      const [s, appSnap] = await Promise.all([
+        getDoc(doc(db, "users", u.uid)),
+        getDocs(query(collection(db, "applications"), where("candidateId", "==", u.uid)))
+      ]);
+      if (s.exists()) me = s.data();
+      appSnap.forEach(d => {
+        const vid = d.data().vid;
+        if (vid) window.appliedJobIds.add(String(vid));
+      });
+    } catch (e) { console.error(e); }
+  }
   const role = me ? me.role : null;
   if (role === "candidate") saved = new Set((me.bookmarks || []).map(String));
   $("#navUser").html(u

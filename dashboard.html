@@ -291,7 +291,103 @@ tbody tr:hover td { background: #faf9ff; }
   from { opacity: 0; transform: translateY(22px); }
   to   { opacity: 1; transform: translateY(0); }
 }
+/* Vacancy Status Badges & Action Buttons */
+.v-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+.v-badge.open { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+.v-badge.closed { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+.btn.sm { padding: 6px 12px; font-size: 0.8rem; }
+.btn.danger { background: #dc2626; color: #fff; }
+.btn.danger:hover { background: #b91c1c; }
 
+/* Visual Application Progress Timeline (Candidate) */
+.timeline {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 290px;
+}
+.t-step {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  position: relative;
+}
+.t-bar {
+  width: 100%;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--line);
+  transition: background-color 0.2s;
+}
+.t-step.done .t-bar { background: var(--brand); }
+.t-step.current .t-bar { background: #10b981; }
+.t-lbl {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.t-step.done .t-lbl { color: var(--brand); }
+.t-step.current .t-lbl { color: #065f46; font-weight: 700; }
+.t-rejected {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+/* Profile Photo / Company Logo & Interview Actions */
+.avatar-box {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  background: var(--soft);
+  border: 1px solid var(--soft-border);
+}
+.avatar-img {
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: #fff;
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: var(--brand);
+  flex: none;
+}
+.int-box { display: grid; gap: 6px; min-width: 210px; }
+.int-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.conf-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 99px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+  width: fit-content;
+}
 @media (max-width: 860px) {
   .shell { grid-template-columns: 1fr; }
   .side { position: static; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; padding: 14px 18px; }
@@ -299,6 +395,298 @@ tbody tr:hover td { background: #faf9ff; }
   .menu { flex-direction: row; flex-wrap: wrap; }
   .sidefoot { margin-top: 0; padding-top: 0; border-top: 0; flex-direction: row; margin-left: auto; }
   .main { padding: 20px 16px 48px; }
+}
+/* ===== High-Impact Executive SaaS Theme ===== */
+body {
+  background: radial-gradient(circle at top right, #eef2ff 0%, #f4f5fb 45%, #eef0f8 100%);
+}
+
+/* Sidebar & Glowing Active Pill */
+.side {
+  background: linear-gradient(175deg, #1e1b4b 0%, #17143b 55%, #0f0d29 100%);
+  box-shadow: 6px 0 30px rgba(15, 13, 41, 0.16);
+}
+.brand {
+  font-size: 1.55rem;
+  letter-spacing: -0.04em;
+}
+.mark {
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.45);
+}
+.mi {
+  border-radius: 10px;
+  margin-bottom: 2px;
+}
+.mi.on {
+  background: linear-gradient(90deg, #4f46e5 0%, #6366f1 100%);
+  border-left: 0;
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.42);
+}
+
+/* Top Banner Upgrade */
+.topbar {
+  border-radius: 16px;
+  padding: 32px 36px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 18px 36px -10px rgba(30, 27, 75, 0.32);
+}
+.topbar h1 { font-size: 2rem; }
+.chip {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 8px 18px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* Color-Coded KPI Stat Cards */
+.stat {
+  border-radius: 16px;
+  padding: 22px 24px;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-top: 5px solid #4f46e5;
+  background: linear-gradient(145deg, #ffffff 60%, #f5f3ff 100%);
+  box-shadow: 0 10px 25px -5px rgba(30, 32, 56, 0.08);
+}
+.stat:nth-child(2) {
+  border-top-color: #0ea5e9;
+  background: linear-gradient(145deg, #ffffff 60%, #f0f9ff 100%);
+}
+.stat:nth-child(3) {
+  border-top-color: #10b981;
+  background: linear-gradient(145deg, #ffffff 60%, #ecfdf5 100%);
+}
+.stat:nth-child(4) {
+  border-top-color: #f59e0b;
+  background: linear-gradient(145deg, #ffffff 60%, #fffbeb 100%);
+}
+.stat b {
+  font-size: 2.35rem;
+  letter-spacing: -0.03em;
+  background: linear-gradient(90deg, #1e1b4b, #4338ca);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.stat:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 35px -8px rgba(79, 70, 229, 0.18);
+}
+
+/* Panels & Table Makeover */
+.panel {
+  border-radius: 16px;
+  padding: 26px;
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  box-shadow: 0 10px 28px -6px rgba(30, 32, 56, 0.07);
+}
+.tablewrap {
+  border-radius: 16px;
+  box-shadow: 0 12px 30px -6px rgba(30, 32, 56, 0.08);
+  max-height: 74vh;
+}
+th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #1e1b4b;
+  color: #ffffff;
+  padding: 14px 16px;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+}
+tbody tr:nth-child(even) td { background: #fafafe; }
+tbody tr:hover td { background: #eef2ff !important; }
+
+/* Vibrant Buttons */
+.btn {
+  background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+  border-radius: 10px;
+  padding: 10px 20px;
+  box-shadow: 0 6px 16px -3px rgba(79, 70, 229, 0.4);
+}
+.btn:hover {
+  background: linear-gradient(135deg, #4338ca 0%, #4f46e5 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px -4px rgba(79, 70, 229, 0.5);
+}
+.btn.ghost {
+  background: #ffffff;
+  border: 1.5px solid #dbe0f0;
+  box-shadow: none;
+}
+.btn.ghost:hover {
+  background: #eef2ff;
+  border-color: #6366f1;
+}
+
+/* ===== Architectural Corporate Polish (Original Royal Indigo Palette) ===== */
+body {
+  background: #f6f7fb;
+  letter-spacing: -0.006em;
+}
+
+/* Crisp Executive Sidebar */
+.side {
+  box-shadow: none;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 28px 20px;
+}
+.brand {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  padding-bottom: 22px;
+}
+.mark {
+  border-radius: 4px;
+}
+.mi {
+  border-radius: 4px;
+  font-weight: 500;
+  padding: 11px 14px;
+  letter-spacing: 0.005em;
+}
+.mi.on {
+  background: rgba(255, 255, 255, 0.11);
+  border-left: 3px solid #a5b4fc;
+  font-weight: 600;
+}
+
+/* Clean Architectural Top Banner */
+.topbar {
+  border-radius: 4px;
+  padding: 32px 36px;
+  box-shadow: 0 10px 28px rgba(24, 19, 68, 0.14);
+}
+.topbar > div:first-child {
+  border-left: 3px solid #a5b4fc;
+  padding-left: 18px;
+}
+.topbar h1 {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+.chip {
+  border-radius: 4px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+/* Editorial Hairline KPI Cards */
+.stat {
+  border-radius: 4px;
+  border: 1px solid #e2e4f0;
+  border-top: 3px solid var(--brand);
+  padding: 22px 24px;
+  box-shadow: 0 1px 3px rgba(30, 32, 56, 0.04);
+}
+.stat span {
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+}
+.stat b {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin: 6px 0 4px;
+}
+.stat small {
+  font-weight: 500;
+}
+.stat:hover {
+  transform: translateY(-2px);
+  border-color: var(--soft-border);
+  box-shadow: 0 10px 24px rgba(30, 32, 56, 0.07);
+}
+
+/* Structured Panels & Executive Table */
+.panel, .tablewrap {
+  border-radius: 4px;
+  border: 1px solid #e2e4f0;
+  box-shadow: 0 1px 3px rgba(30, 32, 56, 0.04);
+}
+.panel {
+  padding: 26px 28px;
+}
+.panel h2, .panel h3 {
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #efeff7;
+}
+th {
+  background: #f4f3ff;
+  border-bottom: 1.5px solid #dad6ff;
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  padding: 13px 16px;
+}
+td {
+  padding: 13px 16px;
+}
+
+/* Sharp Corporate Controls */
+.btn {
+  border-radius: 4px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding: 9px 18px;
+}
+.btn.ghost {
+  border-color: #d6d8e8;
+}
+input, select, textarea {
+  border-radius: 4px;
+  border-color: #d6d8e8;
+}
+
+/* ===== Executive Layout & Micro-Refinements ===== */
+.main {
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Crisp Editorial Dividers & Lists */
+.row {
+  padding: 14px 0;
+  border-top: 1px solid #efeff7;
+  transition: background-color 0.15s ease, padding-left 0.15s ease;
+}
+.row:hover {
+  background: #fafaff;
+  padding-left: 6px;
+}
+
+/* Refined Charts & Funnel Bars */
+.hbar {
+  margin: 14px 0;
+}
+.hbar i {
+  height: 10px;
+  border-radius: 2px;
+}
+.hole {
+  box-shadow: inset 0 1px 4px rgba(30, 32, 56, 0.08);
+}
+
+/* Clean Form Labels & Focus States */
+label.meta {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+  margin: 10px 0 5px;
+}
+
+/* Subtle Action Bar & Footer Polish */
+.actions {
+  padding-top: 6px;
+}
+.sidefoot a {
+  border-radius: 4px;
+  font-weight: 500;
 }
 </style>
 </head>
@@ -328,7 +716,7 @@ tbody tr:hover td { background: #faf9ff; }
 import { auth, db } from "./firebase.js";
 import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {
-  doc, getDoc, getDocs, collection, query, where, updateDoc, writeBatch
+  doc, getDoc, getDocs, collection, query, where, updateDoc, deleteDoc, writeBatch
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const $ = id => document.getElementById(id);
@@ -343,13 +731,155 @@ const COLORS = ["#cfcaff", "#8b82ff", "#4a3fd1"];
 const pad = n => String(n).padStart(2, "0");
 const ymd = d => d ? d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) : "";
 const dateOf = x => (x && x.toDate) ? x.toDate() : null;
-const isOpen = v => !v.deadline || v.deadline >= ymd(new Date());
+const isOpen = v => v.status !== "closed" && (!v.deadline || v.deadline >= ymd(new Date()));
 const has = (s, q) => String(s || "").toLowerCase().includes(q);
 const countBy = (arr, f) => arr.reduce((m, x) => { const k = f(x); m[k] = (m[k] || 0) + 1; return m; }, {});
 const cvLink = a => /^https:\/\/res\.cloudinary\.com\//.test(a.cvUrl || "")
   ? el("a", { href: a.cvUrl, target: "_blank", rel: "noopener noreferrer", textContent: a.cv || "Open CV" })
   : (a.cv || "");
-const link = (text, href) => el("a", { className: "btn ghost", href, textContent: text });
+function googleCalendarUrl(a) {
+  if (!a.interviewDate) return "#";
+  const d = a.interviewDate.replace(/-/g, "");
+  const [hh, mm] = (a.interviewTime || "10:00").split(":").map(Number);
+  const start = `${d}T${pad(hh)}${pad(mm || 0)}00`;
+  const endH = (hh + 1) % 24;
+  const end = `${d}T${pad(endH)}${pad(mm || 0)}00`;
+  const title = encodeURIComponent(`Interview: ${a.vtitle || "Job Role"}`);
+  const details = encodeURIComponent(`Mode: ${a.interviewMode || "Interview"}\nDetails/Link: ${a.interviewDetails || "Check HireHub Dashboard"}`);
+  const location = encodeURIComponent(a.interviewDetails || a.interviewMode || "");
+  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${start}/${end}&details=${details}&location=${location}`;
+}
+async function openOfferLetter(a) {
+  try {
+    const [coSnap, vacSnap] = await Promise.all([
+      a.companyId ? getDoc(doc(db, "users", a.companyId)) : Promise.resolve(null),
+      a.vid ? getDoc(doc(db, "vacancies", a.vid)) : Promise.resolve(null)
+    ]);
+    const co = (coSnap && coSnap.exists()) ? coSnap.data() : {};
+    const vac = (vacSnap && vacSnap.exists()) ? vacSnap.data() : {};
+
+    const companyName = co.name || vac.company || "Hiring Company";
+    const offerId = "HH-OFF-" + a.id.slice(0, 6).toUpperCase();
+    const issueDate = ymd(new Date());
+    const salaryText = vac.salary || "As discussed during interview";
+    const jobType = vac.type || "Full-time";
+    const jobLoc = vac.location || co.address || "Company Headquarters";
+
+    const logoHtml = /^https:\/\/res\.cloudinary\.com\//.test(co.logoUrl || "")
+      ? `<img src="${co.logoUrl}" alt="Logo" style="width:58px;height:58px;border-radius:12px;object-fit:cover;border:1px solid #e2e8f0">`
+      : `<div style="width:58px;height:58px;border-radius:12px;background:#4a3fd1;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:24px">${companyName.slice(0, 1).toUpperCase()}</div>`;
+
+    const verifiedHtml = co.approved === true
+      ? `<span style="display:inline-block;background:#dcfce7;color:#15803d;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:6px">✓ Admin Verified Employer</span>`
+      : "";
+
+    const letterHtml = `
+      <div id="printableOffer" style="font-family:'Segoe UI',Arial,sans-serif;color:#1e293b;background:#fff;padding:38px;border:2px solid #e2e8f0;border-radius:14px;position:relative;overflow:hidden">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #4a3fd1;padding-bottom:18px;margin-bottom:24px;gap:16px">
+          <div style="display:flex;align-items:center;gap:14px">
+            ${logoHtml}
+            <div>
+              <div style="font-size:20px;font-weight:800;color:#0f172a">${companyName} ${verifiedHtml}</div>
+              <div style="font-size:12.5px;color:#64748b;margin-top:3px">${co.address || "Official Recruitment Partner"} ${co.email ? "· " + co.email : ""}</div>
+            </div>
+          </div>
+          <div style="text-align:right;font-size:12px;color:#475569">
+            <div style="font-weight:700;color:#4a3fd1;font-size:13px">OFFICIAL OFFER LETTER</div>
+            <div style="margin-top:4px">Ref ID: <strong>${offerId}</strong></div>
+            <div>Date: <strong>${issueDate}</strong></div>
+          </div>
+        </div>
+
+        <p style="margin:0 0 14px;font-size:14.5px">Dear <strong>${a.name}</strong>,</p>
+        <p style="margin:0 0 16px;font-size:14px;line-height:1.65">
+          We are pleased to formally offer you the position of <strong>${a.vtitle}</strong> at <strong>${companyName}</strong>. Following a thorough review of your qualifications and interview performance, our recruitment team is confident that your skills will be a valuable addition to our organization.
+        </p>
+
+        <table style="width:100%;border-collapse:collapse;margin:18px 0;font-size:13.5px;background:#f8fafc;border-radius:8px;overflow:hidden">
+          <tr><td style="padding:10px 14px;border:1px solid #e2e8f0;width:36%;color:#64748b">Position Title</td><td style="padding:10px 14px;border:1px solid #e2e8f0;font-weight:700">${a.vtitle} (${a.level || "Standard"} Level)</td></tr>
+          <tr><td style="padding:10px 14px;border:1px solid #e2e8f0;color:#64748b">Employment Type</td><td style="padding:10px 14px;border:1px solid #e2e8f0;font-weight:600">${jobType}</td></tr>
+          <tr><td style="padding:10px 14px;border:1px solid #e2e8f0;color:#64748b">Work Location</td><td style="padding:10px 14px;border:1px solid #e2e8f0;font-weight:600">${jobLoc}</td></tr>
+          <tr><td style="padding:10px 14px;border:1px solid #e2e8f0;color:#64748b">Compensation / Salary</td><td style="padding:10px 14px;border:1px solid #e2e8f0;font-weight:700;color:#15803d">${salaryText}</td></tr>
+        </table>
+
+        <p style="margin:0 0 26px;font-size:13.5px;line-height:1.6;color:#334155">
+          Please retain this digitally verified offer letter for your onboarding records. We look forward to welcoming you aboard!
+        </p>
+
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:34px;padding-top:16px;border-top:1px dashed #cbd5e1">
+          <div>
+            <div style="font-family:'Brush Script MT',cursive,serif;font-size:22px;color:#4a3fd1">${companyName} HR</div>
+            <div style="font-size:12px;color:#64748b;margin-top:2px">Authorized Signatory · ${companyName}</div>
+          </div>
+          <div style="text-align:right;font-size:11px;color:#64748b">
+            <div style="display:inline-block;padding:5px 10px;border:1.5px solid #4a3fd1;border-radius:6px;color:#4a3fd1;font-weight:700">VERIFIED VIA HIREHUB</div>
+            <div style="margin-top:4px">Verification Code: ${offerId}</div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const overlay = el("div", {
+      style: "position:fixed;inset:0;background:rgba(15,12,41,.72);display:flex;align-items:center;justify-content:center;z-index:9999;padding:18px;"
+    });
+    const modal = el("div", {
+      style: "width:100%;max-width:740px;max-height:90vh;overflow-y:auto;background:#f1f5f9;padding:22px;border-radius:16px;"
+    });
+
+    const box = el("div");
+    box.innerHTML = letterHtml;
+
+    const printBtn = el("button", {
+      className: "btn",
+      textContent: "🖨️ Print / Save as PDF",
+      onclick: () => {
+        const w = window.open("", "_blank", "width=850,height=900");
+        w.document.write(`<html><head><title>Offer Letter - ${a.name}</title></head><body style="margin:24px">${letterHtml}<script>window.onload=function(){window.print();}<\/script></body></html>`);
+        w.document.close();
+      }
+    });
+    const closeBtn = el("button", {
+      className: "btn ghost",
+      textContent: "Close",
+      onclick: () => overlay.remove()
+    });
+
+    modal.append(
+      box,
+      el("div", { style: "display:flex;justify-content:flex-end;gap:10px;margin-top:16px" }, printBtn, closeBtn)
+    );
+    overlay.append(modal);
+    overlay.onclick = e => { if (e.target === overlay) overlay.remove(); };
+    document.body.append(overlay);
+  } catch (err) {
+    console.error(err);
+    alert("Could not generate offer letter.");
+  }
+}
+
+async function uploadImageToCloudinary(file) {
+  if (!file || !(file instanceof Blob)) {
+    throw new Error("Please select a valid image file first.");
+  }
+  if (!/^image\/(jpeg|png|webp|gif)$/i.test(file.type)) {
+    throw new Error("Please select a JPG, PNG, or WEBP image.");
+  }
+  if (file.size > 3 * 1024 * 1024) {
+    throw new Error("Image must be under 3 MB.");
+  }
+  const fd = new FormData();
+  fd.append("file", file);
+  fd.append("upload_preset", "hirehub_img");
+  const res = await fetch("https://api.cloudinary.com/v1_1/yyaoct4t/image/upload", {
+    method: "POST",
+    body: fd
+  });
+  const data = await res.json();
+  if (!res.ok) {
+    throw new Error((data.error && data.error.message) || "Cloudinary upload failed");
+  }
+  return data.secure_url;
+}
 
 let me = null, role = null, view = "overview";
 const D = { vacs: [], apps: [], users: [] };
@@ -427,11 +957,135 @@ function table(cols, rows) {
   return el("div", { className: "tablewrap" }, el("table", {}, head, body));
 }
 
+function openEditVacancyModal(v) {
+  const overlay = el("div", {
+    style: "position:fixed;inset:0;background:rgba(15,12,41,.65);display:flex;align-items:center;justify-content:center;z-index:9999;padding:20px;"
+  });
+  const modal = el("div", {
+    className: "panel",
+    style: "width:100%;max-width:540px;max-height:88vh;overflow-y:auto;background:#fff;padding:26px;border-radius:12px;"
+  });
+
+  const title = el("input", { placeholder: "Job Title", value: v.title || "" });
+  const level = el("select", {}, ...LEVELS.map(l => el("option", { value: l, textContent: l })));
+  level.value = LEVELS.includes(v.level) ? v.level : "Low";
+
+  const type = el("select", {},
+    ...["Full-time", "Part-time", "Remote", "Contract", "Internship"].map(t => el("option", { value: t, textContent: t }))
+  );
+  type.value = v.type || "Full-time";
+
+  const location = el("input", { placeholder: "Location", value: v.location || "" });
+  const salary = el("input", { placeholder: "Salary (optional)", value: v.salary || "" });
+  const deadline = el("input", { type: "date", value: v.deadline || "" });
+  const scope = el("textarea", { placeholder: "Job Scope & Requirements", rows: 4, value: v.scope || "" });
+
+  const saveBtn = el("button", { className: "btn", textContent: "Save Changes" });
+  const cancelBtn = el("button", { className: "btn ghost", textContent: "Cancel" });
+  cancelBtn.onclick = () => overlay.remove();
+
+  saveBtn.onclick = async () => {
+    if (!title.value.trim() || !location.value.trim()) {
+      alert("Title and Location are required.");
+      return;
+    }
+    saveBtn.disabled = true;
+    saveBtn.textContent = "Saving...";
+    try {
+      const updates = {
+        companyVerified: me.approved === true,
+        companyLogo: me.logoUrl || "",
+        title: title.value.trim(),
+        level: level.value,
+        type: type.value,
+        location: location.value.trim(),
+        salary: salary.value.trim(),
+        deadline: deadline.value,
+        scope: scope.value.trim()
+      };
+      await updateDoc(doc(db, "vacancies", v.id), updates);
+      Object.assign(v, updates);
+      overlay.remove();
+      show("vacancies");
+    } catch (err) {
+      console.error(err);
+      alert("Could not update vacancy. Check Firestore Rules.");
+      saveBtn.disabled = false;
+      saveBtn.textContent = "Save Changes";
+    }
+  };
+
+  modal.append(
+    el("h2", { textContent: "Edit Vacancy" }),
+    el("label", { className: "meta", textContent: "Job Title" }), title,
+    el("label", { className: "meta", textContent: "Skill Level" }), level,
+    el("label", { className: "meta", textContent: "Employment Type" }), type,
+    el("label", { className: "meta", textContent: "Location" }), location,
+    el("label", { className: "meta", textContent: "Salary" }), salary,
+    el("label", { className: "meta", textContent: "Application Deadline" }), deadline,
+    el("label", { className: "meta", textContent: "Scope of Work" }), scope,
+    el("div", { className: "actions" }, saveBtn, cancelBtn)
+  );
+
+  overlay.append(modal);
+  overlay.onclick = e => { if (e.target === overlay) overlay.remove(); };
+  document.body.append(overlay);
+}
+
+function vacancyActions(v) {
+  const open = isOpen(v);
+  const editBtn = el("button", {
+    className: "btn sm ghost",
+    textContent: "Edit",
+    onclick: () => openEditVacancyModal(v)
+  });
+
+  const toggleBtn = el("button", {
+    className: "btn sm ghost",
+    textContent: open ? "Close" : "Reopen",
+    onclick: async () => {
+      const nextStatus = open ? "closed" : "open";
+      toggleBtn.disabled = true;
+      try {
+        await updateDoc(doc(db, "vacancies", v.id), { status: nextStatus });
+        v.status = nextStatus;
+        show("vacancies");
+      } catch (err) {
+        console.error(err);
+        alert("Could not change status.");
+        toggleBtn.disabled = false;
+      }
+    }
+  });
+
+  const delBtn = el("button", {
+    className: "btn sm danger",
+    textContent: "Delete",
+    onclick: async () => {
+      if (!confirm(`Delete "${v.title}" permanently?`)) return;
+      delBtn.disabled = true;
+      try {
+        await deleteDoc(doc(db, "vacancies", v.id));
+        D.vacs = D.vacs.filter(x => x.id !== v.id);
+        show("vacancies");
+      } catch (err) {
+        console.error(err);
+        alert("Could not delete vacancy. Check Firestore Rules.");
+        delBtn.disabled = false;
+      }
+    }
+  });
+
+  return el("div", { style: "display:flex;gap:6px;flex-wrap:wrap" }, editBtn, toggleBtn, delBtn);
+}
+
 const VAC_COLS = [
   { h: "Title", f: v => v.title }, { h: "Level", f: v => v.level }, { h: "Type", f: v => v.type },
   { h: "Location", f: v => v.location }, { h: "Salary", f: v => v.salary || "" },
-  { h: "Apply by", f: v => v.deadline || "" }, { h: "Status", f: v => isOpen(v) ? "Open" : "Closed" },
-  { h: "CVs", f: v => D.apps.filter(a => a.vid === v.id).length }
+  { h: "Apply by", f: v => v.deadline || "" },
+  { h: "Status", f: v => el("span", { className: "v-badge " + (isOpen(v) ? "open" : "closed"), textContent: isOpen(v) ? "Open" : "Closed" }) },
+  { h: "CVs", f: v => D.apps.filter(a => a.vid === v.id).length },
+  { h: "Actions", f: v => vacancyActions(v) }
 ];
 
 const APP_STATUSES = [
@@ -492,9 +1146,18 @@ function statusEditor(a) {
     }
   };
 
+  const items = [select, button];
+  if (a.status === "Hired") {
+    items.push(el("button", {
+      className: "btn sm ghost",
+      style: "border-color:#15803d;color:#15803d;font-weight:700",
+      textContent: "📄 Offer Letter",
+      onclick: () => openOfferLetter(a)
+    }));
+  }
   return el("div", {
     style: "display:grid;gap:7px;min-width:150px"
-  }, select, button);
+  }, ...items);
 }
 async function bulkUpdateStatus(applicants, newStatus) {
   if (!applicants.length) {
@@ -607,7 +1270,9 @@ function interviewScheduler(a) {
       button.textContent = "Schedule Interview";
     }
   };
-
+  if (a.interviewConfirmed) {
+    wrap.append(el("span", { className: "conf-pill", textContent: "✓ Candidate Confirmed" }));
+  }
   wrap.append(
     date,
     time,
@@ -617,98 +1282,6 @@ function interviewScheduler(a) {
   );
 
   return wrap;
-}
-
-
-async function viewCandidateProfile(candidateId) {
-  try {
-    const snap = await getDoc(doc(db, "users", candidateId));
-
-    if (!snap.exists()) {
-      alert("Candidate profile not found.");
-      return;
-    }
-
-    const p = snap.data();
-
-    const overlay = el("div", {
-      style: `
-        position:fixed;
-        inset:0;
-        background:rgba(0,0,0,.65);
-        display:flex;
-        align-items:center;
-        justify-content:center;
-        z-index:9999;
-        padding:20px;
-      `
-    });
-
-    const modal = el("div", {
-      className: "panel",
-      style: `
-        width:100%;
-        max-width:550px;
-        max-height:85vh;
-        overflow-y:auto;
-        background:var(--card);
-        padding:25px;
-        border-radius:16px;
-      `
-    });
-
-    const details = [
-      ["Full Name", p.name],
-      ["Email", p.email],
-      ["Phone", p.phone],
-      ["Address", p.address],
-      ["Education", p.education],
-      ["Skills", p.skills],
-      ["Experience", p.experience]
-    ];
-
-    modal.append(
-      el("h2", { textContent: "Candidate Profile" }),
-      el("p", {
-        className: "meta",
-        textContent: "Candidate details and professional information"
-      })
-    );
-
-    details.forEach(([label, value]) => {
-      modal.append(
-        el("div", {
-          style: "margin:15px 0"
-        },
-          el("strong", { textContent: label }),
-          el("p", {
-            style: "margin:5px 0;white-space:pre-wrap",
-            textContent: value || "Not provided"
-          })
-        )
-      );
-    });
-
-    const close = el("button", {
-      className: "btn",
-      textContent: "Close"
-    });
-
-    close.onclick = () => overlay.remove();
-
-    modal.append(close);
-    overlay.append(modal);
-
-    overlay.onclick = e => {
-      if (e.target === overlay) overlay.remove();
-    };
-
-    document.body.append(overlay);
-
-  } catch (error) {
-    console.error(error);
-    alert("Could not load candidate profile.");
-  }
 }
 
 async function viewCompanyProfile(companyId) {
@@ -733,29 +1306,12 @@ async function viewCompanyProfile(companyId) {
     }
 
     const overlay = el("div", {
-      style: `
-        position:fixed;
-        inset:0;
-        background:rgba(0,0,0,.65);
-        display:flex;
-        align-items:center;
-        justify-content:center;
-        z-index:9999;
-        padding:20px;
-      `
+      style: "position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;z-index:9999;padding:20px"
     });
 
     const modal = el("div", {
       className: "panel",
-      style: `
-        width:100%;
-        max-width:550px;
-        max-height:85vh;
-        overflow-y:auto;
-        background:var(--card);
-        padding:25px;
-        border-radius:16px;
-      `
+      style: "width:100%;max-width:550px;max-height:85vh;overflow-y:auto;background:var(--card);padding:25px;border-radius:16px"
     });
 
     const details = [
@@ -767,12 +1323,22 @@ async function viewCompanyProfile(companyId) {
       ["About Company", p.description]
     ];
 
+    const logo = /^https:\/\/res\.cloudinary\.com\//.test(p.logoUrl || "")
+      ? el("img", { className: "avatar-img", src: p.logoUrl, alt: "Company Logo" })
+      : el("div", { className: "avatar-img", textContent: String(p.name || "C").slice(0, 1).toUpperCase() });
+
     modal.append(
-      el("h2", { textContent: "Company Profile" }),
-      el("p", {
-        className: "meta",
-        textContent: "Company information"
-      })
+      el("div", { style: "display:flex;align-items:center;gap:14px;margin-bottom:8px" },
+        logo,
+        el("div", {},
+          el("h2", { style: "margin:0", textContent: "Company Profile" }),
+          el("p", {
+            className: "meta",
+            style: "margin:4px 0 0",
+            textContent: "Company information"
+          })
+        )
+      )
     );
 
     details.forEach(([label, value]) => {
@@ -822,20 +1388,201 @@ function companyProfileButton(a) {
 
 function profileButton(a) {
   return el("button", {
-    className: "btn",
-    textContent: "View Profile",
-    onclick: () => viewCandidateProfile(a.candidateId)
+    className: "btn sm ghost",
+    textContent: "📋 Dossier",
+    onclick: () => viewCandidateProfile(a.candidateId, a)
   });
+}
+function recruiterNotesEditor(a) {
+  const wrap = el("div", { style: "display:grid;gap:6px;min-width:185px" });
+
+  const rating = el("select", { style: "margin-bottom:0;min-height:36px;padding:4px 10px;font-size:0.84rem" },
+    el("option", { value: "", textContent: "Rating (None)" }),
+    el("option", { value: "5", textContent: "★★★★★ (5/5 Top)" }),
+    el("option", { value: "4", textContent: "★★★★☆ (4/5 Strong)" }),
+    el("option", { value: "3", textContent: "★★★☆☆ (3/5 Good)" }),
+    el("option", { value: "2", textContent: "★★☆☆☆ (2/5 Fair)" }),
+    el("option", { value: "1", textContent: "★☆☆☆☆ (1/5 Weak)" })
+  );
+  rating.value = a.rating || "";
+
+  const note = el("textarea", {
+    rows: 2,
+    placeholder: "Private recruiter note...",
+    value: a.recruiterNote || "",
+    style: "margin-bottom:0;min-height:54px;padding:6px 10px;font-size:0.82rem"
+  });
+
+  const saveBtn = el("button", {
+    className: "btn sm ghost",
+    textContent: "Save Note",
+    onclick: async () => {
+      saveBtn.disabled = true;
+      saveBtn.textContent = "Saving...";
+      try {
+        await updateDoc(doc(db, "applications", a.id), {
+          rating: rating.value,
+          recruiterNote: note.value.trim()
+        });
+        a.rating = rating.value;
+        a.recruiterNote = note.value.trim();
+        saveBtn.textContent = "Saved ✓";
+        setTimeout(() => { saveBtn.textContent = "Save Note"; saveBtn.disabled = false; }, 1400);
+      } catch (err) {
+        console.error(err);
+        alert("Could not save note. Check Firestore Rules.");
+        saveBtn.textContent = "Save Note";
+        saveBtn.disabled = false;
+      }
+    }
+  });
+
+  wrap.append(rating, note, saveBtn);
+  return wrap;
+}
+
+async function viewCandidateProfile(candidateId, appData = null) {
+  try {
+    const snap = await getDoc(doc(db, "users", candidateId));
+    if (!snap.exists()) {
+      alert("Candidate profile not found.");
+      return;
+    }
+    const p = snap.data();
+
+    const overlay = el("div", {
+      style: "position:fixed;inset:0;background:rgba(15,23,42,.72);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:9999;padding:20px"
+    });
+
+    const modal = el("div", {
+      className: "panel",
+      style: "width:100%;max-width:620px;max-height:88vh;overflow-y:auto;background:#fff;padding:0;border-radius:18px;box-shadow:0 25px 50px -12px rgba(0,0,0,.35);border:1px solid #e2e8f0"
+    });
+
+    const avatar = /^https:\/\/res\.cloudinary\.com\//.test(p.photoUrl || "")
+      ? el("img", { src: p.photoUrl, alt: "Candidate Photo", style: "width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.35)" })
+      : el("div", { style: "width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:800;border:2px solid rgba(255,255,255,.35)" }, String(p.name || "U").slice(0, 1).toUpperCase());
+
+    const statusBadge = appData && appData.status
+      ? el("span", { style: "background:rgba(255,255,255,.2);color:#fff;padding:4px 11px;border-radius:999px;font-size:.76rem;font-weight:700" }, appData.status)
+      : "";
+
+    const header = el("div", {
+      style: "background:linear-gradient(135deg,#312e81,#4a3fd1);color:#fff;padding:24px 26px;display:flex;align-items:center;justify-content:space-between;gap:16px"
+    },
+      el("div", { style: "display:flex;align-items:center;gap:16px" },
+        avatar,
+        el("div", {},
+          el("div", { style: "display:flex;align-items:center;gap:8px;flex-wrap:wrap" },
+            el("h2", { style: "margin:0;font-size:1.3rem;color:#fff" }, p.name || "Candidate"),
+            statusBadge
+          ),
+          el("div", { style: "font-size:.86rem;opacity:.9;margin-top:4px" }, (p.email || "") + (p.phone ? " · " + p.phone : "")),
+          appData && appData.vtitle
+            ? el("div", { style: "font-size:.8rem;margin-top:6px;background:rgba(0,0,0,.22);display:inline-block;padding:3px 10px;border-radius:6px" }, "Applied for: " + appData.vtitle)
+            : ""
+        )
+      )
+    );
+
+    const rawSkills = String(p.skills || (appData && appData.exp) || "").split(/[,;\n|/]+/).map(s => s.trim()).filter(s => s.length > 1 && s.length < 32);
+    const skillPills = rawSkills.length
+      ? el("div", { style: "display:flex;flex-wrap:wrap;gap:7px;margin-top:8px" },
+          ...rawSkills.map(sk => el("span", { style: "background:#eef2ff;color:#4338ca;border:1px solid #c7d2fe;padding:4px 11px;border-radius:999px;font-size:.8rem;font-weight:600" }, sk))
+        )
+      : el("p", { style: "margin:6px 0 0;color:#64748b;font-size:.9rem" }, "No specific skills listed.");
+
+    const infoCard = (title, content) => el("div", {
+      style: "background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:14px 16px"
+    },
+      el("div", { style: "font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#64748b;margin-bottom:6px" }, title),
+      typeof content === "string"
+        ? el("div", { style: "font-size:.92rem;color:#1e293b;white-space:pre-wrap;line-height:1.5" }, content || "Not provided")
+        : content
+    );
+
+    const body = el("div", { style: "padding:22px 26px;display:grid;gap:14px" },
+      infoCard("Verified Core Skills", skillPills),
+      el("div", { style: "display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px" },
+        infoCard("Education", p.education || "Not provided"),
+        infoCard("Location & Level", (p.address || "Location N/A") + (appData && appData.level ? "\nTier: " + appData.level : ""))
+      ),
+      infoCard("Professional Experience & Summary", p.experience || (appData && appData.exp) || "Not provided")
+    );
+
+    const footerBtns = [];
+    if (appData && appData.cvUrl) {
+      footerBtns.push(el("a", {
+        href: appData.cvUrl,
+        target: "_blank",
+        rel: "noopener noreferrer",
+        className: "btn",
+        style: "background:#0f172a;border-color:#0f172a;text-decoration:none",
+        textContent: "📄 Open Resume (PDF)"
+      }));
+    }
+    if (p.email) {
+      footerBtns.push(el("a", {
+        href: "mailto:" + p.email + (appData && appData.vtitle ? "?subject=" + encodeURIComponent("Regarding your application for " + appData.vtitle) : ""),
+        className: "btn ghost",
+        style: "text-decoration:none",
+        textContent: "✉️ Direct Email"
+      }));
+    }
+    const closeBtn = el("button", {
+      className: "btn ghost",
+      style: "margin-left:auto",
+      textContent: "Close",
+      onclick: () => overlay.remove()
+    });
+    footerBtns.push(closeBtn);
+
+    const footer = el("div", {
+      style: "padding:16px 26px;border-top:1px solid #e2e8f0;background:#f8fafc;display:flex;align-items:center;gap:10px;flex-wrap:wrap"
+    }, ...footerBtns);
+
+    modal.append(header, body, footer);
+    overlay.append(modal);
+    overlay.onclick = e => { if (e.target === overlay) overlay.remove(); };
+    document.body.append(overlay);
+  } catch (error) {
+    console.error(error);
+    alert("Could not load candidate dossier.");
+  }
+}
+
+function applicantMatchCell(a) {
+  const vac = D.vacs.find(v => v.id === a.vid);
+  const jobText = vac ? ((vac.title || "") + " " + (vac.scope || "")).toLowerCase() : String(a.vtitle || "").toLowerCase();
+  const rawSkills = String(a.exp || "").replace(/^(Education|Skills|Experience):/gim, ",");
+  const tokens = rawSkills.split(/[,;\n|/]+/).map(s => s.trim()).filter(s => s.length > 1 && s.length < 30);
+
+  let matched = 0;
+  tokens.forEach(t => { if (jobText.includes(t.toLowerCase())) matched++; });
+
+  const levelBonus = a.level === "Best" ? 25 : a.level === "Average" ? 15 : 5;
+  const skillScore = tokens.length ? Math.round((matched / Math.min(tokens.length, 6)) * 55) : 15;
+  const pct = Math.min(98, Math.max(25, 20 + levelBonus + skillScore));
+  const color = pct >= 75 ? "#15803d" : pct >= 55 ? "#d97706" : "#64748b";
+
+  return el("div", { style: "min-width:105px" },
+    el("div", { style: `font-weight:800;font-size:.86rem;color:${color}` }, pct + "% Match"),
+    el("div", { style: "height:6px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-top:4px" },
+      el("div", { style: `width:${pct}%;height:100%;background:${color}` })
+    )
+  );
 }
 const APP_COLS = [
   { h: "Candidate", f: a => a.name },
-{ h: "Profile", f: a => profileButton(a) },
+  { h: "ATS Match", f: a => applicantMatchCell(a) },
+  { h: "Profile", f: a => profileButton(a) },
   { h: "Email", f: a => a.email },
   { h: "Level", f: a => a.level },
   { h: "Applied for", f: a => a.vtitle },
   { h: "Skills / experience", f: a => a.exp },
   { h: "CV", f: cvLink },
   { h: "Date", f: a => ymd(dateOf(a.createdAt)) },
+  { h: "Private Rating & Note", f: a => recruiterNotesEditor(a) },
   { h: "Interview", f: a => interviewScheduler(a) },
   { h: "Application Status", f: a => statusEditor(a) }
 ];
@@ -851,22 +1598,124 @@ const MY_COLS = [
 { h: "Applied on", f: a => ymd(dateOf(a.createdAt)) },
 {
   h: "Interview Details",
-  f: a => a.interviewDate
-    ? [
-        a.interviewDate,
-        a.interviewTime,
-        a.interviewMode,
-        a.interviewDetails
-      ].filter(Boolean).join(" · ")
-    : "Not scheduled"
+  f: a => {
+    if (!a.interviewDate) return "Not scheduled";
+    const summary = [a.interviewDate, a.interviewTime, a.interviewMode, a.interviewDetails].filter(Boolean).join(" · ");
+    const wrap = el("div", { className: "int-box" }, el("div", { textContent: summary }));
+
+    const calBtn = el("a", {
+      className: "btn sm ghost",
+      href: googleCalendarUrl(a),
+      target: "_blank",
+      rel: "noopener noreferrer",
+      textContent: "📅 Google Calendar"
+    });
+
+    if (a.interviewConfirmed) {
+      wrap.append(
+        el("span", { className: "conf-pill", textContent: "✓ Attendance Confirmed" }),
+        el("div", { className: "int-btns" }, calBtn)
+      );
+    } else {
+      const confBtn = el("button", {
+        className: "btn sm",
+        textContent: "✓ Confirm",
+        onclick: async () => {
+          confBtn.disabled = true;
+          confBtn.textContent = "Confirming...";
+          try {
+            await updateDoc(doc(db, "applications", a.id), { interviewConfirmed: true });
+            a.interviewConfirmed = true;
+            show("applications");
+          } catch (err) {
+            console.error(err);
+            alert("Could not confirm interview. Check Firestore Rules.");
+            confBtn.disabled = false;
+            confBtn.textContent = "✓ Confirm";
+          }
+        }
+      });
+      wrap.append(el("div", { className: "int-btns" }, confBtn, calBtn));
+    }
+    return wrap;
+  }
 },
-{ h: "Application Status", f: a => a.status || "Applied" }
+{
+  h: "Application Progress",
+  f: a => {
+    const st = a.status || "Applied";
+    if (st === "Rejected") {
+      return el("span", { className: "t-rejected", textContent: "Rejected" });
+    }
+    const steps = ["Applied", "Under Review", "Shortlisted", "Interview Scheduled", "Hired"];
+    const labels = ["Applied", "Review", "Shortlist", "Interview", "Hired"];
+    const idx = Math.max(0, steps.indexOf(st));
+    const bar = el("div", { className: "timeline", title: "Current Status: " + st },
+      ...labels.map((lbl, i) => el("div", {
+        className: "t-step" + (i < idx ? " done" : i === idx ? " current" : "")
+      },
+        el("div", { className: "t-bar" }),
+        el("span", { className: "t-lbl", textContent: lbl })
+      ))
+    );
+    if (st === "Hired") {
+      return el("div", { style: "display:grid;gap:8px" },
+        bar,
+        el("button", {
+          className: "btn sm",
+          style: "background:#15803d;border-color:#15803d",
+          textContent: "📄 View Offer Letter",
+          onclick: () => openOfferLetter(a)
+        })
+      );
+    }
+    return bar;
+  }
+}
 
 ];
 
 
 function companyProfile() {
   const root = el("div", { className: "panel" });
+
+  const preview = me.logoUrl
+    ? el("img", { className: "avatar-img", src: me.logoUrl, alt: "Company Logo" })
+    : el("div", { className: "avatar-img", textContent: String(me.name || "C").slice(0, 1).toUpperCase() });
+
+  const logoInput = el("input", { type: "file", accept: "image/png,image/jpeg,image/webp", style: "margin-bottom:0" });
+  const uploadBtn = el("button", {
+    className: "btn sm ghost",
+    type: "button",
+    textContent: "Upload Logo",
+    onclick: async () => {
+      const file = logoInput.files[0];
+      if (!file) { alert("Choose a logo image first."); return; }
+      uploadBtn.disabled = true;
+      uploadBtn.textContent = "Uploading...";
+      try {
+        const url = await uploadImageToCloudinary(file);
+        await updateDoc(doc(db, "users", auth.currentUser.uid), { logoUrl: url });
+        me.logoUrl = url;
+        alert("Company logo updated!");
+        show("profile");
+      } catch (err) {
+        console.error(err);
+        alert(err.message || "Could not upload logo.");
+        uploadBtn.disabled = false;
+        uploadBtn.textContent = "Upload Logo";
+      }
+    }
+  });
+
+  const logoBox = el("div", { className: "avatar-box" },
+    preview,
+    el("div", { style: "flex:1;display:grid;gap:6px" },
+      el("strong", { textContent: "Company Logo (JPG, PNG, WEBP · Max 3MB)" }),
+      logoInput,
+      el("div", {}, uploadBtn)
+    )
+  );
 
   const name = el("input", {
     placeholder: "Company Name",
@@ -943,6 +1792,7 @@ function companyProfile() {
 
   root.append(
     el("h2", { textContent: "Company Profile" }),
+    logoBox,
     name,
     email,
     phone,
@@ -1373,6 +2223,44 @@ root.append(
     profile() {
   const root = el("div", { className: "panel" });
 
+  const preview = me.photoUrl
+    ? el("img", { className: "avatar-img", src: me.photoUrl, alt: "Profile Photo" })
+    : el("div", { className: "avatar-img", textContent: String(me.name || "U").slice(0, 1).toUpperCase() });
+
+  const photoInput = el("input", { type: "file", accept: "image/png,image/jpeg,image/webp", style: "margin-bottom:0" });
+  const uploadBtn = el("button", {
+    className: "btn sm ghost",
+    type: "button",
+    textContent: "Upload Photo",
+    onclick: async () => {
+      const file = photoInput.files[0];
+      if (!file) { alert("Choose a photo first."); return; }
+      uploadBtn.disabled = true;
+      uploadBtn.textContent = "Uploading...";
+      try {
+        const url = await uploadImageToCloudinary(file);
+        await updateDoc(doc(db, "users", auth.currentUser.uid), { photoUrl: url });
+        me.photoUrl = url;
+        alert("Profile photo updated!");
+        show("profile");
+      } catch (err) {
+        console.error(err);
+        alert(err.message || "Could not upload photo.");
+        uploadBtn.disabled = false;
+        uploadBtn.textContent = "Upload Photo";
+      }
+    }
+  });
+
+  const photoBox = el("div", { className: "avatar-box" },
+    preview,
+    el("div", { style: "flex:1;display:grid;gap:6px" },
+      el("strong", { textContent: "Profile Photo (JPG, PNG, WEBP · Max 3MB)" }),
+      photoInput,
+      el("div", {}, uploadBtn)
+    )
+  );
+
   const name = el("input", {
     placeholder: "Full Name",
     value: me.name || ""
@@ -1453,6 +2341,7 @@ root.append(
     education,
     skills,
     experience,
+    photoBox,
     button
   );
 
@@ -1695,7 +2584,38 @@ const MENU = {
   ["candidates", "Manage Candidates"]
 ]
 };
+function buildRecruitmentAnalytics(apps, vacs, title) {
+  const stages = ["Applied", "Under Review", "Shortlisted", "Interview Scheduled", "Hired"];
+  const counts = stages.map(s => apps.filter(a => (a.status || "Applied") === s).length);
+  const total = Math.max(1, apps.length);
+  const hired = counts[4];
+  const convRate = apps.length ? ((hired / apps.length) * 100).toFixed(1) : "0.0";
 
+  const panel = el("div", { className: "panel", style: "margin-top:20px" },
+    el("div", { style: "display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px" },
+      el("h2", { style: "margin:0", textContent: title }),
+      el("span", { style: "background:var(--soft);color:var(--brand);padding:5px 12px;border-radius:99px;font-size:.82rem;font-weight:700" },
+        `Hire Conversion Rate: ${convRate}% (${hired}/${apps.length})`
+      )
+    )
+  );
+
+  const colors = ["#6366f1", "#3b82f6", "#8b5cf6", "#f59e0b", "#10b981"];
+  stages.forEach((st, i) => {
+    const pct = Math.round((counts[i] / total) * 100);
+    panel.append(el("div", { style: "margin-bottom:12px" },
+      el("div", { style: "display:flex;justify-content:space-between;font-size:.85rem;font-weight:600;margin-bottom:4px" },
+        el("span", { textContent: st }),
+        el("span", { style: "color:var(--muted)" }, `${counts[i]} (${pct}%)`)
+      ),
+      el("div", { style: "height:10px;background:#f1f5f9;border-radius:99px;overflow:hidden" },
+        el("div", { style: `width:${Math.max(pct, counts[i] ? 4 : 0)}%;height:100%;background:${colors[i]};border-radius:99px;transition:width .4s ease` })
+      )
+    ));
+  });
+
+  return panel;
+}
 function show(v) {
   view = v;
   const menu = $("menu");
@@ -1705,6 +2625,10 @@ function show(v) {
   const c = $("content");
   c.textContent = "";
   c.append(VIEWS[role][v]());
+  if (v === "overview" && (role === "company" || role === "admin")) {
+    const chartTitle = role === "company" ? "Company Hiring Pipeline Funnel" : "Platform-Wide Hiring Pipeline Funnel";
+    c.append(buildRecruitmentAnalytics(D.apps, D.vacs, chartTitle));
+  }
 }
 
 $("logout").onclick = async (e) => {
